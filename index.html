@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'">
 <title>PoE2 1.0 설정 파일 변환기 · 버건디</title>
 <style>
   :root{
@@ -328,6 +328,9 @@
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 
+  /* ---------- visit counter ---------- */
+  .visitcount{margin:10px 0 0;font-size:12px;color:var(--dim);line-height:1.6}
+  .visitcount b{color:#b9a5af;font-weight:700;font-variant-numeric:tabular-nums}
   /* ============ 버건디 PoE2 툴박스 — 상단 탭 ============ */
   .tbxbar{padding:20px 0 0}
   .tbxbrand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:12px;color:var(--muted);margin-bottom:10px}
@@ -908,11 +911,12 @@
 <footer>
   <p><b>버건디</b> · 유튜브 @burgundy_game · PoE2 1.0 설정 파일 변환기 · 2026-12-17</p>
   <p>
-    이 페이지는 서버가 없습니다. 파일은 브라우저 메모리 안에서만 읽고 고치며, 어디로도 전송되지 않습니다.
+    이 페이지는 파일 변환에 서버를 쓰지 않습니다. 올린 파일은 브라우저 메모리 안에서만 읽고 고치며 어디로도 전송되지 않습니다. 하단 방문자 수만 무료 카운터 API(Abacus)로 센 뒤 숫자만 받아옵니다.
     키 이름과 값 표기는 <b>PoE2 1.0 실측 설정 파일</b>과 1:1 대조해 검증했고, 값의 비용·체감은 1.0 패치노트와 커뮤니티 벤치마크를 대조해 정했지만 <b>GGG 공식 문서가 아닙니다.</b>
     게임 빌드가 바뀌면 키 이름이 달라질 수 있고, 그때는 이 도구가 그 줄을 건너뛰고 '없음'으로 표시합니다.
     사양 자동 감지도 브라우저가 허용하는 범위까지만 읽고, 못 읽은 값은 비워 둡니다.
   </p>
+  <p class="visitcount" aria-live="polite">오늘 <b id="vcToday">—</b>명 · 총 <b id="vcTotal">—</b>명이 봤습니다</p>
 </footer>
 </div>
 
@@ -2535,6 +2539,73 @@ renderDict();
   window.addEventListener("popstate", function(){ showTab(fromHash(),true); });
   showTab(fromHash(), true);
   window.__toolbox={ showTab:showTab, fromHash:fromHash, TABS:TABS };
+})();
+</script>
+
+<script>
+/* ============ 방문자 카운터 — Abacus 무료 카운터 API (가입·키 불필요) ============ */
+(function(){
+  "use strict";
+  var NS="ksj118-poe2-toolbox";
+  var BASE="https://abacus.jasoncameron.dev";
+  function kstDate(){
+    try{
+      var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
+      return f.format(new Date()).replace(/-/g,"-");
+    }catch(e){
+      var d=new Date(Date.now()+9*3600*1000);
+      return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+    }
+  }
+  function call(path, ms){
+    var ctrl=new AbortController();
+    var t=setTimeout(function(){ ctrl.abort(); }, ms||5000);
+    return fetch(BASE+path, {signal:ctrl.signal, cache:"no-store"})
+      .then(function(r){ clearTimeout(t); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
+  }
+  function num(n){ try{ return Number(n).toLocaleString("ko-KR"); }catch(e){ return String(n); } }
+  function show(el,v){ var e=document.getElementById(el); if(e) e.textContent=num(v); }
+  function fail(){
+    show("vcToday","—"); show("vcTotal","—");
+    try{
+      var ls=window.localStorage, saved=null;
+      if(ls){
+        var raw=ls.getItem("burgundy_vc"); if(raw) saved=JSON.parse(raw);
+      }
+      if(saved){ if(saved.t) show("vcToday",saved.t); if(saved.s) show("vcTotal",saved.s); }
+    }catch(e){}
+  }
+  function run(){
+    var day=kstDate();
+    var todayKey="today-"+day;
+    var counted=null;
+    try{
+      var raw=window.localStorage?localStorage.getItem("burgundy_vc_day"):null;
+      if(raw) counted=JSON.parse(raw);
+    }catch(e){}
+    var firstVisit=!(counted && counted.d===day);
+    var pToday = firstVisit
+      ? call("/hit/"+NS+"/"+todayKey, 5000)
+      : call("/get/"+NS+"/"+todayKey, 5000);
+    var pTotal = call("/get/"+NS+"/total", 5000);
+    pToday.then(function(d){ show("vcToday", d.value); return d; }).catch(function(){});
+    pTotal
+      .then(function(d){ show("vcTotal", d.value); return d; })
+      .catch(function(){});
+    Promise.all([pToday.catch(function(){ return null; }), pTotal.catch(function(){ return null; })])
+      .then(function(res){
+        var today=res[0], total=res[1];
+        try{
+          if(window.localStorage) localStorage.setItem("burgundy_vc", JSON.stringify({
+            t: today&&today.value!=null?today.value:null,
+            s: total&&total.value!=null?total.value:null
+          }));
+          if(firstVisit && today && today.value!=null) localStorage.setItem("burgundy_vc_day", JSON.stringify({d:day}));
+        }catch(e){}
+      }).catch(function(){});
+  }
+  try{ run(); }catch(e){ fail(); }
+  window.__visitCounter={ run:run, fail:fail, kstDate:kstDate, NS:NS, BASE:BASE };
 })();
 </script>
 
