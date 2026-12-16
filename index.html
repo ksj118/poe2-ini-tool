@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PoE2 1.0 설정 파일 변환기 · 버건디</title>
+<style>
+  :root{
+    --bg:#120f11; --bg2:#171215; --panel:#1b1619; --panel2:#221b1f;
+    --line:#332730; --line2:#3f3040;
+    --wine:#6B1D2F; --wine-l:#a3283f; --wine-glow:rgba(163,40,63,.22);
+    --text:#f0e9ec; --muted:#a5909a; --dim:#7d6b74;
+    --ok:#63c08c; --warn:#e2b45c; --bad:#e4796c; --info:#7fa8d8;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 50% -220px, rgba(107,29,47,.55), transparent 70%),
+      linear-gradient(180deg,#120f11 0%, #100d0f 55%, #0d0b0c 100%);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 64px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:38px 0 22px;text-align:left}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:12px;color:var(--muted)}
+  .brand i{display:inline-block;width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,var(--wine-l),var(--wine));box-shadow:0 0 14px var(--wine-glow)}
+  h1{font-size:clamp(26px,6.4vw,40px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.02em;font-weight:850}
+  h1 span{color:var(--wine-l)}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .chips li{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:#cdbcc4;background:rgba(255,255,255,.02)}
+  .chips li.hot{border-color:rgba(163,40,63,.5);background:rgba(107,29,47,.25);color:#f0c9d3}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:linear-gradient(180deg,var(--panel) 0%, var(--bg2) 100%);
+    border:1px solid var(--line); border-radius:var(--r);
+    padding:20px; margin:16px 0; position:relative;
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);
+  }
+  .card > h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 4px;letter-spacing:-.01em;flex-wrap:wrap}
+  .num{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-weight:800;
+       background:linear-gradient(135deg,var(--wine-l),var(--wine));color:#fff}
+  .card > .lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px;font-weight:700}
+
+  /* ---------- auto detect ---------- */
+  .autobar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .autobar .btn{flex:0 0 auto}
+  .autostat{font-size:12.5px;color:var(--dim)}
+  .autogrid{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:640px){.autogrid{grid-template-columns:1fr 1fr}}
+  .arow{
+    border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#181317;
+    display:grid;gap:2px 8px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k src" "v v";
+  }
+  .arow .k{grid-area:k;font-size:11.5px;letter-spacing:.06em;color:var(--dim);font-weight:700;text-transform:uppercase}
+  .arow .av{grid-area:v;font-size:13.5px;font-weight:650;color:#ecdde3;word-break:keep-all;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+  .arow .av small{display:block;font-weight:400;font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.4}
+  .arow .src{grid-area:src;align-self:start;font-size:10.5px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 7px}
+  .src.auto{color:#bfe8d2;background:rgba(99,192,140,.16);border:1px solid rgba(99,192,140,.4)}
+  .src.manual{color:#e8cfae;background:rgba(226,180,92,.14);border:1px solid rgba(226,180,92,.38)}
+  .src.unknown{color:#d8b7c1;background:rgba(163,40,63,.22);border:1px solid rgba(163,40,63,.5)}
+  .arow.unk .av{color:#e2b0bd}
+
+  .pickrow{display:grid;gap:9px;grid-template-columns:1fr 1fr;margin-top:11px}
+  @media(min-width:760px){.pickrow{grid-template-columns:1fr 1fr 1fr 1fr}}
+  .pickrow label{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--dim);font-weight:700;margin-bottom:4px}
+  select{
+    font-family:inherit;font-size:13px;width:100%;padding:9px 10px;border-radius:9px;
+    border:1px solid var(--line2);background:#0e0b0d;color:var(--text);appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,#8d7883 50%),linear-gradient(135deg,#8d7883 50%,transparent 50%);
+    background-position:calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px;
+  }
+  select:focus-visible{outline:2px solid rgba(163,40,63,.6);outline-offset:1px}
+
+  /* recommendation */
+  .diag{
+    margin-top:16px;border:1.5px solid rgba(163,40,63,.6);border-radius:13px;padding:16px 16px 15px;
+    background:linear-gradient(160deg,rgba(107,29,47,.42),rgba(30,20,25,.7) 65%);
+  }
+  .diag .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.14em;color:#f0c0cd;font-weight:800;text-transform:uppercase}
+  .diag .pick{font-size:24px;font-weight:850;letter-spacing:-.02em;margin:6px 0 3px}
+  .diag .pick em{font-style:normal;color:#ff9fb4;font-size:14px;font-weight:750;margin-left:8px;vertical-align:middle}
+  .diag .why{font-size:13px;color:#e4d2d9;line-height:1.65;margin:8px 0 0;padding-left:14px;border-left:2px solid rgba(224,85,110,.55)}
+  .diag .why b{color:#fff;font-weight:750}
+  .diag .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+  .diag .foot .fine{font-size:11.5px;color:#c6a9b4}
+  .meter{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#d8bcc7}
+  .meter .bar{display:flex;gap:3px}
+  .meter .bar i{width:16px;height:7px;border-radius:2px;background:#4a3540;display:block}
+  .meter .bar i.on{background:linear-gradient(90deg,#e0556e,#a3283f)}
+
+  /* ---------- drop ---------- */
+  .drop{
+    border:1.5px dashed var(--line2); border-radius:12px; padding:26px 18px; text-align:center;
+    background:rgba(255,255,255,.014); transition:.18s border-color,.18s background,.18s transform;
+    cursor:pointer;
+  }
+  .drop:hover,.drop:focus-visible{border-color:var(--wine-l);background:rgba(107,29,47,.12);outline:none}
+  .drop.over{border-color:var(--wine-l);background:rgba(107,29,47,.2);transform:scale(1.005)}
+  .drop .big{font-size:15.5px;font-weight:700}
+  .drop .small{color:var(--muted);font-size:13px;margin-top:6px}
+  .drop .ico{font-size:22px;display:block;margin-bottom:8px;opacity:.85}
+
+  .pathbox{display:flex;gap:8px;align-items:stretch;margin-top:14px;flex-wrap:wrap}
+  .pathbox code{
+    flex:1 1 260px; min-width:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px;
+    background:#0e0b0d; border:1px solid var(--line); border-radius:9px; padding:10px 12px; color:#d9c9d1;
+    overflow-x:auto; white-space:nowrap;
+  }
+  .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+  @media(max-width:639px){ .pathbox code{white-space:normal;word-break:break-all;line-height:1.5} }
+  kbd{font-family:inherit;background:#2a2026;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12px}
+
+  /* ---------- buttons ---------- */
+  button{font-family:inherit;font-size:14px;cursor:pointer}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid var(--line2); background:#241c21; color:var(--text);
+    padding:11px 16px; border-radius:10px; font-weight:650; transition:.15s all;
+  }
+  .btn:hover{background:#2d232a;border-color:#584052}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--wine-l),var(--wine)); border-color:#8d2440;
+    box-shadow:0 10px 26px -14px rgba(163,40,63,.9);
+  }
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:7px 11px;font-size:12.5px;border-radius:8px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  /* ---------- file info ---------- */
+  .finfo{margin-top:14px;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .finfo .hd{display:flex;align-items:center;gap:9px;padding:11px 13px;background:rgba(99,192,140,.08);border-bottom:1px solid var(--line);font-size:13.5px}
+  .finfo .hd b{font-weight:700}
+  .finfo .hd .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(99,192,140,.8)}
+  .finfo .meta{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 13px;font-size:12.5px;color:var(--muted)}
+  .finfo .meta span b{color:#e6dade;font-weight:650}
+  .finfo.warn .hd{background:rgba(226,180,92,.1);border-bottom-color:var(--line)}
+  .finfo.warn .hd .dot{background:var(--warn);box-shadow:0 0 10px rgba(226,180,92,.7)}
+  .finfo.bad .hd{background:rgba(228,121,108,.1)} .finfo.bad .hd .dot{background:var(--bad)}
+
+  /* ---------- ini diagnosis ---------- */
+  .inidiag{margin-top:14px;border:1px solid rgba(163,40,63,.45);border-radius:13px;overflow:hidden;background:#191317}
+  .inidiag .ih{padding:12px 14px;background:linear-gradient(90deg,rgba(107,29,47,.5),rgba(107,29,47,.12));border-bottom:1px solid var(--line);
+      display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .inidiag .ih b{font-size:13.5px;font-weight:800}
+  .inidiag .ih span.pill{font-size:11px;color:#f3c9d4;background:rgba(163,40,63,.4);border-radius:999px;padding:2px 8px;font-weight:700}
+  .inidiag .ib{padding:12px 14px}
+  .crime{display:grid;gap:6px 10px;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(63,48,64,.6)}
+  .crime:last-of-type{border-bottom:0}
+  .crime .no{font-size:11px;font-weight:850;color:#f0a7b8}
+  .crime .nm{font-size:13px;font-weight:650;line-height:1.35;word-break:keep-all}
+  .crime .nm small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;line-height:1.4}
+  .crime .nm code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#8f7c86}
+  .crime .val{font-size:11.5px;color:#e3ccd5;background:#251c22;border:1px solid var(--line2);border-radius:7px;padding:2px 7px;white-space:nowrap}
+  .crime .val b{color:#ffb9c8}
+  .inidiag .if{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:#cbb2bd;line-height:1.6}
+  .inidiag .if b{color:#f2d3dd}
+  .inidiag .fixtip{margin-top:8px;font-size:12.5px;color:#e6d2d9}
+  .inidiag .fixtip b{color:#ffc2cf}
+
+  /* ---------- presets ---------- */
+  .presets{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:640px){.presets{grid-template-columns:repeat(2,1fr)}}
+  .pcard{
+    text-align:left;border:1.5px solid var(--line);background:#191418;border-radius:12px;padding:15px 14px;
+    color:var(--text);transition:.16s all;position:relative;
+    display:flex;flex-direction:column;
+  }
+  .pcard:hover{border-color:#5b4453;background:#1f181c}
+  .pcard[aria-checked="true"]{border-color:var(--wine-l);background:linear-gradient(180deg,rgba(107,29,47,.42),rgba(107,29,47,.16));box-shadow:0 0 0 1px rgba(163,40,63,.35) inset}
+  .pcard .pn{font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pcard .pn .badge{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#f4d3dc;background:rgba(163,40,63,.45);padding:2px 7px;border-radius:999px}
+  .pcard .pn .reco{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#1a0f13;background:linear-gradient(135deg,#ffc2cf,#e0556e);padding:2px 8px;border-radius:999px}
+  .pcard .pd{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .pcard .pk{font-size:11.5px;color:#b6a2ac;margin-top:auto;padding-top:9px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.65}
+  .pcard .pk b{color:#e2ccd6;font-weight:600}
+  .pcard .badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+
+  /* ---------- toggles ---------- */
+  .toggles{display:grid;gap:10px}
+  .tg{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#181317}
+  .tg input[type=checkbox]{appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;border-radius:6px;border:1.5px solid #4a3945;background:#100d0f;cursor:pointer;position:relative}
+  .tg input[type=checkbox]:checked{background:linear-gradient(135deg,var(--wine-l),var(--wine));border-color:#a3283f}
+  .tg input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .tg label{cursor:pointer;font-size:13.5px;font-weight:600;display:block}
+  .tg .td{color:var(--muted);font-size:12.5px;margin-top:3px;font-weight:400;line-height:1.5}
+  .tg .td code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#dcc4cf;font-size:11.5px}
+  .tg.warnb{border-color:rgba(226,180,92,.32)}
+  .tg .warn{color:var(--warn);font-size:12px;margin-top:5px;display:block}
+  .tg .fpsrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+  input[type=number]{
+    font-family:inherit;font-size:13.5px;width:84px;padding:7px 9px;border-radius:8px;
+    border:1px solid var(--line2);background:#0e0b0d;color:var(--text);
+  }
+
+  /* ---------- summary + diff ---------- */
+  .sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+  .sum .pill{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#cdbcc4}
+  .sum .pill.c{border-color:rgba(163,40,63,.55);background:rgba(107,29,47,.28);color:#f2cfd8;font-weight:650}
+  .sum .pill.s{color:var(--dim)}
+  .sum .pill.m{border-style:dashed;color:var(--dim)}
+  .feelstrip{
+    display:grid;gap:8px;grid-template-columns:1fr;margin:10px 0 16px;
+    border:1px solid rgba(163,40,63,.35);border-radius:12px;padding:11px 13px;background:#1a1317;
+  }
+  @media(min-width:640px){.feelstrip{grid-template-columns:1fr 1fr}}
+  .feelstrip .fi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#d9c3cc}
+  .feelstrip .fi b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .feelstrip .fi .v{font-weight:700;color:#f6dde5}
+
+  .grp{margin:18px 0 0}
+  .grp h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;font-weight:700}
+
+  .row{
+    border:1px solid var(--line); border-radius:11px; margin-bottom:8px; background:#181317;
+    padding:12px 13px; display:grid; gap:8px 12px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"lab" "stat" "fx";
+  }
+  @media(min-width:700px){
+    .row{grid-template-columns:minmax(0,1fr) 132px; grid-template-areas:"lab stat" "fx fx"}
+    .row .rstat{justify-self:end;align-self:start}
+  }
+  @media(max-width:699px){
+    .row .rstat{text-align:left}
+  }
+  .row[data-st="change"]{border-color:rgba(163,40,63,.42);background:linear-gradient(90deg,rgba(107,29,47,.18),#181317 55%)}
+  .row[data-st="missing"]{border-style:dashed;opacity:.8}
+  .rlabel{grid-area:lab;min-width:0}
+  .rlabel .ln{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .rlabel b{font-size:14px;font-weight:750;line-height:1.35;word-break:keep-all}
+  .rlabel code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--dim);word-break:break-all}
+  .rlabel .note{display:block;font-size:11.5px;color:var(--warn);margin-top:4px;line-height:1.45;word-break:keep-all}
+  .rlabel .what{display:block;font-size:12.5px;color:#b6a1ab;margin-top:4px;line-height:1.5;word-break:keep-all}
+  .rvals{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;min-width:0;margin-top:8px}
+  .v{padding:2px 8px;border-radius:7px;background:#251c22;border:1px solid var(--line2);color:#d9c8d0;white-space:nowrap;font-size:12px}
+  .v.after{background:rgba(107,29,47,.35);border-color:rgba(163,40,63,.6);color:#ffd9e3;font-weight:650}
+  .v.same{background:#221a20;border-color:var(--line);color:#c3b2bb;font-weight:600}
+  .v.none{background:transparent;border-style:dashed;color:var(--dim)}
+  .arr{color:var(--dim);font-size:12px}
+  .rstat{grid-area:stat;font-size:11px;text-align:right;color:var(--dim);white-space:nowrap}
+  .rstat.b{color:#ef8ba4;font-weight:800}
+  .rstat.w{color:var(--warn)}
+  .gloss{font-size:11px;color:var(--dim);font-family:-apple-system,"Malgun Gothic",sans-serif}
+
+  /* option badges (화질 / 성능 / 변하면) */
+  .fxwrap{grid-area:fx;display:flex;flex-direction:column;gap:6px;margin-top:2px;min-width:0}
+  .fxgrid{display:grid;gap:6px;grid-template-columns:1fr;min-width:0}
+  @media(min-width:560px){.fxgrid{grid-template-columns:1fr 1fr}}
+  .fx{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#c3aeb8;line-height:1.45;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:rgba(0,0,0,.16)}
+  .fx .lab{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.06em;color:#9c8792;padding-top:1px}
+  .badge3{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;letter-spacing:.02em}
+  .b-vis0{color:#bfe8d2;background:rgba(99,192,140,.15);border:1px solid rgba(99,192,140,.35)}
+  .b-vis1{color:#d7e6c0;background:rgba(160,200,110,.14);border:1px solid rgba(160,200,110,.35)}
+  .b-vis2{color:#f0dcae;background:rgba(226,180,92,.15);border:1px solid rgba(226,180,92,.38)}
+  .b-vis3{color:#f3bfb8;background:rgba(228,121,108,.16);border:1px solid rgba(228,121,108,.4)}
+  .stars{letter-spacing:1px;font-size:10.5px;color:#e0556e}
+  .stars .off{color:#4d3a44}
+  .fx.chg{border-color:rgba(163,40,63,.5);background:rgba(107,29,47,.18);color:#f0d3dc}
+  .fx.chg .lab{color:#e79aae}
+  .fx.same{opacity:.62}
+
+  details{margin-top:14px;border:1px solid var(--line);border-radius:11px;background:#161114;overflow:hidden}
+  details summary{cursor:pointer;padding:11px 13px;font-size:13px;font-weight:650;color:#d7c4cd;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"＋";color:var(--dim);font-weight:400}
+  details[open] summary::after{content:"－"}
+  details .body{padding:2px 13px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  details .body p{margin:10px 0}
+  details .body ul{margin:8px 0;padding-left:18px}
+  details .body li{margin:4px 0}
+  pre{background:#0d0a0c;border:1px solid var(--line);border-radius:9px;padding:12px;overflow:auto;max-height:340px;
+      font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55;color:#c9b7c0;margin:10px 0 0}
+
+  /* ---------- dictionary ---------- */
+  .dictfilter{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
+  .dictfilter button{
+    border:1px solid var(--line2);background:#1c1619;color:#c6afb9;border-radius:999px;
+    padding:6px 13px;font-size:12px;font-weight:650;transition:.15s all;
+  }
+  .dictfilter button[aria-pressed="true"]{border-color:#a3283f;background:rgba(107,29,47,.38);color:#ffd9e3}
+  .dictgrid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:700px){.dictgrid{grid-template-columns:1fr 1fr}}
+  .dcard{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#181317;display:flex;flex-direction:column;gap:6px}
+  .dcard .dh{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .dcard .dh b{font-size:13.5px;font-weight:750}
+  .dcard .dh .rk{font-size:10px;font-weight:850;color:#1a0f13;background:#e0556e;border-radius:999px;padding:1px 7px}
+  .dcard .dw{font-size:12px;color:#b5a0aa;line-height:1.5;margin:0;word-break:keep-all}
+  .dcard .dfx{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+  .dcard code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#8f7c86}
+
+  /* ---------- install steps ---------- */
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none}
+  .steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;font-size:13.5px;color:#dcccd4}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;
+      background:#241b21;border:1px solid var(--line2);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#e8c9d4}
+  .steps li b{color:#fff}
+  .steps li code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#0e0b0d;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#e2ccd6}
+  .steps li:last-child{padding-bottom:0}
+  .warnbox{border:1px solid rgba(226,180,92,.35);background:rgba(226,180,92,.07);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#e8d3ac;margin-top:14px;line-height:1.6}
+  .warnbox b{color:#f5dfb6}
+
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;line-height:1.75}
+  footer b{color:#b9a5af}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#2b2028;border:1px solid var(--line2);color:#f3e6eb;padding:10px 16px;border-radius:10px;font-size:13px;
+    transition:.22s all;z-index:99;box-shadow:0 16px 40px -18px #000;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand"><i></i>BURGUNDY · 패스 오브 엑자일 2</div>
+  <h1>PoE2 1.0 <span>설정 파일 변환기</span></h1>
+  <p class="sub">
+    <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#e2ccd6">poe2_production_Config.ini</code> 파일을 넣고 사양만 고르면,
+    필요한 줄만 바꿔서 돌려줍니다. 그래픽카드·모니터·키바인딩·음량 같은 개인 설정은 건드리지 않습니다.
+  </p>
+  <ul class="chips">
+    <li class="hot">사양 자동 감지</li>
+    <li class="hot">파일 전송 0건 · 브라우저에서만 처리</li>
+    <li>옵션마다 쉬운 설명</li>
+    <li>1.0 기준</li>
+  </ul>
+</header>
+
+<!-- ============ STEP 1 : 사양 진단 ============ -->
+<section class="card" id="step1">
+  <h2><span class="num">1</span>내 컴 사양 3초 진단</h2>
+  <p class="lead">브라우저가 읽을 수 있는 값은 자동으로 채웁니다. <b>읽지 못한 값은 직접 골라 주세요</b> — 추측해서 채우지 않습니다.</p>
+
+  <div class="autobar">
+    <button class="btn sm" id="detectBtn" type="button">사양 자동 감지</button>
+    <span class="autostat" id="detectStat">페이지를 열면 자동으로 한 번 시도합니다</span>
+  </div>
+
+  <div class="autogrid" id="autogrid">
+    <div class="arow" id="agGpu">
+      <div class="k">그래픽카드</div><span class="src unknown" id="agGpuSrc">확인 전</span>
+      <div class="av" id="agGpuV">감지 버튼을 누르면 브라우저가 아는 이름을 표시합니다</div>
+    </div>
+    <div class="arow" id="agCpu">
+      <div class="k">CPU</div><span class="src unknown" id="agCpuSrc">확인 전</span>
+      <div class="av" id="agCpuV">논리 코어 수만 읽을 수 있습니다(모델명은 브라우저가 숨깁니다)</div>
+    </div>
+    <div class="arow" id="agRam">
+      <div class="k">메모리</div><span class="src unknown" id="agRamSrc">확인 전</span>
+      <div class="av" id="agRamV">브라우저는 8기가까지만 알려 줍니다</div>
+    </div>
+    <div class="arow" id="agRes">
+      <div class="k">화면</div><span class="src unknown" id="agResSrc">확인 전</span>
+      <div class="av" id="agResV">창 크기와 배율을 읽습니다</div>
+    </div>
+  </div>
+
+  <h3>확인 · 보정</h3>
+  <div class="pickrow">
+    <div>
+      <label for="selGpu">그래픽카드 등급</label>
+      <select id="selGpu">
+        <option value="0">모르겠음</option>
+        <option value="1">1 · 내장그래픽 / 아주 오래된 외장</option>
+        <option value="2">2 · 입문용 (GTX 1650·1050 Ti, RX 580급)</option>
+        <option value="3">3 · 보급 (RTX 3050·2060, RX 6600급)</option>
+        <option value="4">4 · 중상 (RTX 4060·3060 Ti·2080, RX 7600급)</option>
+        <option value="5">5 · 고성능 (RTX 4070 이상, RX 7800 이상)</option>
+      </select>
+    </div>
+    <div>
+      <label for="selVram">VRAM (그래픽 메모리)</label>
+      <select id="selVram">
+        <option value="0">모르겠음</option>
+        <option value="4">4기가 이하</option>
+        <option value="6">6기가</option>
+        <option value="8">8기가</option>
+        <option value="12">12기가 이상</option>
+      </select>
+    </div>
+    <div>
+      <label for="selRam">시스템 메모리</label>
+      <select id="selRam">
+        <option value="0">모르겠음</option>
+        <option value="4">4기가 이하</option>
+        <option value="8">8기가</option>
+        <option value="16">16기가</option>
+        <option value="32">32기가 이상</option>
+      </select>
+    </div>
+    <div>
+      <label for="selRes">게임 해상도</label>
+      <select id="selRes">
+        <option value="0">모르겠음</option>
+        <option value="1080">1920 × 1080 (FHD)</option>
+        <option value="1440">2560 × 1440 (QHD)</option>
+        <option value="2160">3840 × 2160 (4K)</option>
+      </select>
+    </div>
+  </div>
+  <div class="pickrow" style="grid-template-columns:1fr">
+    <div>
+      <label for="selGoal">지금 제일 불편한 것</label>
+      <select id="selGoal">
+        <option value="stutter">몹이 몰릴 때·균열 터질 때 뚝뚝 끊김</option>
+        <option value="low">전체적으로 프레임이 부족함</option>
+        <option value="60">60 프레임만 안정적으로 나오면 됨</option>
+        <option value="144">144 프레임 이상 뽑고 싶음 (고주사율 모니터)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="diag" id="diag" hidden></div>
+</section>
+
+<!-- ============ STEP 2 : 파일 ============ -->
+<section class="card" id="step2">
+  <h2><span class="num">2</span>설정 파일 넣기</h2>
+  <p class="lead">게임은 <b>완전히 종료</b>한 상태에서 진행하세요. 게임이 켜져 있으면 종료할 때 파일을 다시 덮어씁니다.</p>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="설정 파일 선택 또는 끌어다 놓기">
+    <span class="ico">📄</span>
+    <div class="big">여기에 파일을 끌어다 놓거나, 눌러서 선택</div>
+    <div class="small">poe2_production_Config.ini · 다른 파일은 서버로 전송되지 않습니다</div>
+  </div>
+  <input type="file" id="fileInput" accept=".ini,.txt,text/plain" class="sr">
+
+  <div class="pathbox">
+    <code id="pathText">%USERPROFILE%\Documents\My Games\Path of Exile 2</code>
+    <button class="btn sm" id="copyPath" type="button">경로 복사</button>
+  </div>
+  <p class="hint">
+    <kbd>Win</kbd> + <kbd>R</kbd> 을 눌러 붙여넣고 Enter — 폴더가 바로 열립니다.
+    파일이 안 보이면 탐색기 위쪽 <b>보기 → 파일 확장명</b>을 켜세요.
+  </p>
+  <div class="btnrow" style="margin-top:12px">
+    <button class="btn ghost sm" id="sampleBtn" type="button">파일 없이 샘플로 먼저 체험하기</button>
+  </div>
+
+  <div id="fileInfo" hidden></div>
+  <div id="iniDiag"></div>
+</section>
+
+<!-- ============ STEP 3 : 프리셋 ============ -->
+<section class="card" id="step3" hidden>
+  <h2><span class="num">3</span>사양 프리셋 고르기</h2>
+  <p class="lead">1단계 진단이 골라 둔 카드에 <b>추천</b> 표시가 붙어 있습니다. 마음에 안 들면 다른 카드를 누르면 바로 바뀝니다.</p>
+
+  <div class="presets" id="presets" role="radiogroup" aria-label="사양 프리셋">
+    <button class="pcard" type="button" role="radio" aria-checked="true" data-preset="min">
+      <div class="pn">최저사양 <span class="badge">프레임</span></div>
+      <div class="pd">그림자·광원·물·화면효과를 최대로 깎고 사운드 채널까지 낮춥니다. 프레임이 제일 먼저.</div>
+      <div class="pk">
+        그림자 <b>낮음</b> · GI <b>0</b> · 물 <b>낮음</b><br>
+        텍스처 <b>낮음</b> · 업스케일 <b>성능</b><br>
+        동적해상도 <b>켬</b> · 삼중버퍼 <b>끔</b> · 사운드 <b>낮음</b>
+      </div>
+    </button>
+    <button class="pcard" type="button" role="radio" aria-checked="false" data-preset="low">
+      <div class="pn">저사양 <span class="badge">밸런스</span></div>
+      <div class="pd">비싼 항목만 낮추고 텍스처·업스케일 품질은 지킵니다. 렉 컷 위주.</div>
+      <div class="pk">
+        그림자 <b>낮음</b> · GI <b>1</b> · 물 <b>중간</b><br>
+        텍스처 <b>중간</b> · 업스케일 <b>품질</b><br>
+        동적해상도 <b>켬</b> · 삼중버퍼 <b>유지</b>
+      </div>
+    </button>
+    <button class="pcard" type="button" role="radio" aria-checked="false" data-preset="mid">
+      <div class="pn">중사양 <span class="badge">화질+프레임</span></div>
+      <div class="pd">텍스처·조명은 올리고, 프레임 잡아먹는 두 항목(그림자·GI)과 동적해상도만 정리.</div>
+      <div class="pk">
+        그림자 <b>중간</b> · GI <b>1</b> · 물 <b>중간</b><br>
+        텍스처 <b>높음</b> · 업스케일 <b>품질</b><br>
+        동적해상도 <b>끔</b> · 삼중버퍼 <b>유지</b>
+      </div>
+    </button>
+    <button class="pcard" type="button" role="radio" aria-checked="false" data-preset="high">
+      <div class="pn">고사양 최적화 <span class="badge">화질 우선</span></div>
+      <div class="pd">텍스처·필터링·업스케일은 최대로 두고, 화질 체감 없이 프레임만 먹는 네 줄만 정리합니다.</div>
+      <div class="pk">
+        텍스처 <b>높음</b> · 필터링 <b>16x</b> · 업스케일 <b>품질</b><br>
+        그림자 <b>중간</b> · GI <b>1</b> · 물 <b>중간</b> · 조명 <b>높음</b><br>
+        동적해상도 <b>끔</b> · 삼중버퍼 <b>유지</b> · 사운드 <b>유지</b>
+      </div>
+    </button>
+  </div>
+
+  <h3>선택 사항</h3>
+  <div class="toggles">
+    <div class="tg">
+      <input type="checkbox" id="tgReverb" checked>
+      <div>
+        <label for="tgReverb">리버브 끄기 <code>reverb_enabled2=false</code></label>
+        <div class="td">동굴 울림 효과를 꺼서 사운드 연산을 줄입니다. 몹이 몰릴 때 끊김 완화에 도움이 됩니다.</div>
+      </div>
+    </div>
+    <div class="tg">
+      <input type="checkbox" id="tgSnd">
+      <div>
+        <label for="tgSnd">사운드 채널 낮추기 <code>channel_count=low</code></label>
+        <div class="td">동시에 재생하는 소리의 개수를 줄입니다. 화면은 그대로, 몹 수십 마리가 한꺼번에 터질 때 오디오 계산 부담이 줄어듭니다.</div>
+      </div>
+    </div>
+    <div class="tg">
+      <input type="checkbox" id="tgUiAnim" checked>
+      <div>
+        <label for="tgUiAnim">UI 애니메이션 끄기 <code>reduce_user_interface_animations=true</code></label>
+        <div class="td">창 열고 닫는 애니메이션을 줄입니다. 체감 프레임이 조금 좋아집니다.</div>
+      </div>
+    </div>
+    <div class="tg warnb">
+      <input type="checkbox" id="tgSfx">
+      <div>
+        <label for="tgSfx">효과음 음량 0 <code>sound_effects_volume2=0</code></label>
+        <div class="td">효과음을 아예 끕니다. 무음으로 플레이하는 사람만.</div>
+        <span class="warn">⚠ 소리는 취향 문제라 기본으로 꺼 뒀습니다. 게임을 끌 때 사운드 설정을 건드리면 이 값이 되돌아갈 수 있습니다.</span>
+      </div>
+    </div>
+    <div class="tg">
+      <input type="checkbox" id="tgFps">
+      <div>
+        <label for="tgFps">프레임 상한 고정 <code>framerate_limit</code></label>
+        <div class="td">모니터 주사율보다 2~3 낮게 잡으면 프레임이 튀지 않고 발열·소음도 줄어듭니다. 백그라운드는 30으로 고정.</div>
+        <div class="fpsrow">
+          <input type="number" id="fpsVal" value="141" min="30" max="480" step="1" aria-label="전경 FPS 최대값">
+          <span class="gloss">전경 FPS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4 : 확인 ============ -->
+<section class="card" id="step4" hidden>
+  <h2><span class="num">4</span>바뀌는 옵션 확인</h2>
+  <p class="lead">왼쪽이 지금 파일, 오른쪽이 저장될 값입니다. 카드마다 <b>이게 뭔지 · 화질 영향 · 성능 효과 · 바뀌면 어떻게 되는지</b>를 같이 적었습니다.</p>
+
+  <div class="sum" id="summary"></div>
+  <div class="feelstrip" id="feelstrip"></div>
+  <div id="rows"></div>
+
+  <details>
+    <summary>결과 파일 미리보기</summary>
+    <div class="body">
+      <p>아래가 실제로 저장될 파일 내용입니다. 위쪽 3~4줄만 달라지고 나머지는 글자 하나 안 바뀝니다.</p>
+      <pre id="preview"></pre>
+      <div class="btnrow"><button class="btn sm" id="copyResult" type="button">결과 텍스트 복사</button></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>이 도구가 건드리는 키와 근거 · 아직 확정 못 한 3가지</summary>
+    <div class="body" id="proofBody"></div>
+  </details>
+</section>
+
+<!-- ============ STEP 5 : 저장 ============ -->
+<section class="card" id="step5" hidden>
+  <h2><span class="num">5</span>저장하고 게임에 넣기</h2>
+  <p class="lead">파일 이름은 원본과 똑같이 <code style="font-family:ui-monospace,Menlo,Consolas,monospace">poe2_production_Config.ini</code> 로 나갑니다.</p>
+
+  <div class="btnrow" style="margin-top:0">
+    <button class="btn primary" id="downloadBtn" type="button">변환된 파일 다운로드</button>
+    <button class="btn" id="downloadGuide" type="button">설치 순서 복사</button>
+  </div>
+  <div id="dlNote" class="hint"></div>
+
+  <h3>설치 3단계</h3>
+  <ol class="steps">
+    <li><b>백업 먼저.</b> 원본 <code>poe2_production_Config.ini</code> 를 같은 폴더에 복사해 두고 이름을 <code>poe2_production_Config.backup.ini</code> 로 바꿉니다. 이게 되돌리기 버튼입니다.</li>
+    <li><b>덮어쓰기.</b> 방금 받은 파일을 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 넣고, 있던 파일에 덮어씁니다.</li>
+    <li><b>게임 실행.</b> 옵션 → 그래픽에서 값이 바뀌어 있는지 한 번만 확인하세요. 안 바뀐 항목은 그 옵션이 이 빌드에서 키 이름이 달라진 경우입니다 — 게임 안에서 직접 바꾸면 됩니다.</li>
+  </ol>
+
+  <div class="warnbox">
+    <b>주의 3가지</b><br>
+    ① 게임이 켜진 채로 파일을 바꾸면 의미 없습니다. 반드시 종료 후.<br>
+    ② 게임을 끌 때 <b>사운드·해상도 옵션을 건드렸다면</b> 게임이 파일을 다시 써서 값이 일부 돌아갈 수 있습니다. 그럴 때는 이 도구를 한 번 더 돌리면 됩니다.<br>
+    ③ 파일을 <b>읽기 전용</b>으로 잠그면 게임이 설정을 저장하지 못해 옵션 창이 안 먹는 것처럼 보일 수 있습니다. 잠그지 마세요.
+  </div>
+
+  <details>
+    <summary>되돌리는 법</summary>
+    <div class="body">
+      <p>1단계에서 만든 <code style="font-family:ui-monospace,Menlo,Consolas,monospace">poe2_production_Config.backup.ini</code> 를 지우고, 원래 이름 <code style="font-family:ui-monospace,Menlo,Consolas,monospace">poe2_production_Config.ini</code> 로 이름을 바꿔 덮어쓰면 끝입니다.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 옵션 사전 ============ -->
+<section class="card" id="dict">
+  <h2><span class="num">?</span>옵션 사전 — 3초에 이해하는 20줄</h2>
+  <p class="lead">영어 키 이름 대신 <b>이게 뭔지 · 화질이 어떻게 달라지는지 · 성능에 얼마나 도움이 되는지</b>를 적었습니다. 별점은 커뮤니티 벤치마크와 유저 가이드에서 확인된 특징 기준이고, 실제 프레임 측정값이 아닙니다.</p>
+
+  <div class="dictfilter" id="dictFilter">
+    <button type="button" aria-pressed="true" data-f="all">전체</button>
+    <button type="button" aria-pressed="false" data-f="perf">프레임에 효과 큰 순</button>
+    <button type="button" aria-pressed="false" data-f="vis0">화질 손해 없는 것</button>
+    <button type="button" aria-pressed="false" data-f="sound">사운드</button>
+    <button type="button" aria-pressed="false" data-f="visual">화면 효과</button>
+  </div>
+  <div class="dictgrid" id="dictGrid"></div>
+</section>
+
+<footer>
+  <p><b>버건디</b> · 유튜브 @burgundy_game · PoE2 1.0 설정 파일 변환기 · 2026-12-17</p>
+  <p>
+    이 페이지는 서버가 없습니다. 파일은 브라우저 메모리 안에서만 읽고 고치며, 어디로도 전송되지 않습니다.
+    값은 1.0 패치노트와 실제 유저 설정 파일·커뮤니티 벤치마크를 대조해 정했지만 <b>GGG 공식 문서가 아닙니다.</b>
+    게임 빌드가 바뀌면 키 이름이 달라질 수 있고, 그때는 이 도구가 그 줄을 건너뛰고 '없음'으로 표시합니다.
+    사양 자동 감지도 브라우저가 허용하는 범위까지만 읽고, 못 읽은 값은 비워 둡니다.
+  </p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   설정 정의
+   grade  A: 실제 덤프 여러 개에서 키·값 형식 확인
+          B: 키는 확인, 옵션 대응은 정황 근거
+          C: 키 후보만 확인 (앱에서 경고 표시)
+   kind   int | lower | bool | tq | tf
+   light  bool 값 중 '가벼운 쪽' (방향 판단용)
+   vis    [0~3, 화질 영향 설명]  0 없음 / 1 살짝 / 2 중간 / 3 큼
+   perf   [1~5, 성능 효과 설명]  별점이 높을수록 '끄거나 낮추면' 프레임에 도움
+   fx     {down:{vis,perf}, up:{vis,perf}}  방향별 체감 변화 문구
+   ============================================================ */
+const SPEC = [
+  /* ---------- DISPLAY ---------- */
+  {id:"shadow_type", sec:"DISPLAY", label:"그림자 품질", grade:"A", kind:"lower",
+   family:["low","medium","high","ultra"], preset:{min:"low",low:"low",mid:"medium",high:"medium"},
+   gloss:{low:"낮음",medium:"중간",high:"높음",ultra:"울트라"},
+   easy:"그림자 품질",
+   what:"캐릭터·몹·나무가 드리우는 그림자의 해상도입니다. 화면에 그림자가 많을수록 계산량이 늘어납니다.",
+   vis:[3,"그림자 경계가 또렷하거나 뭉개지는 게 눈에 보임"],
+   perf:[4,"몹·불꽃이 많은 구간에서 프레임 방어에 큰 몫"],
+   fx:{down:{vis:"그림자 경계가 조금 부드러워짐", perf:"몹 몰릴 때 프레임 방어에 도움"},
+       up:{vis:"그림자 경계가 또렷해짐", perf:"프레임 여유가 줄어듦"}},
+   sub:"클라이언트에 따라 '그림자 + 전체 광원 효과 품질'로 표기"},
+
+  {id:"global_illumination_detail", sec:"DISPLAY", label:"전체 광원 효과 (GI)", grade:"C", kind:"int",
+   preset:{min:0,low:1,mid:1,high:1}, gloss:{0:"끔",1:"낮음·광원 켬",2:"높음"},
+   easy:"전체 광원 효과 (빛 반사)",
+   what:"화면 전체의 간접광(빛 반사) 계산 단계입니다. 0은 끔, 1은 광원을 켠 채 세부만 낮춘 값입니다.",
+   vis:[3,"실내·동굴 밝기와 반사가 확 달라짐"],
+   perf:[3,"끄면 프레임 여유가 늘지만 장면이 어두워짐"],
+   fx:{down:{vis:"실내·동굴이 어두워지고 빛 반사가 사라짐", perf:"프레임 여유 소폭 증가"},
+       up:{vis:"빛 반사가 살아나 장면이 밝아짐", perf:"계산량 증가"}},
+   sub:"값 0 = GI 끔(최대 절감) · 1은 광원을 켠 채 세부만 낮춘 값입니다",
+   note:"'빛 반사 효과' 키인지 '그림자+전체 광원 효과 품질' 키인지 아직 1.0 원본으로 확정하지 못했습니다. 두 해석 모두 0이 가장 가벼운 값입니다."},
+
+  {id:"water_detail", sec:"DISPLAY", label:"물 세부 표현", grade:"A", kind:"int",
+   preset:{min:0,low:1,mid:1,high:1}, gloss:{0:"낮음",1:"중간"},
+   easy:"물 세부 표현",
+   what:"물 표면의 굴절과 물결 세부 단계입니다. 물가·항구 맵에서만 계산이 늘어납니다.",
+   vis:[2,"물결 디테일이 조금 단순해짐"],
+   perf:[2,"물가 구간에서만 영향, 화면 대비 이득이 괜찮은 편"],
+   fx:{down:{vis:"물결이 조금 단순해짐", perf:"물가 구간에서 프레임 여유"},
+       up:{vis:"물결이 세밀해짐", perf:"물가 구간에서 계산량 증가"}}},
+
+  {id:"light_quality", sec:"DISPLAY", label:"조명 수", grade:"B", kind:"int",
+   preset:{min:0,low:1,mid:2,high:2}, gloss:{0:"낮음",1:"중간",2:"높음"},
+   easy:"조명 수",
+   what:"한 화면에 동시에 계산하는 조명의 개수입니다. 스킬 이펙트와 횃불이 겹칠수록 무거워집니다.",
+   vis:[3,"횃불·스킬 불빛의 개수와 반짝임이 줄어듦"],
+   perf:[3,"불빛 많은 전투에서 프레임에 영향"],
+   fx:{down:{vis:"불빛이 단순해짐", perf:"불빛 많은 전투에서 프레임 여유"},
+       up:{vis:"불빛이 풍부해짐", perf:"전투 중 계산량 증가"}}},
+
+  {id:"screenspace_effects", sec:"DISPLAY", label:"화면 공간 효과", grade:"B", kind:"int",
+   preset:{min:0,low:null,mid:null,high:null}, gloss:{0:"끔",1:"낮음",2:"높음"},
+   easy:"화면 공간 효과 (음영 후처리)",
+   what:"화면에 보이는 픽셀만 보고 계산하는 후처리(음영·반사 계열)입니다. 커뮤니티 가이드가 제일 먼저 끄는 줄입니다.",
+   vis:[3,"화면이 조금 밋밋해지고 입체감이 줄어듦"],
+   perf:[3,"꺼 두면 전투 중 프레임이 눈에 띄게 편해진다는 가이드가 많음"],
+   fx:{down:{vis:"입체감·음영이 밋밋해짐", perf:"전투 중 프레임 여유"},
+       up:{vis:"음영이 살아남", perf:"후처리 계산 증가"}},
+   sub:"바깥 조명·반사 계열 후처리"},
+
+  {id:"screenspace_effects_resolution", sec:"DISPLAY", label:"화면 공간 효과 해상도", grade:"B", kind:"int",
+   preset:{min:0,low:null,mid:null,high:null}, gloss:{0:"낮음",1:"중간",2:"높음"},
+   easy:"화면 공간 효과 해상도",
+   what:"위 후처리를 몇 픽셀 단위로 계산할지 정합니다. 낮추면 그 효과만 거칠어집니다.",
+   vis:[1,"효과 경계가 살짝 거칠어짐"],
+   perf:[2,"위 항목과 같이 쓸 때만 의미 있음"],
+   fx:{down:{vis:"효과 경계가 조금 거칠어짐", perf:"후처리 계산 감소"},
+       up:{vis:"효과 경계가 매끄러워짐", perf:"후처리 계산 증가"}}},
+
+  {id:"texture_quality", sec:"DISPLAY", label:"텍스처 품질", grade:"A", kind:"tq",
+   preset:{min:"low",low:"medium",mid:"high",high:"high"}, gloss:{low:"낮음",medium:"중간",high:"높음"},
+   easy:"텍스처 품질 (표면 이미지 선명도)",
+   what:"벽·바닥·장비 표면 이미지의 해상도입니다. 프레임보다 그래픽 메모리(VRAM)를 가장 많이 먹습니다.",
+   vis:[3,"표면이 선명해지거나 뭉개짐"],
+   perf:[1,"프레임보다 VRAM을 먹음 — 8기가 이하면 높음에서 순간 끊김이 생길 수 있음"],
+   fx:{down:{vis:"표면이 조금 뭉개짐", perf:"VRAM 여유가 늘어 순간 끊김 감소"},
+       up:{vis:"표면이 선명해짐", perf:"VRAM 사용량 증가"}},
+   sub:"파일에 문자형(TextureQualityHigh)과 숫자형(2) 두 가지가 있습니다"},
+
+  {id:"texture_filtering", sec:"DISPLAY", label:"텍스처 필터링", grade:"B", kind:"tf",
+   preset:{min:1,low:4,mid:8,high:16}, gloss:{1:"삼선형",2:"2x",4:"4x",8:"8x",16:"16x"},
+   easy:"텍스처 필터링 (비스듬한 바닥 선명도)",
+   what:"비스듬히 보는 표면을 얼마나 매끄럽게 처리할지입니다. 1은 삼선형, 2·4·8·16은 비등방 배수입니다.",
+   vis:[2,"바닥을 비스듬히 볼 때 흐림 차이가 보임"],
+   perf:[1,"요즘 그래픽카드에서는 거의 공짜"],
+   fx:{down:{vis:"비스듬한 바닥이 조금 흐려짐", perf:"차이 거의 없음"},
+       up:{vis:"비스듬한 바닥이 선명해짐", perf:"차이 거의 없음"}}},
+
+  {id:"upscale_quality", sec:"DISPLAY", label:"업스케일 품질", grade:"A", kind:"lower",
+   family:["ultraperformance","performance","balanced","quality","ultraquality"],
+   preset:{min:"performance",low:"quality",mid:"quality",high:"quality"},
+   gloss:{ultraperformance:"울트라 성능",performance:"성능",balanced:"균형",quality:"품질",ultraquality:"울트라 품질"},
+   easy:"업스케일 품질 (DLSS·FSR·XeSS 단계)",
+   what:"낮은 해상도로 그린 화면을 늘려 그리는 업스케일러의 품질 단계입니다. 성능일수록 더 낮게 그려서 늘립니다.",
+   vis:[3,"성능으로 내리면 움직일 때 화면이 살짝 뭉개짐"],
+   perf:[5,"같은 그래픽카드에서 프레임 차이가 가장 크게 나는 손잡이"],
+   fx:{down:{vis:"움직일 때 화면이 살짝 뭉개짐", perf:"프레임이 크게 늘어남"},
+       up:{vis:"화면이 선명해짐", perf:"프레임이 크게 줄어듦"}},
+   sub:"업스케일 모드(DLSS/FSR/XeSS) 자체는 그래픽카드에 따라 지원이 갈려서 건드리지 않습니다"},
+
+  {id:"upscale_quality_xess", sec:"DISPLAY", label:"업스케일 품질 (XeSS)", grade:"A", kind:"lower",
+   family:["ultraperformance","performance","balanced","quality","ultraquality"],
+   preset:{min:"performance",low:"quality",mid:"quality",high:"quality"},
+   gloss:{ultraperformance:"울트라 성능",performance:"성능",balanced:"균형",quality:"품질",ultraquality:"울트라 품질"},
+   easy:"업스케일 품질 (XeSS 전용)",
+   what:"업스케일러를 XeSS로 쓸 때 따로 저장되는 품질 단계입니다. DLSS나 FSR을 쓰면 이 줄은 쓰이지 않습니다.",
+   vis:[3,"XeSS 사용 중일 때만 화면에 영향"],
+   perf:[4,"XeSS를 쓰는 그래픽카드에서만 효과"],
+   fx:{down:{vis:"XeSS 사용 중이면 조금 뭉개짐", perf:"XeSS 사용 중이면 프레임 상승"},
+       up:{vis:"XeSS 사용 중이면 선명해짐", perf:"XeSS 사용 중이면 프레임 하락"}}},
+
+  {id:"use_dynamic_resolution", sec:"DISPLAY", label:"동적 해상도", grade:"A", kind:"bool", light:true,
+   preset:{min:true,low:true,mid:false,high:false}, gloss:{true:"켬",false:"끔"},
+   easy:"동적 해상도 (자동으로 흐려져서 프레임 지킴)",
+   what:"프레임이 떨어지면 화면 해상도를 자동으로 낮춰 프레임을 지키는 기능입니다.",
+   vis:[3,"빠르게 움직일 때 화면이 순간적으로 흐려짐"],
+   perf:[4,"몹 몰릴 때 끊김 대신 흐림으로 버팁니다"],
+   fx:{down:{vis:"움직일 때 화면이 흐려질 수 있음", perf:"끊김 대신 프레임을 지켜 줌"},
+       up:{vis:"화면 선명도가 일정해짐", perf:"프레임이 떨어질 때 그대로 드러남"}}},
+
+  {id:"dynamic_resolution_fps", sec:"DISPLAY", label:"동적 해상도 목표 FPS", grade:"A", kind:"int",
+   preset:{min:60,low:null,mid:null,high:null},
+   easy:"동적 해상도 목표 프레임",
+   what:"동적 해상도가 지키려는 목표 프레임입니다. 낮추면 흐려지는 일이 줄고, 대신 프레임은 덜 지켜집니다.",
+   vis:[1,"목표를 낮추면 흐려지는 일이 줄어듦"],
+   perf:[2,"동적 해상도를 켠 경우에만 의미"],
+   fx:{down:{vis:"흐려지는 일이 줄어듦", perf:"프레임 방어가 약해짐"},
+       up:{vis:"흐려지는 일이 늘어남", perf:"프레임 방어가 강해짐"}},
+   sub:"최저사양에서만 60으로 고정 — 모니터가 60Hz면 그대로 두셔도 됩니다"},
+
+  {id:"triple_buffering", sec:"DISPLAY", label:"삼중 버퍼링", grade:"A", kind:"bool", light:false,
+   preset:{min:false,low:null,mid:null,high:null}, gloss:{true:"켬",false:"끔"},
+   easy:"삼중 버퍼링 (화면 미리 그려 두기)",
+   what:"화면을 한 장 더 미리 그려 두는 방식입니다. 끄면 입력 지연이 줄고, 켜면 끊김이 부드러워집니다.",
+   vis:[1,"끄면 화면 찢어짐(티어링)이 보일 수 있음"],
+   perf:[1,"프레임 수치보다 입력 반응에 영향"],
+   fx:{down:{vis:"화면 찢어짐이 보일 수 있음", perf:"입력 반응이 조금 빨라짐"},
+       up:{vis:"화면이 부드러워짐", perf:"입력 반응이 조금 늦어짐"}}},
+
+  {id:"use_dynamic_particle_culling2", sec:"DISPLAY", label:"동적 컬링", grade:"A", kind:"bool", light:true,
+   aliases:["use_dynamic_particle_culling"],
+   preset:{min:true,low:true,mid:null,high:null}, gloss:{true:"켬",false:"끔"},
+   easy:"동적 컬링 (안 보이는 이펙트 계산 건너뛰기)",
+   what:"화면에 안 보이거나 멀리 있는 파티클(불꽃·스킬 이펙트)을 아예 계산하지 않고 건너뜁니다.",
+   vis:[1,"거의 눈에 안 띔"],
+   perf:[4,"몹·파티클이 몰릴 때 CPU 부하를 줄여 줌"],
+   fx:{down:{vis:"차이 거의 없음", perf:"파티클 계산을 건너뛰어 부하 감소"},
+       up:{vis:"차이 거의 없음", perf:"안 보이는 이펙트까지 계산"}},
+   sub:"이전 빌드 파일은 접미사 없이 use_dynamic_particle_culling 으로 저장돼 있습니다"},
+
+  /* ---------- SOUND ---------- */
+  {id:"channel_count", sec:"SOUND", label:"사운드 채널 수", grade:"A", kind:"lower",
+   family:["low","medium","high"], preset:{min:"low",low:null,mid:null,high:null},
+   gloss:{low:"낮음",medium:"중간",high:"높음"},
+   easy:"사운드 동시 채널 수 (몹 수십 마리 터질 때 소리 계산량)",
+   what:"동시에 재생·믹싱하는 소리의 개수입니다. 몹이 수십 마리 한꺼번에 터지면 이 계산이 몰립니다. 인게임 그래픽 메뉴에는 없는 사운드 쪽 부담입니다.",
+   vis:[0,"화면 변화 없음 — 겹치는 소리만 조금 정리"],
+   perf:[3,"몹 몰림 끊김의 원인이 오디오일 때 효과가 큼"],
+   fx:{down:{vis:"화면 변화 없음, 겹치는 효과음만 조금 줄어듦", perf:"오디오 계산 부담 감소"},
+       up:{vis:"화면 변화 없음", perf:"오디오 계산 부담 증가"}},
+   sub:"몹이 몰릴 때 오디오 연산으로 끊기는 경우가 있어 최저사양에서만 낮춥니다"},
+
+  {id:"reverb_enabled2", sec:"SOUND", label:"리버브", grade:"A", kind:"bool", light:false,
+   preset:{min:null,low:null,mid:null,high:null}, toggle:"reverb", gloss:{true:"켬",false:"끔"},
+   easy:"리버브 (동굴 울림)",
+   what:"동굴·성당 같은 공간의 울림을 계산하는 사운드 후처리입니다. 꺼도 소리는 그대로 나고 울림만 빠집니다.",
+   vis:[0,"화면 변화 없음, 소리의 울림만 빠짐"],
+   perf:[2,"오디오 연산 감소 → 몹 몰릴 때 도움"],
+   fx:{down:{vis:"화면 변화 없음, 울림이 사라짐", perf:"오디오 연산 감소"},
+       up:{vis:"화면 변화 없음", perf:"오디오 연산 증가"}}},
+
+  {id:"sound_effects_volume2", sec:"SOUND", label:"효과음 음량", grade:"A", kind:"int",
+   preset:{min:null,low:null,mid:null,high:null}, toggle:"sfx",
+   easy:"효과음 음량",
+   what:"효과음 크기입니다. 프레임과는 거의 무관하고, 무음으로 플레이할 때 쓰는 옵션입니다.",
+   vis:[0,"화면 변화 없음"],
+   perf:[1,"성능 목적이 아니라 소리 취향 옵션"],
+   fx:{down:{vis:"화면 변화 없음", perf:"성능 효과 거의 없음"},
+       up:{vis:"화면 변화 없음", perf:"성능 효과 거의 없음"}}},
+
+  /* ---------- UI / GENERAL ---------- */
+  {id:"reduce_user_interface_animations", sec:"UI", label:"UI 애니메이션 줄이기", grade:"B", kind:"bool", light:true,
+   preset:{min:true,low:true,mid:true}, toggle:"uianim", gloss:{true:"켬",false:"끔"},
+   easy:"UI 애니메이션 줄이기",
+   what:"창이 열리고 닫히는 애니메이션을 끕니다. 인벤토리·지도를 자주 열면 체감이 조금 있습니다.",
+   vis:[1,"창이 툭 하고 바로 뜸"],
+   perf:[1,"체감 프레임이 아주 조금 좋아짐"],
+   fx:{down:{vis:"창이 즉시 뜸", perf:"아주 조금 이득"},
+       up:{vis:"창 애니메이션 복귀", perf:"아주 조금 손해"}}},
+
+  {id:"engine_multithreading_mode", sec:"GENERAL", label:"엔진 멀티스레딩", grade:"A", kind:"lower",
+   family:["enabled","disabled"], preset:{min:"enabled",low:"enabled",mid:null,high:null},
+   gloss:{enabled:"켬",disabled:"끔"},
+   easy:"엔진 멀티스레딩 (CPU 코어 여러 개 쓰기)",
+   what:"여러 CPU 코어에 작업을 나눠 돌리는 기능입니다. 6코어 이상이면 켜 두는 게 좋습니다.",
+   vis:[0,"화면 변화 없음"],
+   perf:[3,"CPU 병목에서 프레임 들쭉날쭉 완화"],
+   fx:{down:{vis:"화면 변화 없음", perf:"CPU 병목 완화"},
+       up:{vis:"화면 변화 없음", perf:"한 코어에 몰려 끊길 수 있음"}},
+   sub:"이미 켜져 있으면 그대로 둡니다"},
+
+  {id:"framerate_limit_enabled", sec:"DISPLAY", label:"전경 FPS 제한 켜기", grade:"A", kind:"bool", light:false,
+   preset:{min:null,low:null,mid:null,high:null}, toggle:"fps", gloss:{true:"켬",false:"끔"},
+   easy:"프레임 상한 켜기",
+   what:"프레임 최대치를 정해 발열·소음을 줄입니다. 끊김을 고치는 옵션이 아니라 제한하는 옵션입니다.",
+   vis:[0,"화면 변화 없음"],
+   perf:[1,"프레임 수치를 '지키는' 게 아니라 '제한'함"],
+   fx:{down:{vis:"화면 변화 없음", perf:"발열·소음 감소"},
+       up:{vis:"화면 변화 없음", perf:"발열·소음 증가"}}},
+
+  {id:"framerate_limit", sec:"DISPLAY", label:"전경 FPS 최대값", grade:"A", kind:"int",
+   preset:{min:null,low:null,mid:null,high:null}, toggle:"fps",
+   easy:"프레임 상한 값",
+   what:"모니터 주사율보다 2~3 낮게 잡으면 프레임이 튀지 않고 발열·소음이 줄어듭니다.",
+   vis:[0,"화면 변화 없음"],
+   perf:[1,"끊김 해결과는 별개"],
+   fx:{down:{vis:"화면 변화 없음", perf:"발열·소음 감소"},
+       up:{vis:"화면 변화 없음", perf:"발열·소음 증가"}}},
+
+  {id:"background_framerate_limit_enabled", sec:"DISPLAY", label:"백그라운드 FPS 제한", grade:"A", kind:"bool", light:false,
+   preset:{min:null,low:null,mid:null,high:null}, toggle:"fps", gloss:{true:"켬",false:"끔"},
+   easy:"창 내렸을 때 프레임 제한",
+   what:"게임 창을 내렸을 때 프레임을 제한해 다른 프로그램을 편하게 합니다.",
+   vis:[0,"화면 변화 없음"],
+   perf:[1,"게임 중 성능과 무관"],
+   fx:{down:{vis:"화면 변화 없음", perf:"백그라운드 자원 절약"},
+       up:{vis:"화면 변화 없음", perf:"백그라운드 자원 사용"}}},
+
+  {id:"background_framerate_limit", sec:"DISPLAY", label:"백그라운드 FPS", grade:"A", kind:"int",
+   preset:{min:null,low:null,mid:null,high:null}, toggle:"fps",
+   easy:"창 내렸을 때 프레임 값",
+   what:"창을 내렸을 때 유지할 프레임입니다. 기본 30이면 충분합니다.",
+   vis:[0,"화면 변화 없음"],
+   perf:[1,"게임 중 성능과 무관"],
+   fx:{down:{vis:"화면 변화 없음", perf:"백그라운드 자원 절약"},
+       up:{vis:"화면 변화 없음", perf:"백그라운드 자원 사용"}}}
+];
+
+const SECTION_LABEL = {DISPLAY:"[DISPLAY] 그래픽", SOUND:"[SOUND] 사운드", UI:"[UI] 인터페이스", GENERAL:"[GENERAL] 일반"};
+const DONTLIST = [
+  ["adapter_name / adapter_uid","그래픽카드·모니터 식별값"],
+  ["resolution_width / resolution_height","창 해상도"],
+  ["renderer_type (또는 device_type)","렌더러 DX12 / Vulkan"],
+  ["vsync","수직 동기화"],
+  ["hdr / scene_brightness / ui_brigthness","화면 밝기·HDR"],
+  ["upscale / upscale_resolution / upscale_sharpness","업스케일 모드·렌더 해상도·선명도"],
+  ["bloom_strength / camera_zrotation / screen_shake_v2","연출 취향 항목"],
+  ["master_volume2 · music_volume2 등","음량 전반"],
+  ["[ACTION_KEYS] [WASD_ACTION_KEYS] 전체","키바인딩"],
+  ["[LOGIN] [NETWORKING] [CACHED_DATA]","계정·네트워크·캐시"]
+];
+const PRESET_NAME = {min:"최저사양", low:"저사양", mid:"중사양", high:"고사양 최적화"};
+
+/* ============================================================
+   상태
+   ============================================================ */
+const state = {
+  fileName:"", bom:false, lines:[], parsed:false,
+  preset:"min", reco:"", recoTouched:false,
+  tg:{reverb:true, snd:false, sfx:false, uianim:true, fps:false, fpsVal:141},
+  spec:{gpuTier:0, vram:0, ram:0, res:0, goal:"stutter", gpuName:"", cores:0, screen:""},
+  out:"", rows:[], counts:{}
+};
+
+const $ = function(s,r){ return (r||document).querySelector(s); };
+const $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},1900); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ============================================================
+   파서 — BOM / CRLF / 줄 순서 / 모르는 키 전부 보존
+   ============================================================ */
+function parse(raw){
+  var bom=false, t=raw;
+  if(t.charCodeAt(0)===0xFEFF){ bom=true; t=t.slice(1); }
+  var parts=t.split(/(\r\n|\n|\r)/);
+  var lines=[], sec=null;
+  for(var i=0;i<parts.length;i+=2){
+    var content=parts[i];
+    var eol=parts[i+1]||"";
+    if(content==="" && eol==="" && i===parts.length-1) break;
+    var line={content:content, eol:eol, section:sec, key:null, value:null, head:null, gap:""};
+    var trimmed=content.trim();
+    var m=/^\[(.+)\]$/.exec(trimmed);
+    if(m){ sec=m[1]; line.section=sec; }
+    else if(trimmed && trimmed.charAt(0)!==";" && trimmed.charAt(0)!=="#"){
+      var eq=content.indexOf("=");
+      if(eq>0){
+        line.key=content.slice(0,eq).trim();
+        line.head=content.slice(0,eq+1);
+        var rest=content.slice(eq+1);
+        var gm=/^\s*/.exec(rest);
+        line.gap=gm?gm[0]:"";
+        line.value=rest.trim();
+      }
+    }
+    lines.push(line);
+  }
+  return {bom:bom, lines:lines};
+}
+
+function findLine(sp){
+  var keys=[sp.id].concat(sp.aliases||[]);
+  for(var i=0;i<state.lines.length;i++){
+    var l=state.lines[i];
+    if(!l.key) continue;
+    if(l.section!==sp.sec) continue;
+    for(var k=0;k<keys.length;k++){
+      if(l.key.toLowerCase()===keys[k].toLowerCase()) return l;
+    }
+  }
+  return null;
+}
+
+function mapOfLines(){
+  var m={};
+  state.lines.forEach(function(l){ if(l.key) m[l.key.toLowerCase()]=l.value; });
+  return m;
+}
+
+/* ============================================================
+   값 인코딩 — 현재 형식을 감지해서 같은 형식으로 씀
+   ============================================================ */
+function caseOf(cur){
+  var u=cur.toUpperCase();
+  if(cur===u) return "upper";
+  if(cur===cur.toLowerCase()) return "lower";
+  return "cap";
+}
+function applyCase(word, style){
+  if(style==="upper") return word.toUpperCase();
+  if(style==="lower") return word.toLowerCase();
+  return word.charAt(0).toUpperCase()+word.slice(1);
+}
+function encode(sp, cur, target){
+  if(cur==="" && sp.kind!=="int") return null;
+  switch(sp.kind){
+    case "bool":
+      if(/^true$/i.test(cur))  return target?"true":"false";
+      if(/^false$/i.test(cur)) return target?"true":"false";
+      if(cur==="1"||cur==="0") return target?"1":"0";
+      return null;
+    case "lower":
+      if(sp.family.indexOf(cur.toLowerCase())<0) return null;
+      return applyCase(String(target).toLowerCase(), caseOf(cur));
+    case "int":
+      if(cur!=="" && !/^-?\d+(\.\d+)?$/.test(cur)) return null;
+      if(typeof target!=="number" || !isFinite(target)) return null;
+      return String(Math.round(target));
+    case "tf":
+      if(cur!=="" && !/^\d+$/.test(cur)) return null;
+      return String(target);
+    case "tq":
+      if(/^TextureQuality/i.test(cur)) return "TextureQuality"+target.charAt(0).toUpperCase()+target.slice(1);
+      if(/^\d+$/.test(cur)){
+        var idx={low:0,medium:1,high:2}[target];
+        return idx===undefined?null:String(idx);
+      }
+      return null;
+    default:
+      return null;
+  }
+}
+
+/* ============================================================
+   무게(비용) — 방향 판단용. 클수록 무겁다
+   ============================================================ */
+function weightOf(sp, val){
+  if(val===null||val===undefined) return null;
+  var v=String(val).toLowerCase();
+  if(sp.kind==="bool"){
+    var tv = (v==="true"||v==="1");
+    if(!(v==="true"||v==="false"||v==="1"||v==="0")) return null;
+    return (tv === !!sp.light) ? 0 : 1;
+  }
+  if(sp.kind==="lower"){ var i=sp.family.indexOf(v); return i<0?null:i; }
+  if(sp.kind==="tq"){
+    if(/^texturequality/.test(v)) return {low:0,medium:1,high:2}[v.replace("texturequality","")];
+    if(/^\d+$/.test(v)) return parseInt(v,10);
+    return null;
+  }
+  var n=parseFloat(v);
+  return isFinite(n)?n:null;
+}
+
+/* ============================================================
+   프리셋 → 목표값
+   ============================================================ */
+function targetFor(sp){
+  if(sp.toggle){
+    if(sp.toggle==="reverb") return state.tg.reverb?false:null;
+    if(sp.toggle==="sfx")    return state.tg.sfx?0:null;
+    if(sp.toggle==="uianim") return state.tg.uianim?true:null;
+    if(sp.toggle==="fps"){
+      if(!state.tg.fps) return null;
+      if(sp.id==="framerate_limit_enabled") return true;
+      if(sp.id==="framerate_limit") return state.tg.fpsVal;
+      if(sp.id==="background_framerate_limit_enabled") return true;
+      if(sp.id==="background_framerate_limit") return 30;
+    }
+  }
+  if(sp.id==="channel_count" && state.tg.snd) return "low";
+  var v=sp.preset?sp.preset[state.preset]:null;
+  return (v===undefined)?null:v;
+}
+
+/* ============================================================
+   계산
+   ============================================================ */
+function compute(){
+  var rows=[], changed=0, same=0, missing=0, skipped=0, format=0;
+  var edits=[];
+  for(var i=0;i<SPEC.length;i++){
+    var sp=SPEC[i];
+    var line=findLine(sp);
+    var target=targetFor(sp);
+    var row={sp:sp, line:line, before:null, after:null, status:"", reason:""};
+
+    if(!line){
+      row.status="missing"; missing++;
+      row.reason="이 파일에 이 키가 없습니다";
+    }else{
+      row.before=line.value;
+      if(target===null){
+        row.status="skip"; skipped++;
+        row.reason=(sp.toggle?"선택 사항 — 켜면 적용":"이 프리셋에서는 유지");
+      }else{
+        var enc=encode(sp,line.value,target);
+        if(enc===null){
+          row.status="format"; format++;
+          row.reason="현재 값 형식을 알 수 없어 건너뜁니다";
+        }else if(enc===line.value){
+          row.status="same"; same++; row.after=enc;
+        }else{
+          row.status="change"; changed++; row.after=enc;
+          edits.push({line:line, value:enc});
+        }
+      }
+    }
+    rows.push(row);
+  }
+
+  var patch={};
+  edits.forEach(function(e){ patch[state.lines.indexOf(e.line)] = e.value; });
+  var out="";
+  for(var j=0;j<state.lines.length;j++){
+    var L=state.lines[j];
+    var content=L.content;
+    if(Object.prototype.hasOwnProperty.call(patch,j)){
+      content=L.head+L.gap+patch[j];
+    }
+    out+=content+L.eol;
+  }
+  state.out=out;
+  state.rows=rows;
+  state.counts={changed:changed,same:same,missing:missing,skipped:skipped,format:format};
+  return rows;
+}
+
+/* ============================================================
+   방향별 체감 문구
+   ============================================================ */
+function fxOf(r){
+  var sp=r.sp;
+  if(r.status==="missing"){
+    return {kind:"miss", vis:"이 빌드 파일에는 이 키가 없어서 게임 옵션에서 직접 바꿔야 합니다",
+            perf:"파일에 없으면 새로 만들지 않습니다"};
+  }
+  if(r.status==="format"){
+    return {kind:"miss", vis:"값 형식을 알 수 없어 그대로 둡니다", perf:"형식을 모르면 건드리지 않습니다"};
+  }
+  if(r.status==="skip"){
+    return {kind:"same", vis:"이 프리셋에서는 값을 바꾸지 않습니다", perf:"필요하면 선택 사항에서 켜세요"};
+  }
+  if(r.status==="same"){
+    return {kind:"same", vis:"이미 같은 값이라 바뀌는 게 없습니다", perf:"이 옵션에서는 얻는 게 없습니다"};
+  }
+  var wb=weightOf(sp,r.before), wa=weightOf(sp,r.after);
+  if(wb===null||wa===null||wb===wa){
+    var f0=sp.fx&&sp.fx.down?sp.fx.down:null;
+    return f0?{kind:"chg", vis:f0.vis, perf:f0.perf}:{kind:"chg", vis:"값이 바뀝니다", perf:""};
+  }
+  var dir = (wa<wb) ? "down" : "up";
+  var f=sp.fx&&sp.fx[dir];
+  if(!f) return {kind:"chg", vis:"값이 바뀝니다", perf:""};
+  return {kind:"chg", dir:dir, vis:f.vis, perf:f.perf};
+}
+
+function stars(n){
+  var s="";
+  for(var i=1;i<=5;i++) s += (i<=n? "★" : '<span class="off">★</span>');
+  return s;
+}
+function visBadge(v){
+  var names=["없음","살짝","중간","큼"];
+  return '<span class="badge3 b-vis'+v+'">'+names[v]+'</span>';
+}
+
+/* ============================================================
+   렌더 — 요약 · 예상 체감 · 행
+   ============================================================ */
+function renderSummary(){
+  var c=state.counts, host=$("#summary");
+  var pills=[
+    {t:c.changed+"줄 변경", cls:"c"},
+    {t:c.same+"줄 이미 같음", cls:"s"}
+  ];
+  if(c.missing) pills.push({t:c.missing+"개 키 없음", cls:"m"});
+  if(c.format) pills.push({t:c.format+"개 형식 미확인", cls:"m"});
+  host.innerHTML="";
+  pills.forEach(function(p){ var d=document.createElement("span"); d.className="pill "+p.cls; d.textContent=p.t; host.appendChild(d); });
+}
+
+function renderFeel(){
+  var host=$("#feelstrip");
+  var chg=state.rows.filter(function(r){return r.status==="change";});
+  if(!chg.length){
+    host.innerHTML='<div class="fi"><b>예상 체감</b><span class="v">바뀌는 줄이 없습니다</span></div>'+
+                   '<div class="fi"><b>안내</b><span>다른 프리셋을 고르거나 선택 사항을 켜 보세요</span></div>';
+    return;
+  }
+  var perfSum=0, visMax=0, wsum=0;
+  chg.forEach(function(r){ perfSum += (r.sp.perf?r.sp.perf[0]:1); visMax=Math.max(visMax, r.sp.vis?r.sp.vis[0]:0); });
+  var perfAvg=perfSum/chg.length;
+  var perfRounded=Math.max(1,Math.min(5,Math.round(perfAvg)));
+  var visNames=["없음","살짝","중간","큼"];
+  host.innerHTML =
+    '<div class="fi"><b>프레임 기대</b><span class="v">'+perfRounded+' / 5</span><span class="stars">'+stars(perfRounded)+'</span></div>'+
+    '<div class="fi"><b>화질 손해</b><span class="v">'+visNames[visMax]+'</span>'+
+      '<span class="gloss">바뀌는 '+chg.length+'줄 중 가장 큰 영향 기준 · 측정값 아님</span></div>';
+}
+
+function renderRows(){
+  var rows=state.rows, host=$("#rows");
+  host.innerHTML="";
+  var groups={};
+  rows.forEach(function(r){ (groups[r.sp.sec]=groups[r.sp.sec]||[]).push(r); });
+  var order=["DISPLAY","SOUND","UI","GENERAL"];
+  order.forEach(function(sec){
+    var list=groups[sec];
+    if(!list||!list.length) return;
+    var show=list.filter(function(r){ return r.status!=="skip"; });
+    if(!show.length) return;
+    var g=document.createElement("div"); g.className="grp";
+    var h=document.createElement("h4");
+    h.textContent=SECTION_LABEL[sec]||("["+sec+"]");
+    g.appendChild(h);
+    show.forEach(function(r){ g.appendChild(rowEl(r)); });
+    host.appendChild(g);
+  });
+
+  var skipped=rows.filter(function(r){return r.status==="skip";}).map(function(r){return r.sp.label;});
+  if(skipped.length){
+    var p=document.createElement("p"); p.className="hint"; p.style.marginTop="12px";
+    p.textContent="이 프리셋에서 그대로 두는 항목: "+skipped.join(" · ");
+    host.appendChild(p);
+  }
+}
+
+function rowEl(r){
+  var sp=r.sp, el=document.createElement("div");
+  el.className="row"; el.setAttribute("data-st", r.status);
+
+  var lab=document.createElement("div"); lab.className="rlabel";
+  var ln=document.createElement("div"); ln.className="ln";
+  var b=document.createElement("b"); b.textContent=sp.easy||sp.label; ln.appendChild(b);
+  var c=document.createElement("code"); c.textContent=sp.label+" · "+sp.id; ln.appendChild(c);
+  lab.appendChild(ln);
+  if(sp.what){ var w=document.createElement("span"); w.className="what"; w.textContent=sp.what; lab.appendChild(w); }
+  if(sp.note){ var n=document.createElement("span"); n.className="note"; n.textContent="⚠ "+sp.note; lab.appendChild(n); }
+
+  var vals=document.createElement("div"); vals.className="rvals";
+  var before=document.createElement("span"); before.className="v"+(r.status==="missing"?" none":"");
+  before.textContent=(r.before===null||r.before===undefined)?"없음":r.before;
+  vals.appendChild(before);
+  if(r.status==="change"||r.status==="same"){
+    var ar=document.createElement("span"); ar.className="arr"; ar.textContent="→"; vals.appendChild(ar);
+    var af=document.createElement("span"); af.className="v "+(r.status==="change"?"after":"same"); af.textContent=r.after; vals.appendChild(af);
+    var gl=glossOf(sp,r.after);
+    if(gl){ var gs=document.createElement("span"); gs.className="gloss"; gs.textContent="("+gl+")"; vals.appendChild(gs); }
+  }
+  lab.appendChild(vals);
+
+  var st=document.createElement("div"); st.className="rstat";
+  if(r.status==="change"){ st.classList.add("b"); st.textContent="변경"; }
+  else if(r.status==="same"){ st.textContent="그대로"; }
+  else if(r.status==="missing"){ st.textContent="없음"; }
+  else if(r.status==="format"){ st.classList.add("w"); st.textContent="건너뜀"; }
+  if(r.reason && (r.status==="missing"||r.status==="format")){ st.title=r.reason; }
+
+  var wrap=document.createElement("div"); wrap.className="fxwrap";
+  var fxgrid=document.createElement("div"); fxgrid.className="fxgrid";
+  var fx=fxOf(r);
+  var fx1=document.createElement("div"); fx1.className="fx"+(fx.kind==="chg"?" chg":(fx.kind==="same"?" same":""));
+  fx1.innerHTML='<span class="lab">바뀌면</span><span><b style="color:#ffd0dc;font-weight:700">화면</b> '+esc(fx.vis)+'</span>';
+  var fx2=document.createElement("div"); fx2.className="fx"+(fx.kind==="chg"?" chg":(fx.kind==="same"?" same":""));
+  fx2.innerHTML='<span class="lab">바뀌면</span><span><b style="color:#ffd0dc;font-weight:700">프레임</b> '+esc(fx.perf)+'</span>';
+  fxgrid.appendChild(fx1); fxgrid.appendChild(fx2);
+
+  var fxs=document.createElement("div"); fxs.className="fxgrid";
+  var f1=document.createElement("div"); f1.className="fx";
+  f1.innerHTML='<span class="lab">화질</span><span>'+visBadge(sp.vis?sp.vis[0]:0)+' '+(sp.vis?esc(sp.vis[1]):"")+'</span>';
+  var f2=document.createElement("div"); f2.className="fx";
+  f2.innerHTML='<span class="lab">성능</span><span><span class="stars">'+stars(sp.perf?sp.perf[0]:1)+'</span> '+(sp.perf?esc(sp.perf[1]):"")+'</span>';
+  fxs.appendChild(f1); fxs.appendChild(f2);
+
+  wrap.appendChild(fxs); wrap.appendChild(fxgrid);
+  el.appendChild(lab); el.appendChild(st); el.appendChild(wrap);
+  return el;
+}
+
+function glossOf(sp,val){
+  if(!sp.gloss || val===null || val===undefined) return "";
+  var k=String(val).toLowerCase();
+  return sp.gloss[k]||sp.gloss[val]||"";
+}
+
+function renderPreview(){
+  var head="";
+  if(state.bom) head="(BOM 포함) ";
+  $("#preview").textContent="— "+head+state.fileName+" —\n"+state.out.replace(/\r\n/g,"\n");
+}
+
+function renderProof(){
+  var host=$("#proofBody");
+  if(host.dataset.done) return;
+  host.dataset.done="1";
+  var html="";
+  html+="<p><b>1.0에서 값이 확정된 근거</b></p><ul>";
+  html+="<li>설정 파일 경로·이름: 1.0에서도 <code style='font-family:ui-monospace,Menlo,monospace'>%USERPROFILE%\\Documents\\My Games\\Path of Exile 2\\poe2_production_Config.ini</code> 그대로(PCGamingWiki 2026-12-13 갱신).</li>";
+  html+="<li>업스케일러: 1.0.0 패치노트에서 DLSS 4.5 / FSR 4.1(비AMD 3.1.6) / XeSS 3.0 / XeLL로 교체. 그래서 모드 자체는 건드리지 않고 <b>품질 단계만</b> 조정합니다.</li>";
+  html+="<li>V-Sync는 0.5.4e(2026-07-29)부터 <code style='font-family:ui-monospace,Menlo,monospace'>Locked</code>가 기본이고 Adaptive는 GGG가 비권장 → 그래서 vsync는 아예 건드리지 않습니다.</li>";
+  html+="<li>키 이름·값 형식은 2024-12 ~ 2026-02에 공개된 실제 설정 파일 5종(맥 호환 모드, RTX 3090, RX 7800 XT, RX 6600, Exile-UI 사용자)에서 반복 확인했습니다.</li>";
+  html+="<li>'Lighting'은 값이 2개(그림자 / 그림자+전체 광원)이고 'Shadow + GI Quality'가 따로 있는 구조 — pcoptimizedsettings 측정 원문과 Destructoid·epiccarry 1.0 가이드가 일치합니다.</li>";
+  html+="</ul>";
+  html+="<p><b>아직 1.0 원본 파일로 확정하지 못한 3가지 (그래서 표시를 달아 둡니다)</b></p><ul>";
+  html+="<li><b>① 전체 광원 효과(GI) 키</b> — 이 키가 '빛 반사 효과'인지 '그림자+전체 광원 효과 품질'인지 1.0 파일에서 확인하지 못했습니다. 값 0은 두 해석 모두 '가장 가벼운 값'이라 최저사양에서만 0을 씁니다.</li>";
+  html+="<li><b>② 텍스처 품질 숫자형(0~2)의 방향</b> — '0=낮음'으로 가정합니다(실제 사례 1건뿐).</li>";
+  html+="<li><b>③ 물·조명의 3단계 값 존재 여부</b> — 변환기는 0·1만 쓰고 2는 새로 쓰지 않습니다. 그리고 <b>태양 그림자 품질</b>은 이름이 확실한 키를 실제 파일에서 못 찾아 <b>아예 건드리지 않습니다.</b></li>";
+  html+="</ul>";
+  html+="<p><b>절대 건드리지 않는 항목</b></p><ul>";
+  DONTLIST.forEach(function(p){ html+="<li><code style='font-family:ui-monospace,Menlo,monospace'>"+esc(p[0])+"</code> — "+esc(p[1])+"</li>"; });
+  html+="</ul>";
+  html+="<p><b>안전 규칙</b> — ① 파일에 실제로 있는 키만 고칩니다(없으면 새로 만들지 않음) ② 값 형식은 현재 값에서 읽어 그 형식대로 씁니다 ③ 형식을 모르면 그 줄은 건너뜁니다 ④ 나머지 줄은 BOM·줄바꿈까지 글자 그대로 보존합니다.</p>";
+  host.innerHTML=html;
+}
+
+function rerender(){
+  if(!state.parsed) return;
+  compute();
+  renderSummary(); renderFeel(); renderRows(); renderPreview();
+  var c=state.counts;
+  $("#dlNote").textContent = c.changed
+    ? "이번에 "+c.changed+"줄이 바뀝니다. 나머지 "+(state.lines.filter(function(l){return l.key;}).length-c.changed)+"줄은 그대로입니다."
+    : "지금 설정이면 바뀌는 줄이 없습니다. 다른 프리셋을 골라 보세요.";
+  markReco();
+}
+
+/* ============================================================
+   사양 자동 감지
+   ============================================================ */
+function setSrc(id, kind, text){
+  var el=$("#"+id);
+  if(!el) return;
+  el.className="src "+(kind==="auto"?"auto":(kind==="manual"?"manual":"unknown"));
+  el.textContent=text;
+}
+function rowUnk(id, on){
+  var el=$("#ag"+id);
+  if(!el) return;
+  if(on) el.classList.add("unk"); else el.classList.remove("unk");
+}
+
+function parseGpuName(renderer, vendor){
+  var r=String(renderer||""), v=String(vendor||"");
+  // ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)
+  var m=/ANGLE\s*\(([^)]*)\)/i.exec(r);
+  if(m){
+    var parts=m[1].split(",").map(function(s){return s.trim();});
+    if(parts.length>=2){
+      var cand=parts[1].replace(/Direct3D\d+/i,"").replace(/vs_\d+_\d+/i,"").replace(/ps_\d+_\d+/i,"").replace(/D3D\d+/i,"").trim();
+      if(cand) return cand.replace(/\s+/g," ");
+    }
+    if(parts[0]) return parts[0].replace(/\s+/g," ");
+  }
+  return (r+" "+v).replace(/\s+/g," ").trim();
+}
+
+function tierFromName(name){
+  var n=String(name||"").toLowerCase();
+  if(!n) return 0;
+  // 소프트웨어 렌더러
+  if(/swiftshader|llvmpipe|software|microsoft basic|mesa offscreen/.test(n)) return -1;
+  // NVIDIA RTX 50/40/30/20
+  var rtx=/(rtx|geforce rtx)\s*(\d{4})/.exec(n);
+  if(rtx){
+    var num=parseInt(rtx[2],10);
+    if(num>=4070) return 5;
+    if(num>=4060) return 4;
+    if(num>=3080) return 5;
+    if(num>=3060) return 4;
+    if(num>=3050) return 3;
+    if(num>=2060) return 3;
+    if(num>=2050) return 2;
+    return 3;
+  }
+  var rtxS=/\brtx\s*s\b/.test(n); if(rtxS) return 4;
+  var gtx=/(gtx|geforce gtx)\s*(\d{3,4})/.exec(n);
+  if(gtx){
+    var g=parseInt(gtx[2],10);
+    if(g>=1660) return 3;
+    if(g>=1070) return 3;
+    if(g>=1060) return 2;
+    if(g>=1650) return 2;
+    if(g>=1050) return 1;
+    if(g>=970) return 2;
+    return 1;
+  }
+  var gt=/geforce\s+gt\s*(\d{3})/.exec(n); if(gt) return 1;
+  // AMD
+  var rx=/(rx|radeon rx)\s*(\d{4})/.exec(n);
+  if(rx){
+    var a=parseInt(rx[2],10);
+    if(a>=7800) return 5;
+    if(a>=7600) return 4;
+    if(a>=6600) return 3;
+    if(a>=5600) return 2;
+    if(a>=580) return 2;
+    if(a>=570) return 1;
+    return 2;
+  }
+  if(/rx\s*6\d{3}\s*m/.test(n)) return 5;
+  if(/radeon\s+vii|vega\s*(56|64)/.test(n)) return 3;
+  if(/radeon\s+graphics|vega\s*\d+|radeon\(tm\) graphics/.test(n)) return 1;
+  // Intel
+  if(/arc\s*a7/.test(n)) return 4;
+  if(/arc\s*a5|arc\s*a3/.test(n)) return 3;
+  if(/iris\s*xe\s*max/.test(n)) return 2;
+  if(/iris\s*xe|uhd\s*graphics|hd\s*graphics|intel\(r\)\s*graphics/.test(n)) return 1;
+  // Apple
+  if(/apple\s*m\d\s*(max|ultra)/.test(n)) return 5;
+  if(/apple\s*m\d\s*pro/.test(n)) return 4;
+  if(/apple\s*m\d/.test(n)) return 3;
+  return 0;
+}
+
+function vramFromName(name){
+  var n=String(name||"").toLowerCase();
+  if(/4090|4080|3090|7900|6800 xt|7800 xt/.test(n)) return 12;
+  if(/4070|3080|3070|4060 ti|6700|6750|7700/.test(n)) return 12;
+  if(/4060|3060|2080|2070|6600|7600|arc a7/.test(n)) return 8;
+  if(/3050|2060|1660|1650|1060|580|570|arc a5|arc a3/.test(n)) return 6;
+  return 0;
+}
+
+function detectSpec(){
+  var out={ok:[], fail:[]};
+  var gpuName="", cores=0, mem=0, scr="";
+  // GPU (WebGL)
+  try{
+    var cv=document.createElement("canvas");
+    var gl=cv.getContext("webgl2")||cv.getContext("webgl")||cv.getContext("experimental-webgl");
+    if(gl){
+      var dbg=gl.getExtension("WEBGL_debug_renderer_info");
+      var rr=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+      var vv=dbg?gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR);
+      gpuName=parseGpuName(rr,vv);
+      if(gpuName) out.ok.push("gpu"); else out.fail.push("gpu");
+    }else{
+      out.fail.push("gpu");
+    }
+  }catch(e){ out.fail.push("gpu"); }
+
+  // CPU cores
+  try{
+    cores=parseInt(navigator.hardwareConcurrency,10);
+    if(cores>0) out.ok.push("cpu"); else out.fail.push("cpu");
+  }catch(e){ out.fail.push("cpu"); }
+
+  // RAM (Chrome/Edge only, 8GB 상한)
+  try{
+    mem=parseFloat(navigator.deviceMemory);
+    if(mem>0) out.ok.push("ram"); else out.fail.push("ram");
+  }catch(e){ out.fail.push("ram"); }
+
+  // Screen
+  try{
+    var w=Math.round((window.screen&&screen.width? screen.width:0));
+    var h=Math.round((window.screen&&screen.height? screen.height:0));
+    var dpr=window.devicePixelRatio||1;
+    if(w&&h){ scr=w+" × "+h+(dpr&&Math.abs(dpr-1)>0.01? " (배율 "+ (Math.round(dpr*100)/100) +")":""); out.ok.push("res"); }
+    else out.fail.push("res");
+  }catch(e){ out.fail.push("res"); }
+
+  return {gpuName:gpuName, cores:cores, mem:mem, screen:scr, ok:out.ok, fail:out.fail};
+}
+
+function applyDetect(d, silent){
+  var s=state.spec;
+  // GPU
+  if(d.gpuName){
+    s.gpuName=d.gpuName;
+    var tier=tierFromName(d.gpuName);
+    var soft = tier===-1;
+    var v=$("#agGpuV");
+    $("#agGpu").classList.toggle("unk", soft||tier===0);
+    if(soft){
+      v.innerHTML='소프트웨어 렌더러로 감지됨 — 실제 그래픽카드 이름이 아닙니다<small>브라우저가 그래픽카드 대신 소프트웨어로 화면을 그리고 있습니다(원격·가상 PC·그래픽 가속 꺼짐). 등급을 직접 골라 주세요.</small>';
+      setSrc("agGpuSrc","unknown","가려짐");
+    }else{
+      v.innerHTML=esc(d.gpuName)+'<small>'+(tier? "이 이름으로 등급 "+tier+" 추정 — 아래에서 고칠 수 있습니다":"이 이름으로 등급을 추정하지 못했습니다")+'</small>';
+      setSrc("agGpuSrc","auto","자동 감지");
+      if(tier>0 && !s.gpuTouched){
+        s.gpuTier=tier; $("#selGpu").value=String(tier);
+      }
+      s.gpuNameReal = (tier>0);
+      if(!s.vramTouched){
+        var vr=vramFromName(d.gpuName);
+        if(vr){ s.vram=vr; $("#selVram").value=String(vr); }
+      }
+    }
+  }else{
+    $("#agGpuV").innerHTML='브라우저가 그래픽카드 이름을 숨겼습니다(사생활 보호 모드·일부 브라우저).<small>아래 등급을 직접 골라 주세요.</small>';
+    setSrc("agGpuSrc","unknown","가려짐");
+    rowUnk("Gpu",true);
+  }
+  // CPU
+  if(d.cores){
+    s.cores=d.cores;
+    $("#agCpuV").innerHTML='논리 코어 <b>'+d.cores+'개</b><small>브라우저는 코어 수만 알려 주고, CPU 모델명은 숨깁니다. 모델명은 직접 확인하세요.</small>';
+    setSrc("agCpuSrc","auto","자동 감지");
+    rowUnk("Cpu",false);
+  }else{
+    $("#agCpuV").innerHTML='코어 수를 읽지 못했습니다.<small>작업 관리자 → 성능 → CPU에서 확인하세요.</small>';
+    setSrc("agCpuSrc","unknown","읽기 실패");
+    rowUnk("Cpu",true);
+  }
+  // RAM
+  if(d.mem){
+    s.ramDetected=d.mem;
+    var note = d.mem>=8 ? "8기가까지만 알려 주는 브라우저 한도에 걸렸을 수 있습니다. 실제가 16·32기가면 아래에서 고쳐 주세요."
+                        : "브라우저가 알려 준 값입니다.";
+    $("#agRamV").innerHTML='<b>'+d.mem+'기가 이상</b><small>'+note+'</small>';
+    setSrc("agRamSrc","auto","자동 감지");
+    rowUnk("Ram",false);
+    if(!s.ramTouched && d.mem<8){ s.ram=(d.mem<=4?4:8); $("#selRam").value=String(s.ram); }
+  }else{
+    $("#agRamV").innerHTML='메모리 값을 읽지 못했습니다(파이어폭스·사파리는 지원 안 함).<small>아래에서 직접 골라 주세요 — 8기가까지만 자동으로 알 수 있습니다.</small>';
+    setSrc("agRamSrc","unknown","지원 안 함");
+    rowUnk("Ram",true);
+  }
+  // Screen
+  if(d.screen){
+    s.screen=d.screen;
+    var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+    var guess = (sw>=3600||sh>=2100)?2160 : ((sw>=2400||sh>=1400)?1440:1080);
+    $("#agResV").innerHTML=esc(d.screen)+'<small>모니터 해상도입니다. 게임을 창 모드로 작게 켜면 실제 게임 해상도는 다를 수 있습니다.</small>';
+    setSrc("agResSrc","auto","자동 감지");
+    rowUnk("Res",false);
+    if(!s.resTouched && sw>=1200){ s.res=guess; $("#selRes").value=String(guess); }
+  }else{
+    $("#agResV").innerHTML='화면 크기를 읽지 못했습니다.<small>아래에서 직접 골라 주세요.</small>';
+    setSrc("agResSrc","unknown","읽기 실패");
+    rowUnk("Res",true);
+  }
+
+  if(!silent){
+    var got=d.ok.length, lost=d.fail.length;
+    $("#detectStat").textContent = got+"개 자동 감지"+(lost? " · "+lost+"개는 직접 골라 주세요":" · 전부 감지됨");
+    toast(got? "사양 "+got+"개를 읽었습니다" : "자동으로 읽을 수 있는 값이 없습니다 — 직접 골라 주세요");
+  }else{
+    $("#detectStat").textContent = d.ok.length? (d.ok.length+"개 자동 감지 · 나머지는 직접 선택") : "자동 감지된 값 없음 · 직접 선택";
+  }
+  renderDiag();
+}
+
+/* ============================================================
+   추천 로직
+   ============================================================ */
+function recommend(){
+  var s=state.spec;
+  var g=s.gpuTier, vram=s.vram, ram=s.ram, res=s.res, goal=s.goal;
+  if(!g) return null;
+
+  var reasons=[];
+  var preset;
+  var tierText={1:"내장그래픽·구형", 2:"입문용", 3:"보급형", 4:"중상급", 5:"고성능"}[g] || "확인 필요";
+
+  // 기본 매핑
+  if(g<=1) preset="min";
+  else if(g===2) preset="low";
+  else if(g===3) preset="mid";
+  else preset="high";
+
+  // 해상도·목표·메모리 보정
+  var notes=[];
+  if(res>=2160){ preset = (g<=2? "min" : (g===3? "low" : preset)); notes.push("4K는 픽셀 수가 FHD의 네 배라 같은 그래픽카드에서도 프레임이 크게 떨어집니다"); }
+  else if(res>=1440 && g===2){ preset="min"; notes.push("QHD에서는 입문용 그래픽카드에 최저사양이 안전합니다"); }
+  if(goal==="144" && g<=3){ preset = (preset==="high"?"mid":preset); notes.push("144 프레임 목표는 같은 그래픽카드에서 더 낮은 프리셋이 필요합니다"); }
+  if(goal==="144" && g===4) preset="mid";
+  if(ram && ram<=8 && preset!=="min"){ preset = (preset==="high"?"mid":"low"); notes.push("메모리 8기가는 텍스처·배경 로딩에서 병목이 생기기 쉬워 한 단계 낮췄습니다"); }
+  if(vram && vram<=6 && preset==="high"){ preset="mid"; notes.push("VRAM 6기가 이하에서는 텍스처 높음이 순간 끊김을 만들 수 있어 중사양으로 낮췄습니다"); }
+  if(vram && vram<=4) preset = (preset==="min"?"min":"low");
+  if(goal==="stutter" && g>=4 && preset==="high"){ /* 고사양 최적화 유지 + 사운드 토글 */ }
+
+  // 줄1: 입력 요약
+  var bits=[];
+  bits.push((s.gpuName && s.gpuNameReal? shortGpu(s.gpuName) : "직접 고른 그래픽카드 등급")+"("+tierText+")");
+  if(ram) bits.push("메모리 "+ram+"기가");
+  if(vram) bits.push("VRAM "+(vram>=12?"12기가 이상":vram+"기가"));
+  if(res) bits.push(res===2160?"4K":(res===1440?"QHD":"FHD"));
+  bits.push("코어 "+ (s.cores||"?") +"개");
+  reasons.push(bits.join(" · ")+" 조합입니다.");
+
+  // 줄2: 왜 이 프리셋인지
+  var why;
+  if(preset==="min"){
+    why="<b>최저사양</b>이 맞습니다. 그림자·광원·화면효과·물을 모두 끄고 사운드 채널까지 낮춰, 프레임을 가장 크게 벌어 주는 조합입니다.";
+  }else if(preset==="low"){
+    why="<b>저사양</b>이 맞습니다. 그림자·광원 같은 비싼 항목만 낮추고 텍스처·업스케일 품질은 지켜서, 화면이 무너지지 않으면서 끊김이 줄어듭니다.";
+  }else if(preset==="mid"){
+    why="<b>중사양</b>이 맞습니다. 그림자는 중간, 텍스처는 높음으로 두고 GI·물·동적 해상도만 정리해, 화질과 프레임을 같이 잡는 조합입니다.";
+  }else{
+    why="<b>고사양 최적화</b>가 맞습니다. 텍스처·필터링·업스케일은 최대로 두고, 화질 체감 없이 프레임만 먹는 네 줄(그림자·GI·물·조명)만 낮춥니다.";
+  }
+  if(notes.length) why += " "+notes[0]+".";
+
+  // 몹 몰림 불편이면 사운드 토글 안내
+  var extra = "";
+  if(goal==="stutter"){
+    extra = "몹 몰릴 때 끊김이면 <b>사운드 채널·리버브</b>도 같이 꺼 두세요. 인게임 그래픽 메뉴에는 없는 부담입니다.";
+  }else if(goal==="low"){
+    extra = "전체 프레임이 부족하면 <b>업스케일 품질을 성능</b>으로 한 단계 더 내리는 게 제일 효과가 큽니다.";
+  }else if(goal==="60"){
+    extra = "60 프레임이 목표면 <b>프레임 상한을 58</b> 정도로 고정하면 프레임이 튀지 않고 발열도 줄어듭니다.";
+  }else{
+    extra = "144 프레임 목표면 <b>업스케일 품질·동적 해상도</b>를 먼저 만지세요. 이 둘이 프레임 차이가 가장 큽니다.";
+  }
+
+  return {preset:preset, reasons:reasons, why:why, extra:extra, notes:notes};
+}
+
+function shortGpu(n){
+  var s=String(n).replace(/\(R\)|\(TM\)|Graphics|Direct3D11|D3D11/gi,"").replace(/\s+/g," ").trim();
+  if(s.length>34) s=s.slice(0,34)+"…";
+  return s;
+}
+
+function renderDiag(){
+  var host=$("#diag");
+  var r=recommend();
+  if(!r){
+    host.hidden=false;
+    host.innerHTML='<div class="top">3초 진단</div>'+
+      '<div class="pick" style="font-size:18px">그래픽카드 등급만 직접 골라 주세요</div>'+
+      '<p class="why">브라우저가 그래픽카드 이름을 읽지 못했습니다. 위 <b>그래픽카드 등급</b>에서 하나만 직접 고르면 바로 프리셋을 추천합니다.</p>';
+    return;
+  }
+  host.hidden=false;
+  var starsOf={min:2,low:3,mid:4,high:4};
+  var visOf={min:1,low:2,mid:2,high:2};
+  var st=starsOf[r.preset], vis=visOf[r.preset];
+  host.innerHTML=
+    '<div class="top">3초 진단 결과 · 추천 프리셋</div>'+
+    '<div class="pick">'+PRESET_NAME[r.preset]+'<em>4개 중 1순위</em></div>'+
+    '<p class="why">'+r.reasons[0]+'<br>'+r.why+'</p>'+
+    '<div class="foot">'+
+      '<div class="meter"><span>프레임 기대</span><span class="bar">'+bar(st)+'</span><span>'+st+'/5</span></div>'+
+      '<div class="meter"><span>화질 손해</span><span class="bar">'+bar(vis,true)+'</span><span>'+["없음","살짝","중간","큼"][vis]+'</span></div>'+
+    '</div>'+
+    '<div class="foot"><span class="fine">'+r.extra+'</span></div>'+
+    '<div class="foot"><button class="btn sm" id="applyReco" type="button">이 프리셋 적용하기</button>'+
+      '<span class="fine">적용하면 아래 3단계 카드에 표시되고, 파일을 넣으면 바뀌는 줄이 바로 나옵니다.</span></div>';
+  var btn=$("#applyReco");
+  if(btn) btn.addEventListener("click", function(){ applyPreset(r.preset, {auto:true, scroll:true}); });
+}
+
+function bar(n, inv){
+  var s="";
+  for(var i=1;i<=5;i++) s+='<i class="'+(i<=n?"on":"")+'"></i>';
+  return s;
+}
+
+function applyPreset(p, opts){
+  opts = opts || {};
+  state.preset=p;
+  $$(".pcard").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.preset===p)); });
+  state.tg.reverb = (p==="min");
+  state.tg.uianim = (p!=="high");
+  if(opts.auto){ state.tg.snd = (p==="min") || (state.spec.goal==="stutter"); }
+  $("#tgReverb").checked=state.tg.reverb;
+  $("#tgUiAnim").checked=state.tg.uianim;
+  $("#tgSnd").checked=state.tg.snd;
+  markReco();
+  rerender();
+  if(opts.scroll){
+    var t=$("#step3");
+    if(t && !t.hidden) t.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+
+function markReco(){
+  var r=recommend();
+  $$(".pcard").forEach(function(b){
+    var pn=b.querySelector(".pn");
+    var old=pn.querySelector(".reco");
+    if(old) old.remove();
+    if(r && r.preset===b.dataset.preset){
+      var sp=document.createElement("span"); sp.className="reco"; sp.textContent="추천";
+      pn.appendChild(sp);
+    }
+  });
+}
+
+/* ============================================================
+   ini 진단 — 파일에 적힌 현재 값 기준 '프레임을 가장 많이 깎는 항목'
+   ============================================================ */
+function diagnoseIni(){
+  var kv=mapOfLines();
+  var items=[];
+  function num(k, d){ var v=parseFloat(kv[k]); return isFinite(v)?v:d; }
+  function low(k, d){ return (kv[k]||"").toLowerCase() || d; }
+
+  var resW=num("resolution_width",0), resH=num("resolution_height",0);
+  var resPix = resW*resH;
+  var resFactor = resPix>=3800*2100 ? 2.0 : (resPix>=2500*1400 ? 1.45 : 1.0);
+  var gpu=kv["adapter_name"]||"";
+  var tier=gpu? tierFromName(gpu):0;
+
+  var shadow=low("shadow_type","");
+  var shadowW={low:0.2,medium:1.3,high:2.4,ultra:3.2}[shadow];
+  if(shadowW===undefined) shadowW=0;
+  if(shadowW>0) items.push({k:"그림자 품질", code:"shadow_type="+shadow, val:shadow+" ("+(GLOSS_SHADOW[shadow]||"?")+")",
+      w:shadowW*resFactor, why:"그림자는 픽셀 단위로 다시 계산됩니다. 해상도가 높을수록 비용도 같이 올라갑니다.", hop:"중간 이하로"});
+
+  var gi=parseFloat(kv["global_illumination_detail"]);
+  if(isFinite(gi) && gi>=1) items.push({k:"전체 광원 효과(GI)", code:"global_illumination_detail="+gi, val:String(gi),
+      w:0.9*resFactor, why:"간접광 계산. 끄면 실내가 어두워지지만 계산이 줄어듭니다. (키 매핑은 아직 미확정)", hop:"0(끔)으로", warn:true});
+
+  var sse=parseFloat(kv["screenspace_effects"]);
+  if(isFinite(sse) && sse>=1){
+    var sseRes=parseFloat(kv["screenspace_effects_resolution"]);
+    var w=(sse>=2?1.7:0.9) + (sseRes>=2?0.35:0);
+    items.push({k:"화면 공간 효과", code:"screenspace_effects="+sse+(isFinite(sseRes)?" / resolution="+sseRes:""),
+        val:String(sse)+(isFinite(sseRes)?" / "+sseRes:""), w:w*resFactor,
+        why:"화면 전체에 한 번 더 씌우는 후처리입니다. 커뮤니티 가이드가 제일 먼저 끄는 항목.", hop:"0(끔)으로"});
+  }
+
+  var light=parseFloat(kv["light_quality"]);
+  if(isFinite(light) && light>=1) items.push({k:"조명 수", code:"light_quality="+light, val:String(light),
+      w:(light>=2?1.5:0.6)*resFactor, why:"불빛이 많은 전투에서 계산이 몰립니다.", hop:"1(중간) 이하로"});
+
+  var water=parseFloat(kv["water_detail"]);
+  if(isFinite(water) && water>=1) items.push({k:"물 세부 표현", code:"water_detail="+water, val:String(water),
+      w:0.55*resFactor, why:"물가·항구에서만 계산되지만 들쭉날쭉한 끊김의 원인이 됩니다.", hop:"0으로"});
+
+  var uq=low("upscale_quality","");
+  var uqW={ultraperformance:0, performance:0.1, balanced:0.6, quality:1.4, ultraquality:1.8}[uq];
+  if(uqW!==undefined && uqW>0) items.push({k:"업스케일 품질", code:"upscale_quality="+kv["upscale_quality"], val:String(kv["upscale_quality"]),
+      w:uqW*resFactor, why:"같은 그래픽카드에서 프레임 차이가 가장 큰 손잡이입니다. 품질→성능이면 크게 늘어납니다.", hop:"성능(Performance)으로"});
+
+  var dyn=low("use_dynamic_resolution","");
+  if(dyn==="false" && resFactor>1) items.push({k:"동적 해상도 꺼짐", code:"use_dynamic_resolution=false", val:"끔",
+      w:1.0*resFactor, why:"해상도가 높은데 동적 해상도를 꺼 두면, 프레임이 떨어져도 화면을 낮춰 주지 않습니다.", hop:"켜기"});
+
+  var ch=low("channel_count","");
+  if(ch==="high"||ch==="medium") items.push({k:"사운드 채널 수", code:"channel_count="+kv["channel_count"], val:String(kv["channel_count"]),
+      w:1.15, why:"몹 수십 마리가 한꺼번에 터질 때 오디오 믹싱이 몰립니다. 인게임 그래픽 메뉴에는 없는 부담입니다.", hop:"낮음(low)으로"});
+
+  var rev=low("reverb_enabled2","");
+  if(rev==="true") items.push({k:"리버브", code:"reverb_enabled2=true", val:"켬",
+      w:0.8, why:"공간 울림 연산. 꺼도 소리는 그대로 나고 울림만 빠집니다.", hop:"끄기"});
+
+  var mt=low("engine_multithreading_mode","");
+  if(mt==="disabled") items.push({k:"엔진 멀티스레딩", code:"engine_multithreading_mode=disabled", val:"끔",
+      w:2.2, why:"CPU 코어를 하나만 쓰는 설정입니다. 켜면 프레임 들쭉날쭉이 줄어듭니다.", hop:"켜기"});
+
+  var uia=low("reduce_user_interface_animations","");
+  if(uia==="false") items.push({k:"UI 애니메이션", code:"reduce_user_interface_animations=false", val:"켜짐",
+      w:0.3, why:"창 열고 닫는 애니메이션. 영향은 작습니다.", hop:"줄이기"});
+
+  var texLow=low("texture_quality","");
+  if((texLow.indexOf("high")>=0 || texLow==="2") && tier>0 && tier<=2)
+    items.push({k:"텍스처 품질", code:"texture_quality="+kv["texture_quality"], val:String(kv["texture_quality"]),
+      w:0.9, why:"이 그래픽카드 등급에서는 높음이 VRAM을 넘겨 순간 끊김을 만들 수 있습니다.", hop:"중간으로"});
+
+  var tb=low("triple_buffering","");
+  if(tb==="true") items.push({k:"삼중 버퍼링", code:"triple_buffering=true", val:"켬",
+      w:0.25, why:"프레임 수치보다 입력 지연에 영향을 줍니다.", hop:"그대로 두기(권장)"});
+
+  items.sort(function(a,b){ return b.w-a.w; });
+  var top=items.slice(0,3);
+  var totalW=items.reduce(function(s,i){return s+i.w;},0)||1;
+
+  var host=$("#iniDiag");
+  var gpuLine = gpu? '<span class="pill">파일의 그래픽카드: '+esc(shortGpu(gpu))+'</span>' : "";
+  var resLine = (resW&&resH)? '<span class="pill">게임 해상도 '+resW+' × '+resH+'</span>' : "";
+  var soundLine = kv["channel_count"]? '<span class="pill">사운드 채널 '+esc(kv["channel_count"])+'</span>' : "";
+
+  var rowsHtml="";
+  if(!top.length){
+    rowsHtml='<p class="hint" style="margin:6px 0">비싼 값으로 켜져 있는 항목을 찾지 못했습니다. 이미 상당히 낮게 잡혀 있습니다.</p>';
+  }else{
+    top.forEach(function(it,i){
+      rowsHtml+='<div class="crime">'+
+        '<div class="no">'+(i+1)+'</div>'+
+        '<div class="nm">'+esc(it.k)+' <code>'+esc(it.code)+'</code>'+
+          '<small>'+esc(it.why)+(it.warn?' <b style="color:var(--warn)">⚠ 키 매핑 미확정</b>':'')+'</small></div>'+
+        '<div class="val">지금 <b>'+esc(it.val)+'</b></div>'+
+      '</div>';
+    });
+  }
+
+  host.innerHTML=
+    '<div class="inidiag">'+
+      '<div class="ih"><b>이 설정 파일에서 프레임을 가장 많이 깎아 먹는 항목</b>'+
+        (top.length?'<span class="pill">상위 '+top.length+'개</span>':'')+ gpuLine + resLine + soundLine +
+      '</div>'+
+      '<div class="ib">'+rowsHtml+
+        (top.length?'<div class="fixtip">→ <b>'+esc(top[0].k)+'</b>부터 <b>'+esc(top[0].hop)+'</b> 바꾸는 게 순서상 이득입니다.'+
+          (top[0].warn? ' <span style="color:var(--warn)">(이 키는 매핑이 확정되지 않아 0으로만 씁니다)</span>':'')+'</div>':'')+
+        '<div class="fixtip" style="margin-top:6px">추천 프리셋을 적용하면 위 항목들이 한 번에 정리됩니다. '+
+          '<button class="btn sm" id="iniApply" type="button" style="margin-top:8px">추천 프리셋 보기</button></div>'+
+      '</div>'+
+      '<div class="if">이 순위는 <b>파일에 적힌 값</b>과 커뮤니티 벤치마크에서 알려진 상대 비용을 곱해 만든 <b>추정</b>입니다. 실제 프레임 측정값이 아닙니다. 해상도가 높을수록 같은 옵션의 비용도 커지도록 계산했습니다.'+
+        (resPix>=2500*1400? ' <b>해상도 자체가 가장 큰 비중</b>이지만, 이 도구는 해상도를 건드리지 않습니다.':'')+
+      '</div>'+
+    '</div>';
+
+  var ib=$("#iniApply");
+  if(ib) ib.addEventListener("click", function(){
+    var r=recommend();
+    if(r){ applyPreset(r.preset,{auto:true, scroll:true}); toast("추천 프리셋을 적용했습니다"); }
+    else { toast("1단계에서 그래픽카드 등급을 먼저 골라 주세요"); $("#step1").scrollIntoView({behavior:"smooth"}); }
+  });
+}
+const GLOSS_SHADOW={low:"낮음",medium:"중간",high:"높음",ultra:"울트라"};
+
+/* ============================================================
+   파일 넣기
+   ============================================================ */
+function loadText(text, name, isSample){
+  var p=parse(text);
+  var keyLines=p.lines.filter(function(l){return l.key;});
+  var sections=p.lines.filter(function(l){return l.content.trim().charAt(0)==="[";});
+  var hasDisplay=false, looksPoe1=false;
+  p.lines.forEach(function(l){
+    if(/^\[DISPLAY\]$/i.test(l.content.trim())) hasDisplay=true;
+    if(l.key==="dx11_antialias_mode"||l.key==="post_processing"||l.key==="directx_version") looksPoe1=true;
+  });
+
+  var info=$("#fileInfo"); info.hidden=false;
+  info.className="finfo"+(looksPoe1?" warn":"");
+  var crlf=/\r\n/.test(text);
+
+  if(!hasDisplay){
+    info.className="finfo bad";
+    info.innerHTML='<div class="hd"><span class="dot"></span><b>이 파일에는 [DISPLAY] 섹션이 없습니다</b></div>'+
+      '<div class="meta"><span>PoE2 설정 파일이 맞는지 확인해 주세요. 파일 이름은 <b>poe2_production_Config.ini</b> 입니다.</span></div>';
+    $("#step3").hidden=true; $("#step4").hidden=true; $("#step5").hidden=true;
+    $("#iniDiag").innerHTML="";
+    state.parsed=false;
+    return;
+  }
+
+  state.fileName=name; state.bom=p.bom; state.lines=p.lines; state.parsed=true;
+
+  info.innerHTML=
+    '<div class="hd"><span class="dot"></span><b>'+esc(name)+'</b> <span style="color:var(--muted);font-size:12.5px">불러왔습니다'+(isSample?" (샘플)":"")+'</span></div>'+
+    '<div class="meta">'+
+      '<span>크기 <b>'+(text.length>=1024?(text.length/1024).toFixed(1)+" KB":text.length+" B")+'</b></span>'+
+      '<span>줄 <b>'+p.lines.length+'</b></span>'+
+      '<span>섹션 <b>'+sections.length+'</b></span>'+
+      '<span>설정 줄 <b>'+keyLines.length+'</b></span>'+
+      '<span>인코딩 <b>'+(p.bom?"UTF-8 BOM":"UTF-8")+' / '+(crlf?"CRLF":"LF")+'</b></span>'+
+    '</div>'+
+    (looksPoe1?'<div class="meta" style="color:var(--warn)"><span>⚠ 1편(PoE1) 파일로 보이는 흔적이 있습니다. 값이 안 맞으면 2편 폴더의 파일인지 확인하세요.</span></div>':'');
+
+  $("#step3").hidden=false; $("#step4").hidden=false; $("#step5").hidden=false;
+  diagnoseIni();
+  rerender();
+  if(!isSample) $("#step3").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function readFile(file){
+  var fr=new FileReader();
+  fr.onload=function(){
+    var buf=new Uint8Array(fr.result);
+    var hasBom=buf.length>2 && buf[0]===0xEF && buf[1]===0xBB && buf[2]===0xBF;
+    var body=hasBom?buf.subarray(3):buf;
+    var text;
+    try{ text=new TextDecoder("utf-8").decode(body); }
+    catch(e){ text=new TextDecoder("utf-8",{fatal:false}).decode(body); }
+    loadText((hasBom?"\uFEFF":"")+text, file.name, false);
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+var drop=$("#drop");
+drop.addEventListener("click",function(){ $("#fileInput").click(); });
+drop.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("#fileInput").click(); }});
+$("#fileInput").addEventListener("change",function(e){ if(e.target.files&&e.target.files[0]) readFile(e.target.files[0]); });
+["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave","dragend"].forEach(function(ev){ drop.addEventListener(ev,function(){ drop.classList.remove("over"); }); });
+drop.addEventListener("drop",function(e){
+  e.preventDefault(); drop.classList.remove("over");
+  var f=e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f) readFile(f);
+});
+document.addEventListener("dragover",function(e){ e.preventDefault(); });
+document.addEventListener("drop",function(e){
+  e.preventDefault();
+  if(e.target && e.target.closest && e.target.closest("#drop")) return;
+  var f=e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f) readFile(f);
+});
+
+/* ============================================================
+   경로 복사 / 샘플
+   ============================================================ */
+function copyText(txt, okMsg){
+  var done=function(){ toast(okMsg||"복사했습니다"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("복사가 막혔습니다. 직접 선택해 주세요."); }
+    document.body.removeChild(ta);
+  }
+}
+$("#copyPath").addEventListener("click",function(){
+  copyText("%USERPROFILE%\\Documents\\My Games\\Path of Exile 2","경로를 복사했습니다. Win+R 에 붙여넣으세요");
+});
+$("#copyResult").addEventListener("click",function(){ copyText(state.out,"결과 텍스트를 복사했습니다"); });
+$("#downloadGuide").addEventListener("click",function(){
+  copyText(
+"1. 게임을 완전히 종료합니다.\n"+
+"2. 내 문서\\My Games\\Path of Exile 2 폴더에서 poe2_production_Config.ini 를 복사해 poe2_production_Config.backup.ini 로 이름을 바꿔 둡니다.\n"+
+"3. 받은 poe2_production_Config.ini 를 같은 폴더에 덮어씁니다.\n"+
+"4. 게임을 켜고 옵션 > 그래픽에서 값이 바뀌었는지 확인합니다.\n"+
+"되돌리기: backup.ini 를 원래 이름으로 바꿔 덮어쓰면 끝.",
+"설치 순서를 복사했습니다");
+});
+
+/* ============================================================
+   프리셋 / 토글 / 사양 선택
+   ============================================================ */
+$$(".pcard").forEach(function(btn){
+  btn.addEventListener("click",function(){ applyPreset(btn.dataset.preset); });
+});
+$("#tgReverb").addEventListener("change",function(e){ state.tg.reverb=e.target.checked; rerender(); });
+$("#tgSnd").addEventListener("change",function(e){ state.tg.snd=e.target.checked; rerender(); });
+$("#tgSfx").addEventListener("change",function(e){ state.tg.sfx=e.target.checked; rerender(); });
+$("#tgUiAnim").addEventListener("change",function(e){ state.tg.uianim=e.target.checked; rerender(); });
+$("#tgFps").addEventListener("change",function(e){ state.tg.fps=e.target.checked; rerender(); });
+$("#fpsVal").addEventListener("input",function(e){
+  var v=parseInt(e.target.value,10);
+  if(isFinite(v)&&v>=30&&v<=480){ state.tg.fpsVal=v; rerender(); }
+});
+
+$("#selGpu").addEventListener("change",function(e){
+  state.spec.gpuTier=parseInt(e.target.value,10)||0;
+  state.spec.gpuTouched=true;
+  if(state.spec.gpuTier) setSrc("agGpuSrc","manual","직접 선택");
+  renderDiag();
+});
+$("#selVram").addEventListener("change",function(e){
+  state.spec.vram=parseInt(e.target.value,10)||0; state.spec.vramTouched=true; renderDiag();
+});
+$("#selRam").addEventListener("change",function(e){
+  state.spec.ram=parseInt(e.target.value,10)||0; state.spec.ramTouched=true; renderDiag();
+});
+$("#selRes").addEventListener("change",function(e){
+  state.spec.res=parseInt(e.target.value,10)||0; state.spec.resTouched=true; renderDiag();
+});
+$("#selGoal").addEventListener("change",function(e){
+  state.spec.goal=e.target.value;
+  renderDiag();
+});
+$("#detectBtn").addEventListener("click",function(){
+  var d=detectSpec();
+  applyDetect(d,false);
+});
+
+/* ============================================================
+   다운로드
+   ============================================================ */
+$("#downloadBtn").addEventListener("click",function(){
+  if(!state.parsed) return;
+  var text=(state.bom?"\uFEFF":"")+state.out;
+  var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download="poe2_production_Config.ini";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1200);
+  toast("다운로드했습니다 — 백업 먼저, 그다음 덮어쓰기");
+});
+
+/* ============================================================
+   옵션 사전
+   ============================================================ */
+function dictList(){
+  var arr=SPEC.slice();
+  var f=($("#dictFilter button[aria-pressed='true']")||{}).dataset;
+  var mode=f? f.f : "all";
+  if(mode==="perf") arr.sort(function(a,b){ return (b.perf?b.perf[0]:0)-(a.perf?a.perf[0]:0); });
+  else if(mode==="vis0") arr=arr.filter(function(a){ return a.vis && a.vis[0]===0; });
+  else if(mode==="sound") arr=arr.filter(function(a){ return a.sec==="SOUND"; });
+  else if(mode==="visual") arr=arr.filter(function(a){ return a.sec==="DISPLAY" && a.vis && a.vis[0]>=2; });
+  return arr;
+}
+function renderDict(){
+  var host=$("#dictGrid");
+  host.innerHTML="";
+  var arr=dictList();
+  var maxPerf=5;
+  arr.forEach(function(sp){
+    var d=document.createElement("div"); d.className="dcard";
+    var rk = (sp.perf&&sp.perf[0]>=4) ? '<span class="rk">프레임 효과 큼</span>' : (sp.vis&&sp.vis[0]===0? '<span class="rk" style="background:#63c08c;color:#0d1a12">화질 손해 없음</span>' : "");
+    d.innerHTML=
+      '<div class="dh"><b>'+esc(sp.easy||sp.label)+'</b>'+rk+'</div>'+
+      '<code>'+esc(sp.id)+'</code>'+
+      '<p class="dw">'+esc(sp.what||"")+'</p>'+
+      '<div class="dfx">'+
+        '<div class="fx"><span class="lab">화질</span><span>'+visBadge(sp.vis?sp.vis[0]:0)+' '+esc(sp.vis?sp.vis[1]:"")+'</span></div>'+
+        '<div class="fx"><span class="lab">성능</span><span><span class="stars">'+stars(sp.perf?sp.perf[0]:1)+'</span> '+esc(sp.perf?sp.perf[1]:"")+'</span></div>'+
+      '</div>';
+    host.appendChild(d);
+  });
+}
+$$("#dictFilter button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#dictFilter button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    renderDict();
+  });
+});
+
+/* ============================================================
+   샘플
+   ============================================================ */
+var SAMPLE=[
+"[LOGIN]","gateway_auto_select=false","seen_intro=true","gateway_id=Seoul",
+"[DISPLAY]",
+"resolution_width=1920","resolution_height=1080","renderer_type=DirectX12",
+"fullscreen=false","maximize_window=false","borderless_windowed_fullscreen=true",
+"shadow_type=High","vsync=Locked","use_dynamic_particle_culling2=true",
+"screenspace_effects=2","screenspace_effects_resolution=2","light_quality=2",
+"texture_filtering=8","upscale=DLSS","upscale_sharpness=0.2","upscale_quality=Quality",
+"upscale_quality_xess=Performance","upscale_resolution=UltraQuality","reflex_mode=LowLatency",
+"hdr=false","scene_brightness=1","ui_brigthness=1","use_dynamic_resolution=false",
+"dynamic_resolution_fps=60","water_detail=1","global_illumination_detail=1",
+"bloom_strength=0.5","time_manipulation_effects=true","quality=true","screen_shake_v2=true",
+"camera_zrotation=true","triple_buffering=true","texture_quality=TextureQualityHigh",
+"framerate_limit=144","framerate_limit_enabled=true","background_framerate_limit=30",
+"background_framerate_limit_enabled=true",
+"adapter_name=NVIDIA GeForce RTX 3060 - Generic PnP Monitor","adapter_uid=00000000-00002515-00",
+"[SOUND]","master_volume2=60","sound_effects_volume2=55","ambient_sound_volume2=40",
+"music_volume2=25","dialogue_sound_volume2=80","item_filter_sound_volume2=60",
+"reverb_enabled2=true","mute_in_background=true","channel_count=high",
+"audio_device_id=스피커 (Realtek(R) Audio)",
+"[UI]","show_corner_map=true","minimap_zoom=0","reduce_user_interface_animations=false",
+"[GENERAL]","engine_multithreading_mode=enabled","crossplay_disabled=false","user_input_mode=wasd",
+"[NETWORKING]","networking_type=auto",""
+].join("\r\n");
+
+$("#sampleBtn").addEventListener("click",function(){
+  loadText("\uFEFF"+SAMPLE,"poe2_production_Config.ini",true);
+});
+
+/* ============================================================
+   초기화
+   ============================================================ */
+renderProof();
+renderDict();
+(function init(){
+  var d=detectSpec();
+  applyDetect(d,true);
+  renderDiag();
+  markReco();
+})();
+})();
+</script>
+</body>
+</html>
