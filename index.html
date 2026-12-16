@@ -33,8 +33,8 @@
   header.hero{padding:38px 0 22px;text-align:left}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:12px;color:var(--muted)}
   .brand i{display:inline-block;width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,var(--wine-l),var(--wine));box-shadow:0 0 14px var(--wine-glow)}
-  h1{font-size:clamp(26px,6.4vw,40px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.02em;font-weight:850}
-  h1 span{color:var(--wine-l)}
+  #tab-ini h1{font-size:clamp(26px,6.4vw,40px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.02em;font-weight:850}
+  #tab-ini h1 span{color:var(--wine-l)}
   .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .chips li{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:#cdbcc4;background:rgba(255,255,255,.02)}
@@ -51,7 +51,7 @@
   .num{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-weight:800;
        background:linear-gradient(135deg,var(--wine-l),var(--wine));color:#fff}
   .card > .lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
-  h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px;font-weight:700}
+  #tab-ini h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px;font-weight:700}
 
   /* ---------- auto detect ---------- */
   .autobar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -75,14 +75,14 @@
   .pickrow{display:grid;gap:9px;grid-template-columns:1fr 1fr;margin-top:11px}
   @media(min-width:760px){.pickrow{grid-template-columns:1fr 1fr 1fr 1fr}}
   .pickrow label{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--dim);font-weight:700;margin-bottom:4px}
-  select{
+  #tab-ini select{
     font-family:inherit;font-size:13px;width:100%;padding:9px 10px;border-radius:9px;
     border:1px solid var(--line2);background:#0e0b0d;color:var(--text);appearance:none;
     background-image:linear-gradient(45deg,transparent 50%,#8d7883 50%),linear-gradient(135deg,#8d7883 50%,transparent 50%);
     background-position:calc(100% - 16px) 50%, calc(100% - 11px) 50%;
     background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px;
   }
-  select:focus-visible{outline:2px solid rgba(163,40,63,.6);outline-offset:1px}
+  #tab-ini select:focus-visible{outline:2px solid rgba(163,40,63,.6);outline-offset:1px}
 
   /* recommendation */
   .diag{
@@ -121,10 +121,10 @@
   }
   .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
   @media(max-width:639px){ .pathbox code{white-space:normal;word-break:break-all;line-height:1.5} }
-  kbd{font-family:inherit;background:#2a2026;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12px}
+  #tab-ini kbd{font-family:inherit;background:#2a2026;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12px}
 
   /* ---------- buttons ---------- */
-  button{font-family:inherit;font-size:14px;cursor:pointer}
+  #tab-ini button{font-family:inherit;font-size:14px;cursor:pointer}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     border:1px solid var(--line2); background:#241c21; color:var(--text);
@@ -203,7 +203,7 @@
   .tg.warnb{border-color:rgba(226,180,92,.32)}
   .tg .warn{color:var(--warn);font-size:12px;margin-top:5px;display:block}
   .tg .fpsrow{display:flex;align-items:center;gap:8px;margin-top:8px}
-  input[type=number]{
+  #tab-ini input[type=number]{
     font-family:inherit;font-size:13.5px;width:84px;padding:7px 9px;border-radius:8px;
     border:1px solid var(--line2);background:#0e0b0d;color:var(--text);
   }
@@ -275,16 +275,16 @@
   .fx.chg .lab{color:#e79aae}
   .fx.same{opacity:.62}
 
-  details{margin-top:14px;border:1px solid var(--line);border-radius:11px;background:#161114;overflow:hidden}
-  details summary{cursor:pointer;padding:11px 13px;font-size:13px;font-weight:650;color:#d7c4cd;list-style:none;display:flex;justify-content:space-between;align-items:center}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"＋";color:var(--dim);font-weight:400}
-  details[open] summary::after{content:"－"}
-  details .body{padding:2px 13px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-  details .body p{margin:10px 0}
-  details .body ul{margin:8px 0;padding-left:18px}
-  details .body li{margin:4px 0}
-  pre{background:#0d0a0c;border:1px solid var(--line);border-radius:9px;padding:12px;overflow:auto;max-height:340px;
+  #tab-ini details{margin-top:14px;border:1px solid var(--line);border-radius:11px;background:#161114;overflow:hidden}
+  #tab-ini details summary{cursor:pointer;padding:11px 13px;font-size:13px;font-weight:650;color:#d7c4cd;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  #tab-ini details summary::-webkit-details-marker{display:none}
+  #tab-ini details summary::after{content:"＋";color:var(--dim);font-weight:400}
+  #tab-ini details[open] summary::after{content:"－"}
+  #tab-ini details .body{padding:2px 13px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  #tab-ini details .body p{margin:10px 0}
+  #tab-ini details .body ul{margin:8px 0;padding-left:18px}
+  #tab-ini details .body li{margin:4px 0}
+  #tab-ini pre{background:#0d0a0c;border:1px solid var(--line);border-radius:9px;padding:12px;overflow:auto;max-height:340px;
       font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55;color:#c9b7c0;margin:10px 0 0}
 
   /* ---------- dictionary ---------- */
@@ -315,8 +315,8 @@
   .warnbox{border:1px solid rgba(226,180,92,.35);background:rgba(226,180,92,.07);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#e8d3ac;margin-top:14px;line-height:1.6}
   .warnbox b{color:#f5dfb6}
 
-  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;line-height:1.75}
-  footer b{color:#b9a5af}
+  #tab-ini footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;line-height:1.75}
+  #tab-ini footer b{color:#b9a5af}
 
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
@@ -326,10 +326,293 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+  /* ============ 버건디 PoE2 툴박스 — 상단 탭 ============ */
+  .tbxbar{padding:20px 0 0}
+  .tbxbrand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .tbxbrand i{display:inline-block;width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,var(--wine-l),var(--wine));box-shadow:0 0 14px var(--wine-glow)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .tabbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);background:#1b1518;color:#d8c4cd;text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.25;transition:.15s}
+  .tabbtn:hover{border-color:var(--wine-l);color:#fff}
+  .tabbtn.on{background:linear-gradient(135deg,var(--wine-l),var(--wine));border-color:#9b2842;color:#fff;box-shadow:0 10px 24px -16px rgba(224,85,110,.9)}
+  .tabbtn:focus-visible{outline:2px solid rgba(224,85,110,.6);outline-offset:2px}
+  @media(max-width:520px){.tabbtn{font-size:12.5px;padding:8px 10px}}
+  .tabpane[hidden]{display:none}
+  #tab-item .pic-app{max-width:none;padding:0 0 40px;color:#f2e8eb}
+  /* ---- 탭 3: 패치 요약 ---- */
+  .tp-hero{padding:30px 0 10px}
+  .tp-hero .tbxbrand{margin-bottom:10px}
+  .tp-hero h1{font-size:clamp(26px,6.4vw,38px);line-height:1.18;margin:0 0 10px;letter-spacing:-.02em;font-weight:850}
+  .tp-hero h1 span{color:var(--wine-l)}
+  .tp-sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .tp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tp-chips li{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:#cdbcc4;background:rgba(255,255,255,.02)}
+  .tp-chips li.hot{border-color:rgba(163,40,63,.5);background:rgba(107,29,47,.25);color:#f0c9d3}
+  .tp-card{background:linear-gradient(180deg,var(--panel) 0%, var(--bg2) 100%);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:0 18px 40px -28px rgba(0,0,0,.9)}
+  .tp-card h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .tp-when{font-size:11.5px;font-weight:700;color:#f0c9d3;background:rgba(107,29,47,.32);border:1px solid rgba(163,40,63,.5);border-radius:999px;padding:2px 9px;letter-spacing:.02em}
+  .tp-now{font-size:11.5px;font-weight:700;color:#e8cfae;background:rgba(226,180,92,.12);border:1px solid rgba(226,180,92,.38);border-radius:999px;padding:2px 9px}
+  .tp-card ul{margin:8px 0 0;padding-left:18px}
+  .tp-card li{margin:5px 0;font-size:13.5px;line-height:1.55;color:#e6d6dd}
+  .tp-card li b{color:#fff}
+  .tp-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#0d0a0c;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#e2ccd6}
+  .tp-src{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.55;color:var(--dim);overflow-wrap:anywhere}
+  .tp-src a{color:#d8a7b5}
+  .tp-note{margin:12px 0 0;font-size:12px;color:var(--dim);line-height:1.6}
+
+  /* ===== TAB 2: 아이템 유효옵 판독기 (.pic- 스코프) ===== */
+
+  /* ===== PoE2 아이템 유효옵 판독기 — burgundy dark theme (탭 통합용 .pic- 스코프) ===== */
+
+  .pic-app{
+    --bg:#140d10; --bg2:#191015; --panel:#1b1115; --panel2:#22151b; --panel3:#281920;
+    --line:#36232c; --line2:#4a2e3a;
+    --wine:#b22943; --wine-l:#e0556e; --wine-deep:#6B1D2F; --wine-glow:rgba(224,85,110,.22);
+    --text:#f2e8eb; --muted:#b29da6; --dim:#826d77;
+    --ok:#6fd39a; --warn:#e7ba5e; --bad:#ee8277; --info:#83aede; --violet:#c39be0;
+    --r:16px;
+    max-width:1000px; margin:0 auto; padding:0 18px 64px;
+    font-size:16px; line-height:1.6;
+    box-sizing:border-box;
+  }
+  .pic-app *{box-sizing:border-box}
+  .pic-app button{font-family:inherit;font-size:14px;cursor:pointer}
+  .pic-app :focus-visible{outline:2px solid var(--wine-l); outline-offset:2px; border-radius:6px}
+
+  /* hero */
+  .pic-hero{padding:36px 0 8px}
+  .pic-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:12px;color:var(--muted)}
+  .pic-brand i{display:inline-block;width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,var(--wine-l),var(--wine));box-shadow:0 0 14px var(--wine-glow)}
+  .pic-hero h1{font-size:clamp(27px,6.4vw,42px);line-height:1.16;margin:14px 0 10px;letter-spacing:-.02em;font-weight:850}
+  .pic-hero h1 span{color:var(--wine-l)}
+  .pic-sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .pic-sub b{color:#f6d7df;font-weight:700}
+  .pic-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .pic-chips li{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:#d3c0c8;background:rgba(255,255,255,.02)}
+  .pic-chips li.hot{border-color:rgba(224,85,110,.5);background:rgba(178,41,67,.22);color:#ffd3dc}
+
+  /* cards */
+  .pic-card{
+    background:linear-gradient(180deg,var(--panel) 0%, #170f13 100%);
+    border:1px solid var(--line); border-radius:var(--r);
+    padding:20px; margin:16px 0; position:relative;
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);
+  }
+  .pic-card > h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+  .pic-num{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-weight:800;
+           background:linear-gradient(135deg,var(--wine-l),var(--wine));color:#fff}
+  .pic-lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .pic-lead kbd{font-family:inherit;background:#2a1b22;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12px;color:#f0d8e0}
+
+  /* input */
+  .pic-textarea{
+    width:100%; min-height:196px; resize:vertical;
+    background:#0f0a0d; color:#efdfe5; border:1px solid var(--line); border-radius:12px;
+    padding:14px 15px; font-size:13.5px; line-height:1.62;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Malgun Gothic",monospace;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .pic-textarea::placeholder{color:#6c5a63}
+  .pic-textarea:focus{border-color:var(--wine-l); box-shadow:0 0 0 3px rgba(224,85,110,.14); outline:none}
+
+  .pic-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .pic-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border:1px solid var(--line2); background:#261a20; color:var(--text);
+    padding:9px 14px; border-radius:10px; font-weight:650; transition:.15s all; line-height:1.3;
+  }
+  .pic-btn:hover{background:#31212a;border-color:#6a4356}
+  .pic-btn:active{transform:translateY(1px)}
+  .pic-btn.wine{background:linear-gradient(135deg,var(--wine-l),var(--wine));border-color:#9b2842;box-shadow:0 10px 24px -14px rgba(224,85,110,.9)}
+  .pic-btn.wine:hover{filter:brightness(1.07)}
+  .pic-btn.ghost{background:transparent}
+  .pic-btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+
+  .pic-samples-label{font-size:12px;letter-spacing:.1em;color:var(--dim);margin:16px 0 8px;font-weight:700}
+  .pic-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pic-sample{
+    text-align:left; border:1px solid var(--line); border-radius:11px; padding:10px 12px;
+    background:rgba(255,255,255,.018); color:var(--text); font-size:13.5px; font-weight:650;
+    display:flex; flex-direction:column; gap:2px; transition:.15s all; min-width:0;
+  }
+  .pic-sample:hover{border-color:var(--wine-l); background:rgba(178,41,67,.16)}
+  .pic-sample small{font-weight:500;color:var(--muted);font-size:11.5px;line-height:1.45}
+  .pic-sample .tag{color:var(--wine-l);font-size:11px;font-weight:700;letter-spacing:.02em}
+
+  /* builds */
+  .pic-builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+  .pic-build{
+    text-align:left; border:1px solid var(--line); border-radius:12px; padding:13px 14px;
+    background:linear-gradient(180deg,#20151b,#1a1115); color:var(--text);
+    display:flex; flex-direction:column; gap:4px; transition:.15s all; position:relative; min-width:0;
+  }
+  .pic-build:hover{border-color:#6a4356; background:#24171e}
+  .pic-build[aria-pressed="true"]{
+    border-color:var(--wine-l);
+    background:linear-gradient(180deg, rgba(178,41,67,.30), rgba(107,29,47,.16));
+    box-shadow:0 0 0 1px rgba(224,85,110,.35) inset, 0 12px 26px -18px rgba(224,85,110,.8);
+  }
+  .pic-build .nm{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+  .pic-build .nm .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dim);flex:0 0 auto}
+  .pic-build[aria-pressed="true"] .nm .dot{background:var(--wine-l);border-color:var(--wine-l);box-shadow:0 0 10px var(--wine-glow)}
+  .pic-build .ds{color:var(--muted);font-size:12.5px;line-height:1.45}
+  .pic-build .bd{font-size:11px;color:var(--wine-l);font-weight:700;letter-spacing:.02em}
+
+  /* empty */
+  .pic-empty{
+    border:1.5px dashed var(--line2); border-radius:14px; padding:34px 22px; text-align:center; color:var(--muted);
+    font-size:14px; margin:16px 0; background:rgba(255,255,255,.012);
+  }
+  .pic-empty b{display:block;color:#f0d5dd;font-size:15.5px;margin-bottom:6px}
+  .pic-empty .ico{font-size:26px;display:block;margin-bottom:8px;opacity:.8}
+  .pic-err{border-color:rgba(238,130,119,.5); background:rgba(238,130,119,.06); color:#f4c3bd}
+
+  /* result head */
+  .pic-reshead{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap;margin:2px 0 4px}
+  .pic-grade{
+    flex:0 0 auto; width:86px; min-height:86px; border-radius:16px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:0; border:1px solid var(--line2);
+    background:#20151a; position:relative; overflow:hidden;
+  }
+  .pic-grade .g{font-size:34px; font-weight:900; line-height:1; letter-spacing:-.02em}
+  .pic-grade .gt{font-size:10.5px; letter-spacing:.12em; color:var(--muted); margin-top:4px; font-weight:800}
+  .pic-grade.S{background:linear-gradient(140deg,#e0556e 0%, #b22943 55%, #6B1D2F 100%); border-color:#ff8ca0; box-shadow:0 16px 36px -18px rgba(224,85,110,.9)}
+  .pic-grade.S .g{color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .pic-grade.S .gt{color:#ffe3e9}
+  .pic-grade.A{background:linear-gradient(140deg, rgba(111,211,154,.22), rgba(111,211,154,.05)); border-color:rgba(111,211,154,.6)}
+  .pic-grade.A .g{color:var(--ok)}
+  .pic-grade.B{background:linear-gradient(140deg, rgba(231,186,94,.2), rgba(231,186,94,.04)); border-color:rgba(231,186,94,.55)}
+  .pic-grade.B .g{color:var(--warn)}
+  .pic-grade.X{background:linear-gradient(140deg, rgba(130,109,119,.2), rgba(130,109,119,.04)); border-color:#4b3a43}
+  .pic-grade.X .g{color:#cbb8c1; font-size:27px}
+
+  .pic-sumwrap{flex:1 1 260px; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:6px}
+  .pic-sumline{font-size:17px; font-weight:800; line-height:1.45; letter-spacing:-.01em; color:#fbf1f4}
+  .pic-sumline .em{color:var(--wine-l)}
+  .pic-subline{font-size:13px; color:var(--muted); line-height:1.55}
+  .pic-subline b{color:#f0d9e1; font-weight:700}
+
+  /* meta */
+  .pic-meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}
+  .pic-mchip{
+    font-size:12px; padding:4px 9px; border-radius:8px; border:1px solid var(--line);
+    background:rgba(255,255,255,.022); color:#d7c5cc; display:inline-flex; gap:6px; align-items:baseline;
+  }
+  .pic-mchip b{color:#f7e6ec; font-weight:750}
+  .pic-mchip.wine{border-color:rgba(224,85,110,.45); background:rgba(178,41,67,.18); color:#ffd4dd}
+  .pic-mchip.ok{border-color:rgba(111,211,154,.4); color:#bcebd1}
+  .pic-mchip.bad{border-color:rgba(238,130,119,.45); color:#f6c2bc}
+  .pic-mchip.rar-Rare{color:#f5dd8f; border-color:rgba(231,186,94,.45); background:rgba(231,186,94,.08)}
+  .pic-mchip.rar-Unique{color:#e5a967; border-color:rgba(229,169,103,.5); background:rgba(229,169,103,.08)}
+  .pic-mchip.rar-Magic{color:#9fc1f0; border-color:rgba(131,174,222,.45); background:rgba(131,174,222,.08)}
+  .pic-mchip.rar-Normal{color:#d5ccd0}
+
+  /* panels */
+  .pic-panel{border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin-top:14px; background:rgba(255,255,255,.016)}
+  .pic-panel h3{margin:0 0 6px; font-size:12px; letter-spacing:.12em; color:var(--dim); font-weight:800; text-transform:uppercase}
+  .pic-panel p{margin:0; font-size:13px; color:#dccbd2; line-height:1.6}
+  .pic-panel ul{margin:4px 0 0; padding-left:18px; font-size:13px; color:#dccbd2; line-height:1.65}
+  .pic-panel li b{color:#f7e4ea}
+  .pic-panel.good{border-color:rgba(111,211,154,.35); background:rgba(111,211,154,.05)}
+  .pic-panel.warn{border-color:rgba(231,186,94,.35); background:rgba(231,186,94,.05)}
+  .pic-panel.wine{border-color:rgba(224,85,110,.4); background:rgba(178,41,67,.10)}
+
+  .pic-kv{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px}
+  .pic-kv span{color:var(--muted)}
+  .pic-kv span b{color:#f2e0e7;font-weight:700}
+
+  /* mod rows */
+  .pic-mods{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .pic-mod{
+    display:grid; grid-template-columns:78px minmax(0,1fr) auto; gap:10px; align-items:start;
+    border:1px solid var(--line); border-radius:11px; padding:10px 12px; background:rgba(255,255,255,.014);
+  }
+  .pic-mod.core{border-color:rgba(224,85,110,.55); background:linear-gradient(90deg, rgba(178,41,67,.26), rgba(178,41,67,.07) 55%, rgba(255,255,255,.012)); box-shadow:0 0 0 1px rgba(224,85,110,.14) inset}
+  .pic-mod.good{border-color:rgba(131,174,222,.4); background:linear-gradient(90deg, rgba(131,174,222,.13), rgba(255,255,255,.012) 60%)}
+  .pic-mod.minor{background:rgba(255,255,255,.012)}
+  .pic-mod.off{opacity:.62}
+  .pic-mod.unknown{border-style:dashed; opacity:.8}
+  .pic-pill{
+    font-size:11px; font-weight:800; letter-spacing:.02em; padding:4px 0; border-radius:7px; text-align:center; line-height:1.25;
+    border:1px solid var(--line2); color:var(--muted); background:rgba(255,255,255,.03); white-space:nowrap;
+  }
+  .pic-mod.core .pic-pill{background:linear-gradient(135deg,var(--wine-l),var(--wine)); border-color:#ff8ca0; color:#fff}
+  .pic-mod.good .pic-pill{border-color:rgba(131,174,222,.55); color:#bfd9f7; background:rgba(131,174,222,.10)}
+  .pic-mod.minor .pic-pill{color:#cbb8c1}
+  .pic-mod.off .pic-pill{color:#9b8891}
+  .pic-mod.unknown .pic-pill{color:#a89aa0}
+
+  .pic-modbody{min-width:0}
+  .pic-modtext{font-size:14px; font-weight:650; color:#f6ecef; line-height:1.5; word-break:break-word}
+  .pic-mod.off .pic-modtext{color:#cdbcc4; font-weight:500}
+  .pic-modwhy{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; word-break:keep-all}
+  .pic-modwhy b{color:#f3d5de; font-weight:700}
+
+  .pic-badges{display:flex; flex-direction:column; gap:4px; align-items:flex-end; flex:0 0 auto}
+  .pic-brow{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+  .pic-b{
+    font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:6px; border:1px solid var(--line2);
+    color:#cdb9c3; background:#22161c; white-space:nowrap; letter-spacing:.01em;
+  }
+  .pic-b.t1{background:linear-gradient(135deg,#e0556e,#b22943); border-color:#ff8ca0; color:#fff}
+  .pic-b.t2{background:rgba(224,85,110,.20); border-color:rgba(224,85,110,.55); color:#ffc9d5}
+  .pic-b.t3{background:rgba(231,186,94,.14); border-color:rgba(231,186,94,.45); color:#f0d08d}
+  .pic-b.t4,.pic-b.t5{background:rgba(131,174,222,.10); border-color:rgba(131,174,222,.35); color:#b8d2f0}
+  .pic-b.tlow{color:#a897a0}
+  .pic-b.side{border-color:transparent; background:rgba(255,255,255,.045); color:#bca7b0}
+  .pic-b.imp{color:#d9b6ff; border-color:rgba(195,155,224,.4); background:rgba(195,155,224,.10)}
+  .pic-b.tier-est::before{content:"≈"; opacity:.9; margin-right:1px}
+  .pic-b .rng{font-weight:600; opacity:.85; margin-left:3px}
+
+  /* footnote */
+  .pic-foot{margin-top:26px; color:var(--dim); font-size:12px; line-height:1.7}
+  .pic-foot details{border:1px solid var(--line); border-radius:11px; padding:11px 14px; background:rgba(255,255,255,.012)}
+  .pic-foot summary{cursor:pointer; color:#c9b5be; font-weight:650}
+  .pic-foot ul{margin:8px 0 0; padding-left:18px}
+  .pic-foot code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; color:#d9c4cd}
+  .pic-toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%, 12px); opacity:0; pointer-events:none;
+    background:#2a181f; border:1px solid var(--line2); color:#f7e6ec; font-size:13px; padding:9px 14px; border-radius:10px;
+    box-shadow:0 16px 40px -16px rgba(0,0,0,.9); transition:.2s all; z-index:50; max-width:calc(100vw - 32px); text-align:center;
+  }
+  .pic-toast.on{opacity:1; transform:translate(-50%, 0)}
+
+  .pic-hr{height:1px; background:linear-gradient(90deg, transparent, var(--line2), transparent); margin:16px 0 4px; border:0}
+
+  @media(max-width:639px){
+    .pic-app{padding:0 13px 54px}
+    .pic-hero{padding-top:26px}
+    .pic-card{padding:16px 14px; border-radius:14px}
+    .pic-samples{grid-template-columns:1fr}
+    .pic-builds{grid-template-columns:1fr}
+    .pic-textarea{min-height:160px; font-size:12.5px; padding:12px}
+    .pic-mod{grid-template-columns:minmax(0,1fr) auto; gap:6px 8px; padding:10px}
+    .pic-mod > .pic-pill{grid-column:1 / -1; justify-self:start; padding:3px 9px}
+    .pic-badges{align-items:flex-end}
+    .pic-grade{width:74px; min-height:74px; border-radius:14px}
+    .pic-grade .g{font-size:29px}
+    .pic-sumline{font-size:15.5px}
+    .pic-row{gap:6px}
+    .pic-btn{padding:9px 12px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
+
+<nav class="tbxbar" aria-label="버건디 PoE2 툴박스">
+  <div class="tbxbrand"><i></i>BURGUNDY · PoE2 툴박스</div>
+  <div class="tabs" role="tablist" aria-label="PoE2 툴박스 탭">
+    <a class="tabbtn on" id="tabbtn-ini" href="#ini" role="tab" aria-controls="tab-ini" aria-selected="true">⚡ ini 사양 최적화</a>
+    <a class="tabbtn" id="tabbtn-item" href="#item" role="tab" aria-controls="tab-item" aria-selected="false">💎 아이템 유효옵 판독기</a>
+    <a class="tabbtn" id="tabbtn-patch" href="#patch" role="tab" aria-controls="tab-patch" aria-selected="false">🔥 오늘 뭐 바뀜? (1.0 패치 요약)</a>
+  </div>
+</nav>
+
+<div class="tabpane" id="tab-ini" role="tabpanel" aria-labelledby="tabbtn-ini" data-tab="ini">
 
 <header class="hero">
   <div class="brand"><i></i>BURGUNDY · 패스 오브 엑자일 2</div>
@@ -342,7 +625,7 @@
     <li class="hot">사양 자동 감지</li>
     <li class="hot">파일 전송 0건 · 브라우저에서만 처리</li>
     <li>옵션마다 쉬운 설명</li>
-    <li>1.0 기준</li>
+    <li>PoE2 1.0 실측 키 검증</li>
   </ul>
 </header>
 
@@ -569,7 +852,7 @@
   </details>
 
   <details>
-    <summary>이 도구가 건드리는 키와 근거 · 아직 확정 못 한 3가지</summary>
+    <summary>이 도구가 건드리는 키와 근거 · PoE2 1.0 실측 키 검증 완료</summary>
     <div class="body" id="proofBody"></div>
   </details>
 </section>
@@ -609,7 +892,7 @@
 
 <!-- ============ 옵션 사전 ============ -->
 <section class="card" id="dict">
-  <h2><span class="num">?</span>옵션 사전 — 3초에 이해하는 20줄</h2>
+  <h2><span class="num">?</span>옵션 사전 — 3초에 이해하는 23줄</h2>
   <p class="lead">영어 키 이름 대신 <b>이게 뭔지 · 화질이 어떻게 달라지는지 · 성능에 얼마나 도움이 되는지</b>를 적었습니다. 별점은 커뮤니티 벤치마크와 유저 가이드에서 확인된 특징 기준이고, 실제 프레임 측정값이 아닙니다.</p>
 
   <div class="dictfilter" id="dictFilter">
@@ -626,11 +909,187 @@
   <p><b>버건디</b> · 유튜브 @burgundy_game · PoE2 1.0 설정 파일 변환기 · 2026-12-17</p>
   <p>
     이 페이지는 서버가 없습니다. 파일은 브라우저 메모리 안에서만 읽고 고치며, 어디로도 전송되지 않습니다.
-    값은 1.0 패치노트와 실제 유저 설정 파일·커뮤니티 벤치마크를 대조해 정했지만 <b>GGG 공식 문서가 아닙니다.</b>
+    키 이름과 값 표기는 <b>PoE2 1.0 실측 설정 파일</b>과 1:1 대조해 검증했고, 값의 비용·체감은 1.0 패치노트와 커뮤니티 벤치마크를 대조해 정했지만 <b>GGG 공식 문서가 아닙니다.</b>
     게임 빌드가 바뀌면 키 이름이 달라질 수 있고, 그때는 이 도구가 그 줄을 건너뛰고 '없음'으로 표시합니다.
     사양 자동 감지도 브라우저가 허용하는 범위까지만 읽고, 못 읽은 값은 비워 둡니다.
   </p>
 </footer>
+</div>
+
+<div class="tabpane" id="tab-item" role="tabpanel" aria-labelledby="tabbtn-item" data-tab="item" hidden>
+<div class="pic-app" id="poe2-item-checker">
+  <header class="pic-hero">
+    <div class="pic-brand"><i></i>버건디 · POE2 1.0 ITEM CHECKER</div>
+    <h1>PoE2 아이템 <span>유효옵 판독기</span></h1>
+    <p class="pic-sub">인게임에서 아이템에 마우스를 올리고 <b>Ctrl+C</b>로 복사한 텍스트를 붙여넣으면, 어떤 빌드·부위에 쓸 만한 아이템인지 <b>등급(S/A/B/잡템)</b>과 <b>한 줄 요약</b>으로 바로 판독합니다.</p>
+    <ul class="pic-chips">
+      <li class="hot">1.0.0 게임 데이터 기준</li>
+      <li>영문 · 한글 클라이언트 대응</li>
+      <li>Ctrl+C / Ctrl+Alt+C(고급) 모두 대응</li>
+      <li>100% 브라우저 내 처리</li>
+    </ul>
+  </header>
+
+  <!-- 1. 입력 -->
+  <section class="pic-card" aria-labelledby="pic-h-input">
+    <h2 id="pic-h-input"><span class="pic-num">1</span>아이템 텍스트 붙여넣기</h2>
+    <p class="pic-lead">인게임에서 아이템 위에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd> → 이 칸에 <kbd>Ctrl</kbd>+<kbd>V</kbd>. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>(고급 아이템 정보)로 복사하면 접두/접미와 <b>등급(T1~)</b>까지 정확히 읽습니다.</p>
+    <textarea id="picText" class="pic-textarea" spellcheck="false" autocomplete="off" aria-label="아이템 클립보드 텍스트 붙여넣기" placeholder="Item Class: Boots
+Rarity: Rare
+...
+(한글 클라이언트도 그대로 붙여넣으면 됩니다)"></textarea>
+    <div class="pic-row">
+      <button type="button" class="pic-btn wine" id="picPasteBtn">📋 클립보드에서 붙여넣기</button>
+      <button type="button" class="pic-btn ghost" id="picClearBtn">지우기</button>
+      <span style="margin-left:auto;color:var(--dim);font-size:12px" id="picCharCount">0자</span>
+    </div>
+
+    <div class="pic-samples-label">실제 포맷 샘플로 바로 테스트</div>
+    <div class="pic-samples" id="picSampleBox">
+      <button type="button" class="pic-sample" data-sample="boots">
+        <span class="tag">샘플 1 · 장화</span>
+        T1 이동속도 35% + 생명력·저항 신발
+        <small>일반 Ctrl+C 포맷 · 공격/방어 어디든 좋은 엔드게임 장화</small>
+      </button>
+      <button type="button" class="pic-sample" data-sample="ring">
+        <span class="tag">샘플 2 · 반지</span>
+        카오스 저항 T1 + 생명력 + 원소저항 반지
+        <small>Ctrl+Alt+C 고급 포맷 · 접두/접미·등급·값 범위 포함</small>
+      </button>
+      <button type="button" class="pic-sample" data-sample="wand">
+        <span class="tag">샘플 3 · 마법봉</span>
+        주문 스킬 +3 + 주문 피해 증폭 마법봉
+        <small>일반 Ctrl+C 포맷 · ‘원소/주문’ 성향으로 보면 S급</small>
+      </button>
+      <button type="button" class="pic-sample" data-sample="junk">
+        <span class="tag">샘플 4 · 활</span>
+        상점행 잡템 무기 (낮은 물리 피해)
+        <small>일반 Ctrl+C 포맷 · 어떤 성향에서도 잡템 판정</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. 빌드 성향 -->
+  <section class="pic-card" aria-labelledby="pic-h-build">
+    <h2 id="pic-h-build"><span class="pic-num">2</span>빌드 성향 선택</h2>
+    <p class="pic-lead">선택한 성향을 기준으로 <b>유효옵 하이라이트</b>와 <b>등급</b>이 바뀝니다. 같은 아이템도 성향을 바꿔 비교해 보세요.</p>
+    <div class="pic-builds" id="picBuilds" role="group" aria-label="빌드 성향 선택">
+      <button type="button" class="pic-build" data-build="attack" aria-pressed="true">
+        <span class="bd">공격 / 물리</span>
+        <span class="nm"><span class="dot"></span>공격 / 물리</span>
+        <span class="ds">근접·활·창·석궁 등 무기 공격 — 물리/원소 추가 피해, 공격 속도, 치명타, 정확도</span>
+      </button>
+      <button type="button" class="pic-build" data-build="spell" aria-pressed="false">
+        <span class="bd">원소 / 주문</span>
+        <span class="nm"><span class="dot"></span>원소 / 주문</span>
+        <span class="ds">시전자 — 주문 스킬 레벨, 주문 피해 증폭, 시전 속도, 추가 원소 피해</span>
+      </button>
+      <button type="button" class="pic-build" data-build="minion" aria-pressed="false">
+        <span class="bd">소환 / 정신력</span>
+        <span class="nm"><span class="dot"></span>소환 / 정신력</span>
+        <span class="ds">소환수 — 정신력, 소환수 스킬 레벨, 소환수 피해, 생존</span>
+      </button>
+      <button type="button" class="pic-build" data-build="defense" aria-pressed="false">
+        <span class="bd">방어 / 저항 위주</span>
+        <span class="nm"><span class="dot"></span>방어 / 저항 위주</span>
+        <span class="ds">생존형 — 생명력, 원소·카오스 저항, 방어도/회피/에너지 보호막, 막기</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <div id="picOut" aria-live="polite">
+    <div class="pic-empty" id="picEmpty">
+      <span class="ico">🍷</span>
+      <b>아직 판독할 아이템이 없습니다</b>
+      위에 Ctrl+C 텍스트를 붙여넣거나 샘플 버튼을 눌러 보세요.
+    </div>
+  </div>
+
+  <footer class="pic-foot">
+    <details>
+      <summary>판독 기준 · 데이터 출처 · 한계 안내</summary>
+      <ul>
+        <li><b>데이터 기준</b>: Path of Exile 2 1.0.0(클라이언트 빌드 1.0.0.2) 게임 파일에서 추출한 모디파이어 등급표(ExileDB 1.0.0)와 1.0.0 공식 패치노트의 옵션 변경을 반영했습니다. 목걸이 주문 피해 T1 39~45%, 반지 원소 피해 T1 35~40%, 갑옷 최대 생명력 T1 +225~250, 무기 치명타 확률(로컬) T1 57~66%, 지팡이·마법봉·집중구의 주문 스킬 레벨 접두 이동 등 1.0 변경 포함.</li>
+        <li><b>지원 포맷</b>: 일반 <code>Ctrl+C</code>와 고급 <code>Ctrl+Alt+C</code> 모두 지원. 고급 포맷은 <code>{ Prefix Modifier "이름" (Tier: N) — 태그 }</code> / <code>{ 접두어 속성 부여 "이름" (등급: N) — 태그 }</code> 줄을 읽어 표기된 등급을 그대로 씁니다. 일반 포맷은 값으로 등급을 추정합니다.</li>
+        <li><b>영문·한글</b>: <code>Item Class / 아이템 종류</code>, <code>Rarity / 아이템 희귀도</code>, <code>Item Level / 아이템 레벨</code>, <code>Quality / 퀄리티</code> 등 양쪽 표기를 모두 읽습니다.</li>
+        <li><b>한계</b>: 일반 복사본에서는 하이브리드 옵션(예: 물리 피해 % + 정확도)이 두 줄로 합산되어 보이므로 등급이 실제와 다를 수 있습니다. 고급 복사(Ctrl+Alt+C)를 권장합니다. 등급·점수는 일반적인 빌드 기준의 휴리스틱이며, 실제 시세·빌드 완성도에 따라 판단이 달라질 수 있습니다. 이 도구는 GGG와 무관한 팬 도구입니다.</li>
+        <li><b>참고 출처</b>: exiledb.com/mods (1.0.0 등급표), poe2db.tw, 1.0.0 패치노트(poe2k / Exile Nexus), 각종 PoE2 아이템 클립보드 예시.</li>
+      </ul>
+    </details>
+  </footer>
+  <div class="pic-toast" id="picToast" role="status"></div>
+</div>
+</div>
+
+<div class="tabpane" id="tab-patch" role="tabpanel" aria-labelledby="tabbtn-patch" data-tab="patch" hidden>
+
+  <header class="tp-hero">
+    <div class="tbxbrand"><i></i>BURGUNDY · PATCH BRIEF</div>
+    <h1>🔥 오늘 뭐 바뀜? <span>PoE2 1.0 패치 요약</span></h1>
+    <p class="tp-sub">2026-12-17 08:00 KST 확인 기준 · GGG 공식 패치노트와 공지에서 확인된 내용만 골라 3~5줄로 정리했습니다.</p>
+    <ul class="tp-chips">
+      <li class="hot">1.0.0 · 12/12</li>
+      <li>1.0.0b · 12/15</li>
+      <li>핫픽스 · 12/16까지</li>
+      <li>출처 링크 포함</li>
+    </ul>
+  </header>
+
+  <section class="tp-card">
+    <h2>1.0.0 정식 출시 <span class="tp-when">12/12 04:00 KST · 12/11 11:00 PST</span></h2>
+    <ul>
+      <li><b>6막 캠페인 완성</b> — Acts 5·6 추가(신규 지역 24곳, 유니크 보스 18종, 챔피언 레어 조우 20종 이상).</li>
+      <li><b>신규 클래스 2개</b> — 듀얼리스트(전직 Knight / Master at Arms) · 쉐도우(전직 Assassin / Infiltrator).</li>
+      <li><b>신규 리그 'Conquerors of Wraeclast'</b> — 용병단 모집·성 공성·지휘관 위임 엔드게임 + 아틀라스 트리 개편, macOS 지원 추가.</li>
+      <li>모든 기존 캐릭터에 <b>무료 패시브 스킬 리셋</b> 지급.</li>
+    </ul>
+    <div class="tp-src">출처: GGG 1.0.0 패치노트 · poe2db.tw/us/Version_1.0.0 · grindlings.com/en/poe2/patch-notes (12/8 갱신)</div>
+  </section>
+
+  <section class="tp-card">
+    <h2>1.0.0b + 핫픽스 1~3 <span class="tp-when">12/15~16 KST · 12/14~15 PST</span></h2>
+    <ul>
+      <li><b>Forge Hammer</b> — 균열 여진이 첫 타격 피해로 계산돼 "의도보다 여러 배" 나오던 버그 수정(피해 정상화).</li>
+      <li><b>Blazing Vortex · Tornado Shot</b> — 회오리가 복사한 귀환 투사체는 당분간 피해 0(임시 조치, 재시작 패치에서 재조정 예정).</li>
+      <li>Festering Wounds 지속 4초 → <b>8초</b> · Viper's Bite 마나 소모 생김(누락 버그 수정) · Fragmentation Rounds 과도한 빙결 소모 폭발 수정.</li>
+      <li>엔드게임 맵 Conquerors 전투에서 <b>사망해도 부활해 재도전</b> 가능 · Arbiter of Divinity/Ash가 킬마다 아틀라스 패시브 포인트 지급 · Burning Monolith 미완료 버그 수정(핫픽스 3).</li>
+    </ul>
+    <div class="tp-src">출처: GGG 1.0.0b 패치노트(poe2db.tw/us/Version_1.0.0B) · metaroad.gg/poe2/news/poe2-1-0-0-hotfixes-roundup (12/16 갱신) · vaal.tools/patch-notes/1-0-0b-hotfix</div>
+  </section>
+
+  <section class="tp-card">
+    <h2>출시 주간 1.0.0 핫픽스 4~6 <span class="tp-when">12/12~13 KST</span></h2>
+    <ul>
+      <li><b>Shroud 임시 너프</b> — Hit로 적을 처치하거나 피해 상태이상을 걸 수 없게 조치(핫픽스 4, 이후에도 유지).</li>
+      <li>Lumerius 2페이즈 피해 하향 · Titan Hulking Form 캠페인 보너스 효과 버그 · Master at Arms Manifold Master 환불 불가 수정.</li>
+      <li>Epic 클라이언트 로그인 실패 · Ailith의 Breach Hive 벽 소각 · Vandros 아틀라스 아이콘 누락 수정(핫픽스 6).</li>
+    </ul>
+    <div class="tp-src">출처: metaroad.gg/poe2/news/poe2-1-0-0-hotfixes-roundup · poe2k.com/db/patch-notes/hotfixes</div>
+  </section>
+
+  <section class="tp-card">
+    <h2>아직 적용 전 — GGG "What We Are Working On" <span class="tp-now">12/15 PST 공지 · 며칠에 걸쳐 순차 적용</span></h2>
+    <ul>
+      <li><b>Conquerors of Wraeclast</b> — 엔드게임 병력 구매·업그레이드 골드 절반, Veteran(전투력 +50%)·Elite(+100%) 병력 추가, 후퇴 버튼.</li>
+      <li><b>Shadow 정리 속도</b> — Multiple Traps가 쿨다운 소모 없이 함정 3개 설치, 새 서포트 Scattered Fragments·Toxic Residue, Cobra Lash 개편, Blade Vortex 채널링 이동 페널티 절반.</li>
+      <li><b>Cyclone</b> — 기본 피해 약 <b>+28%</b>, 최소 채널링 시간·손을 뗀 뒤 다음 행동 잠금 대폭 단축. 쇠뇌 스킬 다수는 마나 소모 하향.</li>
+      <li>출시 때 꺼져 있던 유니크 복구 · 신규 맵 10개 · Assassin 코인 보너스 조정(추후 상세 공개).</li>
+    </ul>
+    <div class="tp-src">출처: GGG "Path of Exile 2 Full Release - What We Are Working On"(12/15 20:45 PST) · poe2source.com/news/poe2-what-ggg-is-working-on-after-1-0 · poe2.mgn.gg/1-0-patch-notes</div>
+  </section>
+
+  <section class="tp-card">
+    <h2>확인 기준</h2>
+    <ul>
+      <li>최신 등록 패치: <b>1.0.0b Hotfix 3</b>(12/15 14:27 PST = 12/16 07:27 KST). 12/16 확인 시점에 GGG 패치노트 게시판에 그보다 새 항목은 없었습니다.</li>
+      <li>1.0.0b와 핫픽스 일부는 <b>클라이언트 재시작</b>이 필요합니다. 12/14 11:20 PM PST 이후 계속 접속 중이었다면 재시작하세요.</li>
+      <li>위 "아직 적용 전" 목록은 공지 시점 기준이며, 지금 시점 적용 여부는 게임 내 패치노트를 확인하세요.</li>
+    </ul>
+    <p class="tp-note">이 요약은 팬이 공식 패치노트를 읽고 정리한 것이며 GGG 공식 문서가 아닙니다. 전문 링크: <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener noreferrer">pathofexile2.com/community/patch-notes</a> (새 창 이동 · 외부 링크)</p>
+  </section>
+
+</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -641,9 +1100,7 @@
 
 /* ============================================================
    설정 정의
-   grade  A: 실제 덤프 여러 개에서 키·값 형식 확인
-          B: 키는 확인, 옵션 대응은 정황 근거
-          C: 키 후보만 확인 (앱에서 경고 표시)
+   grade  A: PoE2 1.0 실측 파일 + 실제 덤프에서 키·값 형식 확인 (2026-12-17 전 항목 A)
    kind   int | lower | bool | tq | tf
    light  bool 값 중 '가벼운 쪽' (방향 판단용)
    vis    [0~3, 화질 영향 설명]  0 없음 / 1 살짝 / 2 중간 / 3 큼
@@ -661,9 +1118,9 @@ const SPEC = [
    perf:[4,"몹·불꽃이 많은 구간에서 프레임 방어에 큰 몫"],
    fx:{down:{vis:"그림자 경계가 조금 부드러워짐", perf:"몹 몰릴 때 프레임 방어에 도움"},
        up:{vis:"그림자 경계가 또렷해짐", perf:"프레임 여유가 줄어듦"}},
-   sub:"클라이언트에 따라 '그림자 + 전체 광원 효과 품질'로 표기"},
+   sub:"1.0 실측 파일 값 Low 확인 · Low / Medium / High / Ultra"},
 
-  {id:"global_illumination_detail", sec:"DISPLAY", label:"전체 광원 효과 (GI)", grade:"C", kind:"int",
+  {id:"global_illumination_detail", sec:"DISPLAY", label:"전체 광원 효과 (GI)", grade:"A", kind:"int",
    preset:{min:0,low:1,mid:1,high:1}, gloss:{0:"끔",1:"낮음·광원 켬",2:"높음"},
    easy:"전체 광원 효과 (빛 반사)",
    what:"화면 전체의 간접광(빛 반사) 계산 단계입니다. 0은 끔, 1은 광원을 켠 채 세부만 낮춘 값입니다.",
@@ -671,8 +1128,7 @@ const SPEC = [
    perf:[3,"끄면 프레임 여유가 늘지만 장면이 어두워짐"],
    fx:{down:{vis:"실내·동굴이 어두워지고 빛 반사가 사라짐", perf:"프레임 여유 소폭 증가"},
        up:{vis:"빛 반사가 살아나 장면이 밝아짐", perf:"계산량 증가"}},
-   sub:"값 0 = GI 끔(최대 절감) · 1은 광원을 켠 채 세부만 낮춘 값입니다",
-   note:"'빛 반사 효과' 키인지 '그림자+전체 광원 효과 품질' 키인지 아직 1.0 원본으로 확정하지 못했습니다. 두 해석 모두 0이 가장 가벼운 값입니다."},
+   sub:"1.0 실측 파일에서 키·값(0) 확인 · 0 = GI 끔(최대 절감) · 1 = 광원을 켠 채 세부만 낮춘 값"},
 
   {id:"water_detail", sec:"DISPLAY", label:"물 세부 표현", grade:"A", kind:"int",
    preset:{min:0,low:1,mid:1,high:1}, gloss:{0:"낮음",1:"중간"},
@@ -683,7 +1139,7 @@ const SPEC = [
    fx:{down:{vis:"물결이 조금 단순해짐", perf:"물가 구간에서 프레임 여유"},
        up:{vis:"물결이 세밀해짐", perf:"물가 구간에서 계산량 증가"}}},
 
-  {id:"light_quality", sec:"DISPLAY", label:"조명 수", grade:"B", kind:"int",
+  {id:"light_quality", sec:"DISPLAY", label:"조명 수", grade:"A", kind:"int",
    preset:{min:0,low:1,mid:2,high:2}, gloss:{0:"낮음",1:"중간",2:"높음"},
    easy:"조명 수",
    what:"한 화면에 동시에 계산하는 조명의 개수입니다. 스킬 이펙트와 횃불이 겹칠수록 무거워집니다.",
@@ -692,7 +1148,7 @@ const SPEC = [
    fx:{down:{vis:"불빛이 단순해짐", perf:"불빛 많은 전투에서 프레임 여유"},
        up:{vis:"불빛이 풍부해짐", perf:"전투 중 계산량 증가"}}},
 
-  {id:"screenspace_effects", sec:"DISPLAY", label:"화면 공간 효과", grade:"B", kind:"int",
+  {id:"screenspace_effects", sec:"DISPLAY", label:"화면 공간 효과", grade:"A", kind:"int",
    preset:{min:0,low:null,mid:null,high:null}, gloss:{0:"끔",1:"낮음",2:"높음"},
    easy:"화면 공간 효과 (음영 후처리)",
    what:"화면에 보이는 픽셀만 보고 계산하는 후처리(음영·반사 계열)입니다. 커뮤니티 가이드가 제일 먼저 끄는 줄입니다.",
@@ -702,7 +1158,7 @@ const SPEC = [
        up:{vis:"음영이 살아남", perf:"후처리 계산 증가"}},
    sub:"바깥 조명·반사 계열 후처리"},
 
-  {id:"screenspace_effects_resolution", sec:"DISPLAY", label:"화면 공간 효과 해상도", grade:"B", kind:"int",
+  {id:"screenspace_effects_resolution", sec:"DISPLAY", label:"화면 공간 효과 해상도", grade:"A", kind:"int",
    preset:{min:0,low:null,mid:null,high:null}, gloss:{0:"낮음",1:"중간",2:"높음"},
    easy:"화면 공간 효과 해상도",
    what:"위 후처리를 몇 픽셀 단위로 계산할지 정합니다. 낮추면 그 효과만 거칠어집니다.",
@@ -719,9 +1175,9 @@ const SPEC = [
    perf:[1,"프레임보다 VRAM을 먹음 — 8기가 이하면 높음에서 순간 끊김이 생길 수 있음"],
    fx:{down:{vis:"표면이 조금 뭉개짐", perf:"VRAM 여유가 늘어 순간 끊김 감소"},
        up:{vis:"표면이 선명해짐", perf:"VRAM 사용량 증가"}},
-   sub:"파일에 문자형(TextureQualityHigh)과 숫자형(2) 두 가지가 있습니다"},
+   sub:"1.0 실측 파일은 High / Medium / Low 단어형 · 구 빌드의 TextureQualityHigh·숫자형 0~2도 같은 형식으로 유지해 씁니다"},
 
-  {id:"texture_filtering", sec:"DISPLAY", label:"텍스처 필터링", grade:"B", kind:"tf",
+  {id:"texture_filtering", sec:"DISPLAY", label:"텍스처 필터링", grade:"A", kind:"tf",
    preset:{min:1,low:4,mid:8,high:16}, gloss:{1:"삼선형",2:"2x",4:"4x",8:"8x",16:"16x"},
    easy:"텍스처 필터링 (비스듬한 바닥 선명도)",
    what:"비스듬히 보는 표면을 얼마나 매끄럽게 처리할지입니다. 1은 삼선형, 2·4·8·16은 비등방 배수입니다.",
@@ -823,7 +1279,7 @@ const SPEC = [
        up:{vis:"화면 변화 없음", perf:"성능 효과 거의 없음"}}},
 
   /* ---------- UI / GENERAL ---------- */
-  {id:"reduce_user_interface_animations", sec:"UI", label:"UI 애니메이션 줄이기", grade:"B", kind:"bool", light:true,
+  {id:"reduce_user_interface_animations", sec:"UI", label:"UI 애니메이션 줄이기", grade:"A", kind:"bool", light:true,
    preset:{min:true,low:true,mid:true}, toggle:"uianim", gloss:{true:"켬",false:"끔"},
    easy:"UI 애니메이션 줄이기",
    what:"창이 열리고 닫히는 애니메이션을 끕니다. 인벤토리·지도를 자주 열면 체감이 조금 있습니다.",
@@ -891,7 +1347,7 @@ const DONTLIST = [
   ["bloom_strength / camera_zrotation / screen_shake_v2","연출 취향 항목"],
   ["master_volume2 · music_volume2 등","음량 전반"],
   ["[ACTION_KEYS] [WASD_ACTION_KEYS] 전체","키바인딩"],
-  ["[LOGIN] [NETWORKING] [CACHED_DATA]","계정·네트워크·캐시"]
+  ["[LOGIN] [NETWORKING] [CACHED_DATA] [NOTIFICATIONS] [TUTORIAL_FLAGS] [Gamepad_UI]","계정·네트워크·캐시·알림·튜토리얼·게임패드"]
 ];
 const PRESET_NAME = {min:"최저사양", low:"저사양", mid:"중사양", high:"고사양 최적화"};
 
@@ -1000,6 +1456,7 @@ function encode(sp, cur, target){
         var idx={low:0,medium:1,high:2}[target];
         return idx===undefined?null:String(idx);
       }
+      if(/^(low|medium|high)$/i.test(cur)) return applyCase(String(target).toLowerCase(), caseOf(cur));
       return null;
     default:
       return null;
@@ -1021,6 +1478,7 @@ function weightOf(sp, val){
   if(sp.kind==="tq"){
     if(/^texturequality/.test(v)) return {low:0,medium:1,high:2}[v.replace("texturequality","")];
     if(/^\d+$/.test(v)) return parseInt(v,10);
+    if(/^(low|medium|high)$/.test(v)) return {low:0,medium:1,high:2}[v];
     return null;
   }
   var n=parseFloat(v);
@@ -1274,13 +1732,18 @@ function renderProof(){
   html+="<li>설정 파일 경로·이름: 1.0에서도 <code style='font-family:ui-monospace,Menlo,monospace'>%USERPROFILE%\\Documents\\My Games\\Path of Exile 2\\poe2_production_Config.ini</code> 그대로(PCGamingWiki 2026-12-13 갱신).</li>";
   html+="<li>업스케일러: 1.0.0 패치노트에서 DLSS 4.5 / FSR 4.1(비AMD 3.1.6) / XeSS 3.0 / XeLL로 교체. 그래서 모드 자체는 건드리지 않고 <b>품질 단계만</b> 조정합니다.</li>";
   html+="<li>V-Sync는 0.5.4e(2026-07-29)부터 <code style='font-family:ui-monospace,Menlo,monospace'>Locked</code>가 기본이고 Adaptive는 GGG가 비권장 → 그래서 vsync는 아예 건드리지 않습니다.</li>";
-  html+="<li>키 이름·값 형식은 2024-12 ~ 2026-02에 공개된 실제 설정 파일 5종(맥 호환 모드, RTX 3090, RX 7800 XT, RX 6600, Exile-UI 사용자)에서 반복 확인했습니다.</li>";
+  html+="<li>키 이름·값 형식은 PoE2 1.0 클라이언트에서 저장된 실측 설정 파일과 2024-12 ~ 2026-02에 공개된 실제 설정 파일 5종(맥 호환 모드, RTX 3090, RX 7800 XT, RX 6600, Exile-UI 사용자)에서 확인했습니다.</li>";
   html+="<li>'Lighting'은 값이 2개(그림자 / 그림자+전체 광원)이고 'Shadow + GI Quality'가 따로 있는 구조 — pcoptimizedsettings 측정 원문과 Destructoid·epiccarry 1.0 가이드가 일치합니다.</li>";
   html+="</ul>";
-  html+="<p><b>아직 1.0 원본 파일로 확정하지 못한 3가지 (그래서 표시를 달아 둡니다)</b></p><ul>";
-  html+="<li><b>① 전체 광원 효과(GI) 키</b> — 이 키가 '빛 반사 효과'인지 '그림자+전체 광원 효과 품질'인지 1.0 파일에서 확인하지 못했습니다. 값 0은 두 해석 모두 '가장 가벼운 값'이라 최저사양에서만 0을 씁니다.</li>";
-  html+="<li><b>② 텍스처 품질 숫자형(0~2)의 방향</b> — '0=낮음'으로 가정합니다(실제 사례 1건뿐).</li>";
-  html+="<li><b>③ 물·조명의 3단계 값 존재 여부</b> — 변환기는 0·1만 쓰고 2는 새로 쓰지 않습니다. 그리고 <b>태양 그림자 품질</b>은 이름이 확실한 키를 실제 파일에서 못 찾아 <b>아예 건드리지 않습니다.</b></li>";
+  html+="<p><b>PoE2 1.0 실측 키 검증 완료</b></p><ul>";
+  html+="<li>2026-12-17에 <b>PoE2 1.0 클라이언트에서 저장된 실제 <code style='font-family:ui-monospace,Menlo,monospace'>poe2_production_Config.ini</code></b>(512줄, UTF-8 BOM)를 받아 이 도구가 건드리는 <b>23개 키 전부</b>의 섹션·키 이름·값 표기를 1:1로 대조했습니다 — 23/23 존재·일치.</li>";
+  html+="<li>1.0 파일의 텍스처 품질은 <code style='font-family:ui-monospace,Menlo,monospace'>texture_quality=High</code>처럼 <b>High / Medium / Low</b> 단어형으로 저장됩니다. 도구는 이 형식을 그대로 유지해 씁니다(구 빌드의 <code style='font-family:ui-monospace,Menlo,monospace'>TextureQualityHigh</code>와 숫자형 0~2도 계속 지원).</li>";
+  html+="<li>전체 광원 효과는 <code style='font-family:ui-monospace,Menlo,monospace'>global_illumination_detail</code> 키로 확인됐고 실측 값은 0이었습니다. 사운드(<code style='font-family:ui-monospace,Menlo,monospace'>channel_count</code>·<code style='font-family:ui-monospace,Menlo,monospace'>reverb_enabled2</code>·<code style='font-family:ui-monospace,Menlo,monospace'>sound_effects_volume2</code>), UI(<code style='font-family:ui-monospace,Menlo,monospace'>reduce_user_interface_animations</code>), 일반(<code style='font-family:ui-monospace,Menlo,monospace'>engine_multithreading_mode</code>), FPS 제한 키도 1.0 파일에 그대로 있었습니다.</li>";
+  html+="<li>1.0에서 새로 보인 <code style='font-family:ui-monospace,Menlo,monospace'>upscale_resolution</code>·<code style='font-family:ui-monospace,Menlo,monospace'>vsync_mode</code> 등은 이 도구가 건드리지 않고 원본 그대로 둡니다.</li>";
+  html+="</ul>";
+  html+="<p><b>그래도 남는 한계</b></p><ul>";
+  html+="<li>키 이름과 값 표기가 1.0 실측 파일과 같다는 검증입니다. 옵션 창에서 항목을 토글했을 때 어느 줄이 움직이는지까지 측정한 것은 아니므로, 값의 비용·체감은 커뮤니티 벤치마크 기반 <b>추정</b>입니다.</li>";
+  html+="<li>게임 빌드가 또 바뀌면 키 이름이 달라질 수 있습니다. 그때는 이 도구가 그 줄을 건너뛰고 '없음'으로 표시합니다.</li>";
   html+="</ul>";
   html+="<p><b>절대 건드리지 않는 항목</b></p><ul>";
   DONTLIST.forEach(function(p){ html+="<li><code style='font-family:ui-monospace,Menlo,monospace'>"+esc(p[0])+"</code> — "+esc(p[1])+"</li>"; });
@@ -1679,7 +2142,7 @@ function diagnoseIni(){
 
   var gi=parseFloat(kv["global_illumination_detail"]);
   if(isFinite(gi) && gi>=1) items.push({k:"전체 광원 효과(GI)", code:"global_illumination_detail="+gi, val:String(gi),
-      w:0.9*resFactor, why:"간접광 계산. 끄면 실내가 어두워지지만 계산이 줄어듭니다. (키 매핑은 아직 미확정)", hop:"0(끔)으로", warn:true});
+      w:0.9*resFactor, why:"간접광 계산. 끄면 실내가 어두워지지만 계산이 줄어듭니다.", hop:"0(끔)으로"});
 
   var sse=parseFloat(kv["screenspace_effects"]);
   if(isFinite(sse) && sse>=1){
@@ -1749,7 +2212,7 @@ function diagnoseIni(){
       rowsHtml+='<div class="crime">'+
         '<div class="no">'+(i+1)+'</div>'+
         '<div class="nm">'+esc(it.k)+' <code>'+esc(it.code)+'</code>'+
-          '<small>'+esc(it.why)+(it.warn?' <b style="color:var(--warn)">⚠ 키 매핑 미확정</b>':'')+'</small></div>'+
+          '<small>'+esc(it.why)+'</small></div>'+
         '<div class="val">지금 <b>'+esc(it.val)+'</b></div>'+
       '</div>';
     });
@@ -1761,8 +2224,7 @@ function diagnoseIni(){
         (top.length?'<span class="pill">상위 '+top.length+'개</span>':'')+ gpuLine + resLine + soundLine +
       '</div>'+
       '<div class="ib">'+rowsHtml+
-        (top.length?'<div class="fixtip">→ <b>'+esc(top[0].k)+'</b>부터 <b>'+esc(top[0].hop)+'</b> 바꾸는 게 순서상 이득입니다.'+
-          (top[0].warn? ' <span style="color:var(--warn)">(이 키는 매핑이 확정되지 않아 0으로만 씁니다)</span>':'')+'</div>':'')+
+        (top.length?'<div class="fixtip">→ <b>'+esc(top[0].k)+'</b>부터 <b>'+esc(top[0].hop)+'</b> 바꾸는 게 순서상 이득입니다.</div>':'')+
         '<div class="fixtip" style="margin-top:6px">추천 프리셋을 적용하면 위 항목들이 한 번에 정리됩니다. '+
           '<button class="btn sm" id="iniApply" type="button" style="margin-top:8px">추천 프리셋 보기</button></div>'+
       '</div>'+
@@ -1998,7 +2460,7 @@ var SAMPLE=[
 "hdr=false","scene_brightness=1","ui_brigthness=1","use_dynamic_resolution=false",
 "dynamic_resolution_fps=60","water_detail=1","global_illumination_detail=1",
 "bloom_strength=0.5","time_manipulation_effects=true","quality=true","screen_shake_v2=true",
-"camera_zrotation=true","triple_buffering=true","texture_quality=TextureQualityHigh",
+"camera_zrotation=true","triple_buffering=true","texture_quality=High",
 "framerate_limit=144","framerate_limit_enabled=true","background_framerate_limit=30",
 "background_framerate_limit_enabled=true",
 "adapter_name=NVIDIA GeForce RTX 3060 - Generic PnP Monitor","adapter_uid=00000000-00002515-00",
@@ -2028,5 +2490,1379 @@ renderDict();
 })();
 })();
 </script>
+
+<script>
+/* ============ 버건디 PoE2 툴박스 — 탭 전환 (#ini / #item / #patch) ============ */
+(function(){
+  "use strict";
+  var TABS=["ini","item","patch"];
+  function fromHash(){
+    var h=(location.hash||"").replace(/^#/,"").split("?")[0].toLowerCase();
+    return TABS.indexOf(h)>=0 ? h : "ini";
+  }
+  function showTab(name, noScroll){
+    if(TABS.indexOf(name)<0) name="ini";
+    TABS.forEach(function(t){
+      var pane=document.getElementById("tab-"+t);
+      var btn=document.getElementById("tabbtn-"+t);
+      var on=(t===name);
+      if(pane) pane.hidden=!on;
+      if(btn){ btn.classList.toggle("on",on); btn.setAttribute("aria-selected",String(on)); btn.setAttribute("tabindex",on?"0":"-1"); }
+    });
+    document.documentElement.setAttribute("data-tab",name);
+    if(!noScroll){ try{ window.scrollTo(0,0); }catch(e){} }
+  }
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".tabbtn"));
+  btns.forEach(function(a,i){
+    a.addEventListener("click", function(e){
+      var t=a.getAttribute("href").replace(/^#/,"");
+      if(TABS.indexOf(t)<0) return;
+      e.preventDefault();
+      if(location.hash!=="#"+t){
+        try{ history.pushState(null,"","#"+t); }catch(err){ location.hash=t; }
+      }
+      showTab(t,false);
+      a.focus({preventScroll:true});
+    });
+    a.addEventListener("keydown", function(e){
+      if(e.key!=="ArrowRight" && e.key!=="ArrowLeft") return;
+      e.preventDefault();
+      var n=(i+(e.key==="ArrowRight"?1:-1)+btns.length)%btns.length;
+      btns[n].click();
+    });
+  });
+  window.addEventListener("hashchange", function(){ showTab(fromHash(),false); });
+  window.addEventListener("popstate", function(){ showTab(fromHash(),true); });
+  showTab(fromHash(), true);
+  window.__toolbox={ showTab:showTab, fromHash:fromHash, TABS:TABS };
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     PoE2 1.0 아이템 유효옵 판독기 — 단일 HTML/JS (외부 요청 0)
+     모든 상태·함수는 이 IIFE 안에 있어 다른 탭과 합칠 때 그대로 복사 가능.
+     ============================================================ */
+
+  /* ---------- 빌드 성향 ---------- */
+  var BUILDS = [
+    { id:'attack',  name:'공격 / 물리',     short:'공격/물리' },
+    { id:'spell',   name:'원소 / 주문',     short:'원소/주문' },
+    { id:'minion',  name:'소환 / 정신력',   short:'소환/정신력' },
+    { id:'defense', name:'방어 / 저항 위주', short:'방어/저항' }
+  ];
+  var BUILD_LABEL = {};
+  BUILDS.forEach(function(b){ BUILD_LABEL[b.id] = b; });
+
+  /* ---------- 아이템 클래스 별칭 ---------- */
+  // slot: boots | gloves | helmet | body | ring | amulet | belt | quiver | shield | weapon | jewel | flask | other
+  var CLASS_ALIAS = {
+    boots:['boots','boot','장화'],
+    gloves:['gloves','glove','장갑'],
+    helmet:['helmets','helmet','투구'],
+    body:['body armours','body armour','body armor','갑옷'],
+    ring:['rings','ring','반지'],
+    amulet:['amulets','amulet','목걸이'],
+    belt:['belts','belt','허리띠'],
+    quiver:['quivers','quiver','화살통'],
+    shield:['shields','shield','bucklers','buckler','crest shields','crest shield','targes','targe','tower shields','tower shield',
+            '방패','버클러','타지','크레스트 실드','크레스트 쉴드','타워 실드','타워 쉴드'],
+    weapon:['bows','bow','crossbows','crossbow','wands','wand','staves','staff','sceptres','sceptre','scepters','scepter','foci','focus',
+            'quarterstaves','quarterstaff','spears','spear','daggers','dagger','claws','claw',
+            'one hand swords','one hand sword','one hand maces','one hand mace','one hand axes','one hand axe',
+            'two hand swords','two hand sword','two hand maces','two hand mace','two hand axes','two hand axe',
+            '활','쇠뇌','마법봉','지팡이','홀','집중구','육척봉','창','단검','한손 검','한손 철퇴','한손 도끼','양손 검','양손 철퇴','양손 도끼'],
+    jewel:['jewels','jewel','주얼'],
+    flask:['life flasks','mana flasks','flask','flasks','utility flasks','생명력 플라스크','마나 플라스크','플라스크'],
+    charm:['charms','charm','talismans','talisman','부적','호신부'],
+    other:['stackable currency','currency','gold','waystones','waystone','maps','map','skill gems','support gems','gems','화폐','경로석','지도']
+  };
+  var CASTER_ALIASES = ['wands','wand','staves','staff','sceptres','sceptre','scepters','scepter','foci','focus','마법봉','지팡이','홀','집중구'];
+  var CLS_KO = {
+    'boots':'장화','gloves':'장갑','helmets':'투구','helmet':'투구','투구':'투구',
+    'body armours':'갑옷','body armour':'갑옷','갑옷':'갑옷',
+    'rings':'반지','ring':'반지','반지':'반지',
+    'amulets':'목걸이','amulet':'목걸이','목걸이':'목걸이',
+    'belts':'허리띠','belt':'허리띠','허리띠':'허리띠',
+    'quivers':'화살통','quiver':'화살통','화살통':'화살통',
+    'bows':'활','bow':'활','활':'활','crossbows':'쇠뇌','crossbow':'쇠뇌','쇠뇌':'쇠뇌',
+    'wands':'마법봉','wand':'마법봉','마법봉':'마법봉','staves':'지팡이','staff':'지팡이','지팡이':'지팡이',
+    'sceptres':'홀','sceptre':'홀','홀':'홀','foci':'집중구','focus':'집중구','집중구':'집중구',
+    'quarterstaves':'육척봉','quarterstaff':'육척봉','육척봉':'육척봉','spears':'창','spear':'창','창':'창',
+    'daggers':'단검','dagger':'단검','단검':'단검',
+    'one hand swords':'한손 검','one hand sword':'한손 검','한손 검':'한손 검',
+    'one hand maces':'한손 철퇴','one hand mace':'한손 철퇴','한손 철퇴':'한손 철퇴',
+    'two hand swords':'양손 검','two hand sword':'양손 검','양손 검':'양손 검',
+    'two hand maces':'양손 철퇴','two hand mace':'양손 철퇴','양손 철퇴':'양손 철퇴',
+    'one hand axes':'한손 도끼','one hand axe':'한손 도끼','한손 도끼':'한손 도끼',
+    'two hand axes':'양손 도끼','two hand axe':'양손 도끼','양손 도끼':'양손 도끼',
+    'shields':'방패','shield':'방패','방패':'방패','bucklers':'버클러','buckler':'버클러','버클러':'버클러',
+    'crest shields':'크레스트 실드','crest shield':'크레스트 실드','targes':'타지','targe':'타지','타지':'타지',
+    'tower shields':'타워 실드','tower shield':'타워 실드','jewels':'주얼','jewel':'주얼','주얼':'주얼',
+    'life flasks':'생명력 플라스크','mana flasks':'마나 플라스크','flasks':'플라스크','flask':'플라스크','플라스크':'플라스크',
+    'charms':'부적','charm':'부적','부적':'부적','talismans':'호신부','talisman':'호신부'
+  };
+  var WPN_KO = { 'bows':'활','bow':'활','활':'활','crossbows':'쇠뇌','crossbow':'쇠뇌','쇠뇌':'쇠뇌','wands':'마법봉','wand':'마법봉','마법봉':'마법봉',
+    'staves':'지팡이','staff':'지팡이','지팡이':'지팡이','sceptres':'홀','sceptre':'홀','scepters':'홀','scepter':'홀','홀':'홀',
+    'foci':'집중구','focus':'집중구','집중구':'집중구','quarterstaves':'육척봉','quarterstaff':'육척봉','육척봉':'육척봉',
+    'spears':'창','spear':'창','창':'창','daggers':'단검','dagger':'단검','단검':'단검',
+    'one hand swords':'한손 검','one hand sword':'한손 검','한손 검':'한손 검','one hand maces':'한손 철퇴','one hand mace':'한손 철퇴','한손 철퇴':'한손 철퇴',
+    'two hand swords':'양손 검','two hand sword':'양손 검','양손 검':'양손 검','two hand maces':'양손 철퇴','two hand mace':'양손 철퇴','양손 철퇴':'양손 철퇴',
+    'one hand axes':'한손 도끼','one hand axe':'한손 도끼','한손 도끼':'한손 도끼','two hand axes':'양손 도끼','two hand axe':'양손 도끼','양손 도끼':'양손 도끼' };
+  var SLOT_KO = { boots:'장화', gloves:'장갑', helmet:'투구', body:'갑옷', ring:'반지', amulet:'목걸이', belt:'허리띠', quiver:'화살통', shield:'방패', weapon:'무기', jewel:'주얼', flask:'플라스크', charm:'부적', other:'기타' };
+
+  function canonClass(raw){
+    var s = String(raw||'').toLowerCase().replace(/\s+/g,' ').trim();
+    if(!s) return { slot:'other', ko:'', caster:false };
+    for(var slot in CLASS_ALIAS){
+      if(CLASS_ALIAS[slot].indexOf(s) !== -1){
+        var caster = slot === 'weapon' && CASTER_ALIASES.indexOf(s) !== -1;
+        var ko = (slot === 'weapon' ? (WPN_KO[s] || '무기') : (slot === 'shield' ? (CLS_KO[s] || '방패') : SLOT_KO[slot]));
+        return { slot:slot, ko:ko, caster:caster, raw:s };
+      }
+    }
+    // 부분 일치(콤마/괄호가 붙은 경우 등)
+    if(/boot|장화/.test(s)) return { slot:'boots', ko:'장화', caster:false, raw:s };
+    if(/glove|장갑/.test(s)) return { slot:'gloves', ko:'장갑', caster:false, raw:s };
+    if(/helm|투구/.test(s)) return { slot:'helmet', ko:'투구', caster:false, raw:s };
+    if(/body|armour|armor|갑옷/.test(s)) return { slot:'body', ko:'갑옷', caster:false, raw:s };
+    if(/ring|반지/.test(s)) return { slot:'ring', ko:'반지', caster:false, raw:s };
+    if(/amulet|목걸이/.test(s)) return { slot:'amulet', ko:'목걸이', caster:false, raw:s };
+    if(/belt|허리띠/.test(s)) return { slot:'belt', ko:'허리띠', caster:false, raw:s };
+    if(/wand|마법봉|staff|지팡이|sceptre|홀|focus|foci|집중구/.test(s)) return { slot:'weapon', ko:(WPN_KO[s]||'무기'), caster:true, raw:s };
+    if(/bow|활|crossbow|쇠뇌|quarterstaff|육척봉|spear|창|dagger|단검|sword|검|mace|철퇴|axe|도끼/.test(s)) return { slot:'weapon', ko:(WPN_KO[s]||'무기'), caster:false, raw:s };
+    if(/shield|방패|buckler|버클러|targe|타지/.test(s)) return { slot:'shield', ko:'방패', caster:false, raw:s };
+    if(/quiver|화살통/.test(s)) return { slot:'quiver', ko:'화살통', caster:false, raw:s };
+    if(/jewel|주얼/.test(s)) return { slot:'jewel', ko:'주얼', caster:false, raw:s };
+    if(/flask|플라스크/.test(s)) return { slot:'flask', ko:'플라스크', caster:false, raw:s };
+    return { slot:'other', ko:raw||'기타', caster:false, raw:s };
+  }
+
+  function canonRarity(raw){
+    var s = String(raw||'').toLowerCase().trim();
+    if(/^(rare|희귀)$/.test(s)) return 'Rare';
+    if(/^(unique|고유)$/.test(s)) return 'Unique';
+    if(/^(magic|마법)$/.test(s)) return 'Magic';
+    if(/^(normal|일반)$/.test(s)) return 'Normal';
+    if(/^(gem|젬)$/.test(s)) return 'Gem';
+    if(/^(currency|화폐)$/.test(s)) return 'Currency';
+    if(/rare|희귀/.test(s)) return 'Rare';
+    if(/unique|고유/.test(s)) return 'Unique';
+    if(/magic|마법/.test(s)) return 'Magic';
+    if(/normal|일반/.test(s)) return 'Normal';
+    return String(raw||'').trim();
+  }
+  var RARITY_KO = { Normal:'일반', Magic:'마법', Rare:'희귀', Unique:'고유', Gem:'젬', Currency:'화폐' };
+
+  /* ---------- 1.0 등급표 ----------
+     각 항목: [최소값, 최대값, 필요 아이템 레벨] (T1 이 맨 앞) */
+  var TIER = {
+    move: [[35,35,82],[30,30,65],[25,25,46],[20,20,33],[15,15,16],[10,10,1]],
+    lifeFlat: {
+      default: [[140,159,60],[120,139,54],[100,119,46],[80,99,38],[60,79,33],[40,59,24],[30,39,16],[20,29,6],[10,19,1]],
+      helmet:  [[160,179,65],[140,159,60],[120,139,54],[100,119,46],[80,99,38],[60,79,33],[40,59,24],[30,39,16],[20,29,6],[10,19,1]],
+      belt:    [[160,179,65],[140,159,60],[120,139,54],[100,119,46],[80,99,38],[60,79,33],[40,59,24],[30,39,16],[20,29,6],[10,19,1]],
+      ring:    [[120,139,54],[100,119,46],[80,99,38],[60,79,33],[40,59,24],[30,39,16],[20,29,6],[10,19,1]],
+      body:    [[225,250,80],[200,224,75],[180,199,70],[160,179,65],[140,159,60],[120,139,54],[100,119,46],[80,99,38],[60,79,33],[40,59,24],[30,39,16],[20,29,6],[10,19,1]]
+    },
+    manaFlat: {
+      default: [[105,124,60],[90,104,54],[80,89,46],[65,79,38],[55,64,33],[35,54,25],[25,34,16],[15,24,6],[10,14,1]],
+      helmet:  [[125,149,65],[105,124,60],[90,104,54],[80,89,46],[65,79,38],[55,64,33],[35,54,25],[25,34,16],[15,24,6],[10,14,1]],
+      ring:    [[165,179,75],[150,164,70],[125,149,65],[105,124,60],[90,104,54],[80,89,46],[65,79,38],[55,64,33],[35,54,25],[25,34,16],[15,24,6],[10,14,1]],
+      amulet:  [[180,189,82],[165,179,75],[150,164,70],[125,149,65],[105,124,60],[90,104,54],[80,89,46],[65,79,38],[55,64,33],[35,54,25],[25,34,16],[15,24,6],[10,14,1]],
+      weapon:  [[150,164,70],[125,149,65],[105,124,60],[90,104,54],[80,89,46],[65,79,38],[55,64,33],[35,54,25],[25,34,16],[15,24,6],[10,14,1]],
+      staves:  [[299,328,70],[249,298,65],[209,248,60],[179,208,54],[159,178,46],[129,158,38],[109,128,33],[69,108,25],[49,68,16],[29,48,6],[20,28,1]]
+    },
+    lifePct:  [[7,8,75],[5,6,60],[3,4,33]],
+    manaPct:  [[7,8,75],[5,6,60],[3,4,33]],
+    spirit: {
+      default: [[47,50,54],[43,46,46],[38,42,33],[34,37,25],[30,33,16]],
+      body:    [[57,61,78],[54,56,65],[51,53,60],[47,50,54],[43,46,46],[38,42,33],[34,37,25],[30,33,16]]
+    },
+    esFlat: {
+      default: [[80,89,80],[71,79,70],[62,70,65],[52,61,54],[42,51,46],[34,41,33],[25,33,25],[21,24,16],[15,20,11],[8,14,1]],
+      helmet:  [[61,73,60],[48,60,54],[42,47,46],[36,41,33],[31,35,25],[25,30,16],[18,24,8],[10,17,1]]
+    },
+    esPct: {
+      armour: [[92,100,65],[80,91,60],[68,79,54],[56,67,46],[43,55,33],[27,42,16],[15,26,2]],
+      jewel:  [[45,50,75],[39,44,65],[33,38,54],[27,32,46],[21,26,33],[15,20,16],[10,14,2]]
+    },
+    evPct: {
+      armour: [[92,100,65],[80,91,60],[68,79,54],[56,67,46],[43,55,33],[27,42,16],[15,26,2]],
+      jewel:  [[45,50,77],[39,44,70],[33,38,54],[27,32,46],[21,26,33],[15,20,16],[10,14,2]]
+    },
+    arPct: {
+      armour: [[92,100,65],[80,91,60],[68,79,54],[56,67,46],[43,55,33],[27,42,16],[15,26,2]],
+      jewel:  [[45,50,75],[39,44,65],[33,38,54],[27,32,46],[21,26,33],[15,20,16],[10,14,2]]
+    },
+    allDefPct: [[101,110,75],[92,100,65],[80,91,60],[68,79,54],[56,67,46],[43,55,33],[27,42,16],[15,26,2]],
+    res: [[41,45,82],[36,40,71],[31,35,60],[26,30,50],[21,25,38],[16,20,26],[11,15,14],[6,10,1]],
+    chaosRes: [[24,27,81],[20,23,68],[16,19,56],[12,15,44],[8,11,30],[4,7,16]],
+    allElemRes: {
+      ring:   [[15,16,68],[12,14,54],[9,11,40],[6,8,26],[3,5,12]],
+      amulet: [[17,18,80],[15,16,68],[12,14,54],[9,11,40],[6,8,26],[3,5,12]]
+    },
+    attr: [[31,33,74],[28,30,66],[25,27,55],[21,24,44],[17,20,33],[13,16,22],[9,12,11],[5,8,1]],
+    allAttr: {
+      ring:   [[11,13,33],[8,10,22],[5,7,11],[2,4,1]],
+      amulet: [[23,24,82],[21,22,75],[19,20,66],[17,18,55],[14,16,44],[11,13,33],[8,10,22],[5,7,11],[2,4,1]]
+    },
+    accuracy: [[451,550,76],[347,450,67],[237,346,58],[168,236,48],[124,167,36],[85,123,26],[61,84,18],[33,60,11],[11,32,1]],
+    rarity: [[16,19,47],[12,15,29],[8,11,10]],
+    attackSpeed: [[26,28,77],[23,25,60],[20,22,45],[17,19,37],[14,16,30],[11,13,22],[8,10,11],[5,7,1]],
+    castSpeed: {
+      weapon:  [[28,30,80],[25,27,70],[22,24,60],[19,21,45],[16,18,30],[13,15,15],[9,12,1]],
+      staves:  [[43,48,78],[36,42,65],[30,35,50],[25,29,36],[20,24,25],[15,19,15],[11,14,8],[7,10,1]],
+      jewel:   [[21,24,60],[17,20,51],[13,16,35],[9,12,18]]
+    },
+    physPct: [[170,179,82],[155,169,75],[135,154,60],[110,134,46],[85,109,33],[65,84,16],[50,64,8],[40,49,1]],
+    physHybrid: [[75,79,81],[65,74,70],[55,64,65],[45,54,54],[35,44,38],[25,34,23],[20,24,14],[15,19,8]],
+    elemDmgPct: [[35,40,75],[29,34,65],[23,28,46],[18,22,33],[13,17,16],[8,12,8]],
+    spellDmgPct: [[39,45,75],[33,38,60],[27,32,46],[21,26,33],[15,20,16],[9,14,1]],
+    spellDmgMore: {
+      default: [[52,57,80],[47,51,70],[42,46,60],[37,41,46],[32,36,33],[27,31,16],[24,26,8],[20,23,1]],
+      staves:  [[88,99,80],[77,87,70],[67,76,60],[58,66,46],[51,57,33],[44,50,16],[38,43,8],[32,37,1]]
+    },
+    extraDmg: {
+      default: [[28,30,80],[25,27,60],[22,24,46],[19,21,33],[16,18,16],[13,15,5]],
+      staves:  [[55,60,80],[49,54,60],[43,48,46],[37,42,33],[31,36,16],[26,30,5]]
+    },
+    critChance: {
+      weapon: [[57,66,73],[47,56,59],[37,46,44],[27,36,30],[17,26,20],[10,16,1]],
+      jewel:  [[35,40,72],[30,34,58],[25,29,44],[20,24,30],[15,19,20],[10,14,5]]
+    },
+    critDmg: [[35,39,74],[30,34,59],[25,29,45],[20,24,31],[15,19,21],[10,14,8]],
+    spellLevelAll: {
+      default: [[3,3,60],[2,2,35],[1,1,5]],
+      staves:  [[4,4,78],[3,3,55],[2,2,33],[1,1,5]],
+      focus:   [[1,1,1]]
+    },
+    spellLevelElem: {
+      default: [[4,4,75],[3,3,48],[2,2,24],[1,1,2]],
+      staves:  [[5,5,78],[4,4,55],[3,3,36],[2,2,18],[1,1,2]]
+    },
+    skillLevelJewel: [[3,3,75],[2,2,41],[1,1,5]],
+    lifeRegen: [[18.1,23,58],[13.1,18,47],[9.1,13,35],[6.1,9,26],[4.1,6,17],[3.1,4,11],[2.1,3,5],[1,2,1]],
+    block: [[25,30,60],[20,24,50],[15,19,40],[11,14,30],[8,10,20],[5,7,10],[3,4,1]]
+  };
+
+  /* ---------- 빌드별 옵션 중요도 (0~1) ---------- */
+  var IMP = {
+    move:          {attack:1.00, spell:1.00, minion:1.00, defense:0.95},
+    lifeFlat:      {attack:1.00, spell:0.88, minion:0.95, defense:1.00},
+    lifePct:       {attack:1.00, spell:0.90, minion:1.00, defense:1.00},
+    manaFlat:      {attack:0.10, spell:0.42, minion:0.30, defense:0.18},
+    manaPct:       {attack:0.08, spell:0.35, minion:0.25, defense:0.14},
+    spirit:        {attack:0.30, spell:0.52, minion:1.00, defense:0.58},
+    esFlat:        {attack:0.25, spell:0.60, minion:0.45, defense:0.66},
+    esPct:         {attack:0.24, spell:0.62, minion:0.46, defense:0.72},
+    evPct:         {attack:0.46, spell:0.42, minion:0.40, defense:0.64},
+    arPct:         {attack:0.50, spell:0.38, minion:0.40, defense:0.66},
+    arevPct:       {attack:0.48, spell:0.40, minion:0.40, defense:0.64},
+    aresPct:       {attack:0.46, spell:0.48, minion:0.40, defense:0.66},
+    evesPct:       {attack:0.44, spell:0.52, minion:0.42, defense:0.68},
+    allDefPct:     {attack:0.50, spell:0.52, minion:0.46, defense:0.72},
+    arFlat:        {attack:0.18, spell:0.14, minion:0.16, defense:0.30},
+    evFlat:        {attack:0.20, spell:0.16, minion:0.18, defense:0.32},
+    stunThreshold: {attack:0.16, spell:0.14, minion:0.16, defense:0.26},
+    fireRes:       {attack:0.78, spell:0.78, minion:0.80, defense:0.92},
+    coldRes:       {attack:0.78, spell:0.78, minion:0.80, defense:0.92},
+    lightRes:      {attack:0.78, spell:0.78, minion:0.80, defense:0.92},
+    chaosRes:      {attack:0.64, spell:0.66, minion:0.68, defense:0.86},
+    allElemRes:    {attack:0.86, spell:0.86, minion:0.90, defense:0.98},
+    maxRes:        {attack:0.36, spell:0.36, minion:0.40, defense:0.58},
+    str:           {attack:0.45, spell:0.28, minion:0.42, defense:0.50},
+    dex:           {attack:0.45, spell:0.30, minion:0.36, defense:0.48},
+    int:           {attack:0.28, spell:0.50, minion:0.46, defense:0.42},
+    allAttr:       {attack:0.52, spell:0.52, minion:0.55, defense:0.56},
+    accuracy:      {attack:0.38, spell:0.03, minion:0.03, defense:0.04},
+    rarity:        {attack:0.22, spell:0.22, minion:0.28, defense:0.24},
+    attackSpeed:   {attack:0.96, spell:0.06, minion:0.08, defense:0.10},
+    castSpeed:     {attack:0.04, spell:0.92, minion:0.42, defense:0.08},
+    physPct:       {attack:1.00, spell:0.02, minion:0.04, defense:0.06},
+    elemDmgPct:    {attack:0.56, spell:0.64, minion:0.24, defense:0.08},
+    spellDmgPct:   {attack:0.03, spell:0.94, minion:0.30, defense:0.04},
+    spellDmgMore:  {attack:0.02, spell:1.00, minion:0.32, defense:0.04},
+    extraDmg:      {attack:0.42, spell:0.86, minion:0.26, defense:0.04},
+    addedAttackPhys:  {attack:0.88, spell:0.20, minion:0.04, defense:0.06},
+    addedAttackElem:  {attack:0.72, spell:0.22, minion:0.05, defense:0.08},
+    addedWeaponPhys:  {attack:0.92, spell:0.05, minion:0.03, defense:0.04},
+    addedWeaponElem:  {attack:0.68, spell:0.08, minion:0.03, defense:0.05},
+    critChance:    {attack:0.70, spell:0.54, minion:0.22, defense:0.08},
+    critDmg:       {attack:0.56, spell:0.54, minion:0.20, defense:0.06},
+    spellLevelAll: {attack:0.02, spell:1.00, minion:0.50, defense:0.08},
+    spellLevelElem:{attack:0.02, spell:0.95, minion:0.40, defense:0.05},
+    minionLevel:   {attack:0.04, spell:0.10, minion:1.00, defense:0.08},
+    meleeLevel:    {attack:0.90, spell:0.00, minion:0.04, defense:0.04},
+    projLevel:     {attack:0.90, spell:0.00, minion:0.04, defense:0.04},
+    allSkillLevel: {attack:0.60, spell:0.60, minion:0.60, defense:0.30},
+    leechLife:     {attack:0.32, spell:0.05, minion:0.05, defense:0.12},
+    lifePerKill:   {attack:0.16, spell:0.12, minion:0.12, defense:0.15},
+    manaPerKill:   {attack:0.08, spell:0.20, minion:0.14, defense:0.08},
+    lifeRegen:     {attack:0.18, spell:0.15, minion:0.18, defense:0.30},
+    reducedAttrReq:{attack:0.10, spell:0.10, minion:0.10, defense:0.12},
+    explicitMag:   {attack:0.62, spell:0.62, minion:0.52, defense:0.50},
+    block:         {attack:0.20, spell:0.26, minion:0.24, defense:0.56},
+    minionDmg:     {attack:0.02, spell:0.05, minion:0.96, defense:0.04},
+    utility:       {attack:0.12, spell:0.12, minion:0.12, defense:0.12},
+    flask:         {attack:0.06, spell:0.06, minion:0.08, defense:0.14},
+    minor:         {attack:0.05, spell:0.05, minion:0.05, defense:0.08}
+  };
+
+  /* ---------- 표시 이름 / 설명 ---------- */
+  var MOD_LABEL = {
+    move:'이동 속도', lifeFlat:'최대 생명력', lifePct:'최대 생명력 %', manaFlat:'최대 마나', manaPct:'최대 마나 %',
+    spirit:'정신력', esFlat:'에너지 보호막', esPct:'에너지 보호막 %', evPct:'회피 %', arPct:'방어도 %',
+    arevPct:'방어도·회피 %', aresPct:'방어도·ES %', evesPct:'회피·ES %', allDefPct:'방어도·회피·ES %',
+    arFlat:'방어도', evFlat:'회피', stunThreshold:'기절 한계치', fireRes:'화염 저항', coldRes:'냉기 저항',
+    lightRes:'번개 저항', chaosRes:'카오스 저항', allElemRes:'모든 원소 저항', maxRes:'모든 원소 최대 저항',
+    str:'힘', dex:'민첩', int:'지능', allAttr:'모든 능력치', accuracy:'정확도', rarity:'발견하는 아이템 희귀도',
+    attackSpeed:'공격 속도', castSpeed:'시전 속도', physPct:'물리 피해 %', elemDmgPct:'원소 피해 %',
+    spellDmgPct:'주문 피해 %', spellDmgMore:'주문 피해 증폭 %', extraDmg:'추가 원소 피해 %',
+    addedAttackPhys:'공격 시 추가 물리 피해', addedAttackElem:'공격 시 추가 원소 피해',
+    addedWeaponPhys:'무기 추가 물리 피해', addedWeaponElem:'무기 추가 원소 피해',
+    addedSpell:'주문 추가 피해', critChance:'치명타 확률', critDmg:'치명타 피해 보너스',
+    spellLevelAll:'모든 주문 스킬 레벨', spellLevelElem:'주문 스킬 레벨', minionLevel:'모든 소환수 스킬 레벨',
+    meleeLevel:'모든 근접 스킬 레벨', projLevel:'모든 투사체 스킬 레벨', allSkillLevel:'모든 스킬 레벨',
+    leechLife:'생명력 흡수', lifePerKill:'처치 시 생명력', manaPerKill:'처치 시 마나', lifeRegen:'생명력 재생',
+    reducedAttrReq:'능력치 요구사항 감소', explicitMag:'명시적 옵션 수치 증가', block:'막기 확률',
+    minionDmg:'소환수 피해', utility:'유틸리티', flask:'플라스크/부적 옵션', minor:'보조 옵션'
+  };
+  var EXPLAIN = {
+    move:'장화의 존재 이유. 모든 빌드 공통 1순위이며 30% 이상이면 충분히 상급, 35%가 T1.',
+    lifeFlat:'모든 빌드의 기본 생존 옵션. 장비 대부분에서 1순위 접두어.',
+    lifePct:'목걸이 전용 생명력 % 증가. 최대 생명력이 높을수록 가치가 커짐.',
+    manaFlat:'주문/마나 스택 빌드에서 유효. 일반 공격 빌드엔 거의 무의미.',
+    manaPct:'마나 스택·주문 빌드용. 그 외엔 약옵.',
+    spirit:'정신력은 스킬 예약과 소환수 유지의 핵심. 소환/정신력 빌드에서 최고 가치.',
+    esFlat:'에너지 보호막 기반 방어의 기본 수치.',
+    esPct:'에너지 보호막 베이스에서 큰 방어 상승. ES 빌드·방어 성향에서 가치.',
+    evPct:'회피 베이스 방어 상승. 방어 성향에서 유효.',
+    arPct:'방어도 베이스 방어 상승. 근접/방어 성향에서 유효.',
+    arevPct:'방어도+회피 하이브리드 베이스에서만 붙는 % 방어 증가.',
+    aresPct:'방어도+에너지 보호막 하이브리드 베이스용 % 방어 증가.',
+    evesPct:'회피+에너지 보호막 하이브리드 베이스용 % 방어 증가.',
+    allDefPct:'3종 하이브리드 베이스용 % 방어 증가.',
+    arFlat:'평면 방어도. 방어 성향에서 약간 유효.',
+    evFlat:'평면 회피. 방어 성향에서 약간 유효.',
+    stunThreshold:'기절 한계치. 방어 성향에서 보조적으로 유효.',
+    fireRes:'원소 저항. 모자라면 반드시 챙기는 기본 방어 옵션.',
+    coldRes:'원소 저항. 모자라면 반드시 챙기는 기본 방어 옵션.',
+    lightRes:'원소 저항. 모자라면 반드시 챙기는 기본 방어 옵션.',
+    chaosRes:'카오스 저항은 다른 곳에서 채우기 어려워 가치가 높음.',
+    allElemRes:'화염·냉기·번개 저항을 한 번에 올리는 고가치 저항 옵션.',
+    maxRes:'원소 저항 최대치 상승. 방어 성향에서 고가치.',
+    str:'힘. 요구 스탯 보충 + 생명력 시너지.',
+    dex:'민첩. 요구 스탯 보충 + 회피/정확도 시너지.',
+    int:'지능. 요구 스탯 보충 + 마나/ES 시너지. 주문 빌드 유효.',
+    allAttr:'3능력치 동시 상승. 요구 스탯과 장비 착용에 두루 유용.',
+    accuracy:'정확도. 공격 빌드에서 명중률 보정용.',
+    rarity:'아이템 희귀도. 파밍/맵핑 빌드에서 유틸 가치.',
+    attackSpeed:'공격 속도. 무기 공격 빌드의 핵심 딜링 옵션.',
+    castSpeed:'시전 속도. 주문 빌드의 핵심 딜링 옵션.',
+    physPct:'무기 로컬 물리 피해 %. 물리 공격 무기의 핵심 옵션(높을수록 좋음).',
+    elemDmgPct:'원소/카오스 피해 % 증가. 원소 공격·주문 빌드에서 유효.',
+    spellDmgPct:'주문 피해 % 증가(목걸이). 시전자 빌드의 핵심 옵션.',
+    spellDmgMore:'주문 피해 증폭(무기). 1.0에서 지팡이·마법봉·집중구 접두로 변경된 핵심 옵션.',
+    extraDmg:'피해의 일부를 추가 원소 피해로 획득. 원소/주문 빌드의 고가치 옵션.',
+    addedAttackPhys:'공격에 물리 피해 추가. 물리 공격 빌드의 딜링 옵션.',
+    addedAttackElem:'공격에 원소 피해 추가. 원소 공격 빌드에서 유효.',
+    addedWeaponPhys:'무기 자체에 물리 피해 추가(로컬). 물리 공격 무기의 핵심 옵션.',
+    addedWeaponElem:'무기 자체에 원소 피해 추가(로컬). 원소 공격 빌드에서 유효.',
+    critChance:'치명타 확률 증가. 무기에서는 로컬(1.0 기준 T1 57~66%)로 적용.',
+    critDmg:'치명타 피해 보너스. 치명타 빌드에서 배율을 올려 주는 옵션.',
+    spellLevelAll:'모든 주문 스킬 레벨 +N. 시전자 빌드의 최고가치 옵션(1.0에서 접두로 변경).',
+    spellLevelElem:'특정 원소 주문 스킬 레벨 +N. 해당 원소 시전자 빌드의 핵심 옵션.',
+    minionLevel:'모든 소환수 스킬 레벨 +N. 소환 빌드의 최고가치 옵션.',
+    meleeLevel:'모든 근접 스킬 레벨 +N. 근접 공격 빌드의 고가치 옵션.',
+    projLevel:'모든 투사체 스킬 레벨 +N. 활/투사체 빌드의 고가치 옵션.',
+    allSkillLevel:'모든 스킬 레벨 +N. 타락 고정옵 등에서 나오는 전 빌드 고가치 옵션.',
+    leechLife:'생명력 흡수. 공격 빌드의 유지력 보조.',
+    lifePerKill:'처치 시 생명력 회복. 맵핑 유지력 보조.',
+    manaPerKill:'처치 시 마나 회복. 주문/소환 빌드 보조.',
+    lifeRegen:'1초당 생명력 재생. 방어 성향에서 보조 가치.',
+    reducedAttrReq:'능력치 요구사항 감소. 착용 난이도 보조.',
+    explicitMag:'명시적 옵션 수치 % 증가(인챈트). 해당 옵션 계열이 많을수록 가치가 커짐.',
+    block:'막기 확률. 방패/방어 성향에서 유효.',
+    minionDmg:'소환수 피해 옵션. 소환 빌드에서 유효.',
+    utility:'스킬 슬롯 추가 등 베이스 고정 유틸 옵션.',
+    flask:'플라스크/부적 관련 옵션. 효용은 제한적.',
+    minor:'있으면 미세하게 도움되는 보조 옵션.'
+  };
+
+  /* ---------- 유틸 ---------- */
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function fmtRange(r){ return r ? (r[1] + '–' + r[2]) : ''; }
+
+  function tierFromTable(val, table){
+    if(!table || !table.length) return null;
+    for(var i=0;i<table.length;i++){
+      var t = table[i];
+      if(val >= t[0] && val <= t[1]) return i+1;
+    }
+    // 범위 밖 보정: T1 최대보다 크면 T1, 마지막 최소보다 작으면 마지막 등급
+    if(val > table[0][1]) return 1;
+    if(val < table[table.length-1][0]) return table.length;
+    for(var j=0;j<table.length;j++){
+      if(val >= table[j][0]) return j+1;
+    }
+    return table.length;
+  }
+  // 평면 추가 피해 등 등급표가 없는 옵션: T1 추정치 대비 비율로 등급 추정
+  function tierFromScaled(val, t1){
+    if(!t1 || t1<=0) return null;
+    var ratio = val / t1;
+    var cuts = [0.95, 0.86, 0.76, 0.64, 0.52, 0.40, 0.28, 0.16];
+    for(var i=0;i<cuts.length;i++){ if(ratio >= cuts[i]) return i+1; }
+    return 9;
+  }
+  function tierFactor(t){
+    if(!t) return 0.35;
+    var f = [0, 1.0, 0.84, 0.66, 0.48, 0.32, 0.20, 0.12, 0.07, 0.04, 0.02];
+    return t >= f.length ? 0.02 : f[t];
+  }
+  var SIDE_LABEL = { prefix:'접두', suffix:'접미' };
+  var TYPE_LABEL = { implicit:'내재', rune:'룬', enchant:'인챈트', crafted:'제작', fractured:'분열', desecrated:'훼손', corrupted:'타락', mutated:'변이', explicit:'' };
+
+  /* ---------- 태그 추출 (끝의 "(implicit)" 등) ---------- */
+  var TAG_MAP = {
+    'implicit':'implicit','내재':'implicit','고정':'implicit',
+    'rune':'rune','룬':'rune','added rune':'rune',
+    'crafted':'crafted','제작됨':'crafted','제작':'crafted',
+    'fractured':'fractured','분열':'fractured','분열됨':'fractured','균열':'fractured','균열된':'fractured',
+    'enchant':'enchant','인챈트':'enchant','각인':'enchant','각인된':'enchant',
+    'desecrated':'desecrated','훼손':'desecrated','훼손된':'desecrated','모독':'desecrated','신성모독':'desecrated',
+    'mutated':'mutated','변이':'mutated',
+    'corrupted':'corrupted','타락':'corrupted','타락됨':'corrupted',
+    'augmented':'augmented'
+  };
+  function extractTags(line){
+    var s = line.trim(), tags = [];
+    for(var k=0;k<4;k++){
+      var m = s.match(/\s*\(([^()]+)\)\s*$/);
+      if(!m) break;
+      var key = m[1].toLowerCase().trim();
+      if(TAG_MAP[key]){
+        var t = TAG_MAP[key];
+        if(t !== 'augmented') tags.unshift(t);
+        s = s.slice(0, s.length - m[0].length).trim();
+      } else break;
+    }
+    return { body:s, tags:tags };
+  }
+
+  /* ---------- 고급 헤더 { Prefix Modifier "..." (Tier: N) — tags } ---------- */
+  function parseAdvHeader(line){
+    if(!/^\{[\s\S]*\}$/.test(line.trim())) return null;
+    var inner = line.trim().slice(1,-1);
+    var meta = { side:null, type:'explicit', tier:null, rank:null, name:null, raw:line.trim() };
+    if(/prefix/i.test(inner) || /접두/.test(inner)) meta.side = 'prefix';
+    if(/suffix/i.test(inner) || /접미/.test(inner)) meta.side = 'suffix';
+    if(/implicit/i.test(inner) || /고정|내재/.test(inner)) meta.type = 'implicit';
+    else if(/enchant/i.test(inner) || /인챈트|각인/.test(inner)) meta.type = 'enchant';
+    else if(/rune/i.test(inner) || /룬/.test(inner)) meta.type = 'rune';
+    else if(/desecrated/i.test(inner) || /훼손|신성모독|모독/.test(inner)) meta.type = 'desecrated';
+    else if(/fractured/i.test(inner) || /분열|균열/.test(inner)) meta.type = 'fractured';
+    else if(/crafted/i.test(inner) || /제작/.test(inner)) meta.type = 'crafted';
+    else if(/corrupted/i.test(inner) || /타락/.test(inner)) meta.type = 'corrupted';
+    else if(/mutated/i.test(inner)) meta.type = 'mutated';
+    if((meta.side === 'prefix' || meta.side === 'suffix') && meta.type === 'explicit') meta.type = 'explicit';
+    if(meta.type === 'implicit' || meta.type === 'enchant' || meta.type === 'rune') meta.side = meta.side || null;
+    var t = inner.match(/\(\s*Tier\s*:\s*(\d+)\s*\)/i) || inner.match(/\(\s*등급\s*:\s*(\d+)\s*\)/);
+    if(t) meta.tier = parseInt(t[1], 10);
+    var r = inner.match(/\(\s*Rank\s*:\s*(\d+)\s*\)/i);
+    if(r) meta.rank = parseInt(r[1], 10);
+    var n = inner.match(/"([^"]+)"/);
+    if(n) meta.name = n[1];
+    return meta;
+  }
+
+  /* ---------- 모디파이어 판독 규칙 ---------- */
+  // 반환: { key, val, vals?, side, summary }
+  function classifyBody(body, item){
+    var s = body.trim();
+    var m, el;
+
+    // --- 이동 속도 (장화) ---
+    if((m = s.match(/^(\d+)% increased Movement Speed$/i)) || (m = s.match(/^이동 속도 (\d+)% 증가$/)))
+      return {key:'move', val:+m[1], side:'prefix', summary:'이동 속도 ' + m[1] + '%'};
+
+    // --- 생명력/마나/정신력/ES ---
+    if((m = s.match(/^\+(\d+) to maximum Life$/i)) || (m = s.match(/^생명력 최대치 \+(\d+)$/)))
+      return {key:'lifeFlat', val:+m[1], side:'prefix', summary:'최대 생명력 +' + m[1]};
+    if((m = s.match(/^(\d+)% increased maximum Life$/i)) || (m = s.match(/^최대 생명력 (\d+)% 증가$/)))
+      return {key:'lifePct', val:+m[1], side:'prefix', summary:'최대 생명력 +' + m[1] + '%'};
+    if((m = s.match(/^\+(\d+) to maximum Mana$/i)) || (m = s.match(/^마나 최대치 \+(\d+)$/)))
+      return {key:'manaFlat', val:+m[1], side:'prefix', summary:'최대 마나 +' + m[1]};
+    if((m = s.match(/^(\d+)% increased maximum Mana$/i)) || (m = s.match(/^최대 마나 (\d+)% 증가$/)))
+      return {key:'manaPct', val:+m[1], side:'prefix', summary:'최대 마나 +' + m[1] + '%'};
+    if((m = s.match(/^\+(\d+) to Spirit$/i)) || (m = s.match(/^정신력 \+(\d+)$/)))
+      return {key:'spirit', val:+m[1], side:'prefix', summary:'정신력 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to maximum Energy Shield$/i)) || (m = s.match(/^에너지 보호막 최대치 \+(\d+)$/)))
+      return {key:'esFlat', val:+m[1], side:'prefix', summary:'에너지 보호막 +' + m[1]};
+    if((m = s.match(/^(\d+)% increased (?:maximum )?Energy Shield$/i)) || (m = s.match(/^(?:에너지 보호막 최대치|에너지 보호막) (\d+)% 증가$/)))
+      return {key:'esPct', val:+m[1], side:'prefix', summary:'에너지 보호막 +' + m[1] + '%'};
+
+    // --- 방어도/회피 ---
+    if((m = s.match(/^(\d+)% increased Armour and Evasion$/i)) || (m = s.match(/^방어도 및 회피 (\d+)% 증가$/)))
+      return {key:'arevPct', val:+m[1], side:'prefix', summary:'방어도·회피 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Armour and Energy Shield$/i)) || (m = s.match(/^방어도 및 에너지 보호막 (\d+)% 증가$/)))
+      return {key:'aresPct', val:+m[1], side:'prefix', summary:'방어도·ES +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Evasion and Energy Shield$/i)) || (m = s.match(/^회피 및 에너지 보호막 (\d+)% 증가$/)))
+      return {key:'evesPct', val:+m[1], side:'prefix', summary:'회피·ES +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Armour, Evasion and Energy Shield$/i)) || (m = s.match(/^방어도[^0-9]*회피[^0-9]*에너지 보호막 (\d+)% 증가$/)))
+      return {key:'allDefPct', val:+m[1], side:'prefix', summary:'방어도·회피·ES +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Evasion Rating$/i)) || (m = s.match(/^회피도? (\d+)% 증가$/)))
+      return {key:'evPct', val:+m[1], side:'prefix', summary:'회피 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Armour$/i)) || (m = s.match(/^방어도 (\d+)% 증가$/)))
+      return {key:'arPct', val:+m[1], side:'prefix', summary:'방어도 +' + m[1] + '%'};
+    if((m = s.match(/^\+(\d+) to Evasion Rating$/i)) || (m = s.match(/^회피도? \+(\d+)$/)))
+      return {key:'evFlat', val:+m[1], side:'prefix', summary:'회피 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Armour$/i)) || (m = s.match(/^방어도 \+(\d+)$/)))
+      return {key:'arFlat', val:+m[1], side:'prefix', summary:'방어도 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Stun Threshold$/i)) || (m = s.match(/^기절 한계치 \+(\d+)$/)))
+      return {key:'stunThreshold', val:+m[1], side:'prefix', summary:'기절 한계치 +' + m[1]};
+
+    // --- 저항 ---
+    if((m = s.match(/^\+(\d+)% to (Fire|Cold|Lightning|Chaos) Resistance$/i))){
+      el = m[2].toLowerCase(); return resMod(el, +m[1]);
+    }
+    if((m = s.match(/^(화염|냉기|번개|카오스) 저항 \+(\d+)%$/))){
+      el = ({'화염':'fire','냉기':'cold','번개':'lightning','카오스':'chaos'})[m[1]]; return resMod(el, +m[2]);
+    }
+    if((m = s.match(/^\+(\d+)% to all Elemental Resistances$/i)) || (m = s.match(/^모든 원소 저항 \+(\d+)%$/)))
+      return {key:'allElemRes', val:+m[1], side:'suffix', summary:'모든 원소 저항 +' + m[1] + '%'};
+    if((m = s.match(/^\+(\d+)% to all maximum Elemental Resistances$/i)) || (m = s.match(/^모든 원소 저항 최대치 \+(\d+)%$/)))
+      return {key:'maxRes', val:+m[1], side:'suffix', summary:'모든 원소 최대 저항 +' + m[1] + '%'};
+
+    // --- 능력치 / 정확도 ---
+    if((m = s.match(/^\+(\d+) to (Strength|Dexterity|Intelligence)$/i))){
+      el = ({'strength':'str','dexterity':'dex','intelligence':'int'})[m[2].toLowerCase()];
+      return {key:el, val:+m[1], side:'suffix', summary:(MOD_LABEL[el]) + ' +' + m[1]};
+    }
+    if((m = s.match(/^(힘|민첩|지능) \+(\d+)$/))){
+      el = ({'힘':'str','민첩':'dex','지능':'int'})[m[1]];
+      return {key:el, val:+m[2], side:'suffix', summary:MOD_LABEL[el] + ' +' + m[2]};
+    }
+    if((m = s.match(/^\+(\d+) to all Attributes$/i)) || (m = s.match(/^모든 능력치 \+(\d+)$/)))
+      return {key:'allAttr', val:+m[1], side:'suffix', summary:'모든 능력치 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Accuracy Rating$/i)) || (m = s.match(/^정확도 \+(\d+)$/)))
+      return {key:'accuracy', val:+m[1], side:null, summary:'정확도 +' + m[1]};
+
+    // --- 유틸/희귀도 ---
+    if((m = s.match(/^(\d+)% increased Rarity of Items found$/i)) || (m = s.match(/^발견하는 아이템 희귀도 (\d+)% 증가$/)))
+      return {key:'rarity', val:+m[1], side:null, summary:'아이템 희귀도 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% reduced Attribute Requirements$/i)) || (m = s.match(/^능력치 요구사항 (\d+)% 감소$/)))
+      return {key:'reducedAttrReq', val:+m[1], side:'suffix', summary:'능력치 요구사항 -' + m[1] + '%'};
+
+    // --- 속도 ---
+    if((m = s.match(/^(\d+)% increased Attack Speed$/i)) || (m = s.match(/^공격 속도 (\d+)% 증가$/)))
+      return {key:'attackSpeed', val:+m[1], side:'suffix', summary:'공격 속도 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Cast Speed$/i)) || (m = s.match(/^시전 속도 (\d+)% 증가$/)))
+      return {key:'castSpeed', val:+m[1], side:'suffix', summary:'시전 속도 +' + m[1] + '%'};
+
+    // --- 무기/주문 피해 ---
+    if((m = s.match(/^(\d+)% increased Physical Damage$/i)) || (m = s.match(/^물리 피해 (\d+)% 증가$/)))
+      return {key:'physPct', val:+m[1], side:'prefix', summary:'물리 피해 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased (Fire|Cold|Lightning|Chaos) Damage$/i)) || (m = s.match(/^(화염|냉기|번개|카오스) 피해 (\d+)% 증가$/))){
+      var g = (isNaN(+m[1]) ? {el:m[1], v:+m[2]} : {el:m[2], v:+m[1]});
+      var elKo = ({fire:'화염',cold:'냉기',lightning:'번개',chaos:'카오스',화염:'화염',냉기:'냉기',번개:'번개',카오스:'카오스'})[String(g.el).toLowerCase()] || g.el;
+      return {key:'elemDmgPct', val:g.v, side:'prefix', summary:elKo + ' 피해 +' + g.v + '%'};
+    }
+    if((m = s.match(/^(\d+)% increased Spell Damage$/i)) || (m = s.match(/^주문 피해 (\d+)% 증가$/)))
+      return {key:'spellDmgPct', val:+m[1], side:'prefix', summary:'주문 피해 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% more Spell Damage$/i)) || (m = s.match(/^주문 피해 (\d+)% 증폭$/)))
+      return {key:'spellDmgMore', val:+m[1], side:'prefix', summary:'주문 피해 증폭 ' + m[1] + '%'};
+    if((m = s.match(/^Gain (\d+)% of Damage as Extra (Fire|Cold|Lightning|Chaos|Physical) Damage$/i)) || (m = s.match(/^피해의 (\d+)%를 추가 (화염|냉기|번개|카오스|물리) 피해로 획득$/))){
+      var ek = m[2].toLowerCase(); var eKo = ({fire:'화염',cold:'냉기',lightning:'번개',chaos:'카오스',physical:'물리',화염:'화염',냉기:'냉기',번개:'번개',카오스:'카오스',물리:'물리'})[ek] || ek;
+      return {key:'extraDmg', val:+m[1], side:'prefix', summary:'추가 ' + eKo + ' 피해 ' + m[1] + '%'};
+    }
+
+    // --- 추가 피해 ---
+    if((m = s.match(/^Adds (\d+) to (\d+) (Physical|Fire|Cold|Lightning|Chaos) Damage to Attacks$/i))
+       || (m = s.match(/^공격(?: 시|에)? (물리|화염|냉기|번개|카오스) 피해 (\d+)~\s*(\d+) 추가$/))){
+      var isKo = isNaN(+m[1]);
+      var av = isKo ? [+m[2], +m[3]] : [+m[1], +m[2]];
+      var at = isKo ? m[1] : m[3];
+      var phys = /phys|물리/i.test(at);
+      return {key: phys ? 'addedAttackPhys' : 'addedAttackElem', val:(av[0]+av[1])/2, vals:av, element:at, side:'prefix',
+              summary:'공격 시 ' + (isKo?at:({physical:'물리',fire:'화염',cold:'냉기',lightning:'번개',chaos:'카오스'})[at.toLowerCase()]) + ' 피해 ' + av[0] + '~' + av[1] + ' 추가', isEle:!phys};
+    }
+    if((m = s.match(/^Adds (\d+) to (\d+) (Physical|Fire|Cold|Lightning|Chaos) Damage to Spells$/i))
+       || (m = s.match(/^주문(?: 시|에)? (물리|화염|냉기|번개|카오스) 피해 (\d+)~\s*(\d+) 추가$/))){
+      var isKo2 = isNaN(+m[1]); var av2 = isKo2 ? [+m[2], +m[3]] : [+m[1], +m[2]];
+      return {key:'addedSpell', val:(av2[0]+av2[1])/2, vals:av2, side:'prefix', summary:'주문 추가 피해 ' + av2[0] + '~' + av2[1]};
+    }
+    if((m = s.match(/^Adds (\d+) to (\d+) (Physical|Fire|Cold|Lightning|Chaos) Damage$/i))
+       || (m = s.match(/^(물리|화염|냉기|번개|카오스) 피해 (\d+)~\s*(\d+) 추가$/))){
+      var isKo3 = isNaN(+m[1]); var av3 = isKo3 ? [+m[2], +m[3]] : [+m[1], +m[2]];
+      var at3 = isKo3 ? m[1] : m[3];
+      var phys3 = /phys|물리/i.test(at3);
+      return {key: phys3 ? 'addedWeaponPhys' : 'addedWeaponElem', val:(av3[0]+av3[1])/2, vals:av3, element:at3, side:'prefix',
+              summary:(phys3?'물리':'원소') + ' 피해 ' + av3[0] + '~' + av3[1] + ' 추가', isEle:!phys3};
+    }
+
+    // --- 치명타 ---
+    if((m = s.match(/^(\d+)% increased Critical Hit Chance$/i)) || (m = s.match(/^치명타 확률 (\d+)% 증가$/)))
+      return {key:'critChance', val:+m[1], side:'suffix', summary:'치명타 확률 +' + m[1] + '%'};
+    if((m = s.match(/^(\d+)% increased Critical Hit Chance for Spells$/i)) || (m = s.match(/^주문 치명타 확률 (\d+)% 증가$/)))
+      return {key:'critChance', val:+m[1], side:'suffix', summary:'주문 치명타 확률 +' + m[1] + '%', spellOnly:true};
+    if((m = s.match(/^(\d+)% increased Critical Damage Bonus$/i)) || (m = s.match(/^치명타 피해 보너스 (\d+)% 증가$/)))
+      return {key:'critDmg', val:+m[1], side:'suffix', summary:'치명타 피해 보너스 +' + m[1] + '%'};
+
+    // --- 스킬 레벨 ---
+    if((m = s.match(/^\+(\d+) to Level of all Spell Skills$/i)) || (m = s.match(/^모든 주문 스킬 레벨 \+(\d+)$/)))
+      return {key:'spellLevelAll', val:+m[1], side:'prefix', summary:'모든 주문 스킬 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Level of all (Fire|Cold|Lightning|Chaos|Physical) Spell Skills$/i)) || (m = s.match(/^모든 (화염|냉기|번개|카오스|물리) 주문 스킬 레벨 \+(\d+)$/))){
+      var ko = isNaN(+m[1]) ? m[1] : ({fire:'화염',cold:'냉기',lightning:'번개',chaos:'카오스',physical:'물리'})[m[2].toLowerCase()];
+      var lv = isNaN(+m[1]) ? +m[2] : +m[1];
+      return {key:'spellLevelElem', val:lv, side:'prefix', summary:ko + ' 주문 스킬 +' + lv};
+    }
+    if((m = s.match(/^\+(\d+) to Level of all Minion Skills$/i)) || (m = s.match(/^모든 소환수 스킬 레벨 \+(\d+)$/)))
+      return {key:'minionLevel', val:+m[1], side:'suffix', summary:'모든 소환수 스킬 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Level of all Melee Skills$/i)) || (m = s.match(/^모든 근접 스킬 레벨 \+(\d+)$/)))
+      return {key:'meleeLevel', val:+m[1], side:'suffix', summary:'모든 근접 스킬 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Level of all Projectile Skills$/i)) || (m = s.match(/^모든 투사체 스킬 레벨 \+(\d+)$/)))
+      return {key:'projLevel', val:+m[1], side:'suffix', summary:'모든 투사체 스킬 +' + m[1]};
+    if((m = s.match(/^\+(\d+) to Level of all Skills$/i)) || (m = s.match(/^모든 스킬 레벨 \+(\d+)$/)))
+      return {key:'allSkillLevel', val:+m[1], side:'suffix', summary:'모든 스킬 +' + m[1]};
+
+    // --- 흡수 / 재생 / 처치 ---
+    if((m = s.match(/^Leech ([\d.]+)% of (?:Physical Attack Damage|Physical Damage|Attack Damage) as Life$/i)) || (m = s.match(/^물리 (?:공격 )?피해의 ([\d.]+)%를 생명력으로 흡수$/)))
+      return {key:'leechLife', val:num(m[1]), side:'suffix', summary:'생명력 흡수 ' + m[1] + '%'};
+    if((m = s.match(/^Gain (\d+) Life per enemy killed$/i)) || (m = s.match(/^처치한 적 하나당 생명력 (\d+) 획득$/)))
+      return {key:'lifePerKill', val:+m[1], side:'suffix', summary:'처치 시 생명력 +' + m[1]};
+    if((m = s.match(/^Gain (\d+) Mana per enemy killed$/i)) || (m = s.match(/^처치한 적 하나당 마나 (\d+) 획득$/)))
+      return {key:'manaPerKill', val:+m[1], side:'suffix', summary:'처치 시 마나 +' + m[1]};
+    if((m = s.match(/^([\d.]+) Life Regeneration per second$/i)) || (m = s.match(/^Regenerate ([\d.]+) Life per second$/i)) || (m = s.match(/^1초마다 생명력 ([\d.]+) 재생$/)))
+      return {key:'lifeRegen', val:num(m[1]), side:'suffix', summary:'생명력 재생 ' + m[1] + '/초'};
+    if((m = s.match(/^(\d+)% increased Mana Regeneration Rate$/i)) || (m = s.match(/^마나 재생 속도 (\d+)% 증가$/)))
+      return {key:'minor', val:+m[1], side:'suffix', summary:'마나 재생 +' + m[1] + '%'};
+
+    // --- 막기 ---
+    if((m = s.match(/^\+(\d+)% Chance to Block$/i)) || (m = s.match(/^막기 확률 \+(\d+)%$/)) || (m = s.match(/^막기 \+(\d+)%$/)))
+      return {key:'block', val:+m[1], side:null, summary:'막기 확률 +' + m[1] + '%'};
+
+    // --- 고급(인챈트) 명시적 옵션 수치 ---
+    if((m = s.match(/^(\d+)% increased Explicit (.+?) Modifier magnitudes$/i)) || (m = s.match(/^명시적 (.+?) 속성 부여 수치 (\d+)% 증가$/))){
+      var mv = isNaN(+m[1]) ? +m[2] : +m[1];
+      return {key:'explicitMag', val:mv, side:null, summary:'명시적 ' + (isNaN(+m[1])?m[1]:m[2]) + ' 옵션 수치 +' + mv + '%'};
+    }
+
+    // --- 소환수 피해 ---
+    if(/minion|소환수/i.test(s) && /(increased|more|증가|증폭)/i.test(s)){
+      var mm = s.match(/(\d+)%/);
+      return {key:'minionDmg', val:mm?+mm[1]:0, side:null, summary:'소환수 피해 +' + (mm?mm[1]:'?') + '%'};
+    }
+
+    // --- 플라스크/부적 / 유틸 ---
+    if(/additional Skill Slot|스킬 슬롯/i.test(s))
+      return {key:'utility', val:1, side:null, summary:'스킬 슬롯 추가'};
+    if(/flask|charm|플라스크|부적|호신부/i.test(s)){
+      var fm = s.match(/(\d+)%/);
+      return {key:'flask', val:fm?+fm[1]:0, side:null, summary:'플라스크/부적 옵션'};
+    }
+
+    return {key:'unknown', val:0, side:null, summary:s};
+  }
+
+  function resMod(el, v){
+    if(el === 'chaos') return {key:'chaosRes', val:v, side:'suffix', summary:'카오스 저항 +' + v + '%'};
+    var key = el === 'fire' ? 'fireRes' : el === 'cold' ? 'coldRes' : 'lightRes';
+    var ko = el === 'fire' ? '화염' : el === 'cold' ? '냉기' : '번개';
+    return {key:key, val:v, side:'suffix', summary:ko + ' 저항 +' + v + '%'};
+  }
+
+  /* ---------- 등급 계산 ---------- */
+  function tableFor(key, item, mod){
+    if(key === 'fireRes' || key === 'coldRes' || key === 'lightRes') return TIER.res;
+    if(key === 'str' || key === 'dex' || key === 'int') return TIER.attr;
+    var t = TIER[key];
+    if(!t) return null;
+    if(Array.isArray(t)) return t;
+    // 슬롯별 표
+    var slot = item.slot;
+    if(key === 'lifeFlat' || key === 'manaFlat' || key === 'spirit' || key === 'esFlat'){
+      if(key === 'manaFlat' && item.clsRaw === 'staves') return t.staves;
+      if(slot === 'weapon' && key === 'manaFlat') return t.weapon || t.default;
+      if(key === 'esFlat' && slot === 'helmet') return t.helmet;
+      if(slot === 'health'){}
+      return t[slot] || t.default;
+    }
+    if(key === 'esPct' || key === 'evPct' || key === 'arPct'){
+      return (slot === 'ring' || slot === 'amulet') ? t.jewel : t.armour;
+    }
+    if(key === 'allElemRes' || key === 'allAttr'){
+      return t[slot] || t.ring;
+    }
+    if(key === 'castSpeed'){
+      if(slot === 'weapon'){ return item.clsRaw === 'staves' || item.clsRaw === 'staff' || item.clsRaw === '지팡이' ? t.staves : t.weapon; }
+      return t.jewel;
+    }
+    if(key === 'spellDmgMore' || key === 'extraDmg'){
+      if(item.clsRaw === 'staves' || item.clsRaw === 'staff' || item.clsRaw === '지팡이') return t.staves;
+      return t.default;
+    }
+    if(key === 'critChance'){
+      return (slot === 'weapon' && !item.caster) ? t.weapon : t.jewel;
+    }
+    if(key === 'spellLevelAll' || key === 'spellLevelElem'){
+      if(item.clsRaw === 'staves' || item.clsRaw === 'staff' || item.clsRaw === '지팡이') return t.staves;
+      if(item.clsRaw === 'foci' || item.clsRaw === 'focus' || item.clsRaw === '집중구') return t.focus || t.default;
+      return t.default;
+    }
+    if(key === 'minionLevel' || key === 'meleeLevel' || key === 'projLevel') return TIER.skillLevelJewel;
+    return t.default || null;
+  }
+
+  function tierForMod(mod, item, advTier){
+    if(advTier) return { tier:advTier, src:'adv' };
+    var table = tableFor(mod.key, item, mod);
+    if(table){
+      var t = tierFromTable(mod.val, table);
+      if(t) return { tier:t, src:'table' };
+    }
+    // 등급표가 없는 평면 추가 피해는 T1 추정치 대비 비율로 추정
+    if(mod.key === 'addedAttackPhys' || mod.key === 'addedAttackElem' || mod.key === 'addedWeaponPhys' || mod.key === 'addedWeaponElem' || mod.key === 'addedSpell'){
+      var t1;
+      if(item.slot === 'weapon'){
+        var isPhys = /phys/i.test(mod.element||'') || mod.key.indexOf('Phys') !== -1;
+        if(item.clsRaw === 'bows' || item.clsRaw === 'bow' || item.clsRaw === '활') t1 = isPhys ? 43.5 : 40;
+        else if(item.clsRaw === 'quarterstaves' || item.clsRaw === 'staff' || item.clsRaw === '지팡이' || item.clsRaw === '육척봉') t1 = isPhys ? 57 : 55;
+        else t1 = isPhys ? 30 : 32;
+      } else {
+        // 반지/장갑의 공격 시 추가 피해: T1 평균값(물리 22, 화염 34, 냉기 28, 번개 37.5)
+        if(mod.key === 'addedAttackPhys') t1 = 22;
+        else if(/fire|화염/i.test(mod.element||'')) t1 = 34;
+        else if(/cold|냉기/i.test(mod.element||'')) t1 = 28;
+        else if(/lightning|번개/i.test(mod.element||'')) t1 = 37.5;
+        else t1 = 30;
+      }
+      return { tier:tierFromScaled(mod.val, t1), src:'est' };
+    }
+    return { tier:null, src:null };
+  }
+
+  /* ---------- 아이템 파싱 ---------- */
+  var META_KEY_RE = /^(Quality|퀄리티|품질|Physical Damage|물리 피해|Fire Damage|화염 피해|Cold Damage|냉기 피해|Lightning Damage|번개 피해|Chaos Damage|카오스 피해|Elemental Damage|원소 피해|Critical Hit Chance|치명타 (?:명중 )?확률|Attacks per Second|초당 공격 횟수|초당 공격|Armour|방어도|Evasion Rating|회피도|회피|Energy Shield|에너지 보호막|Spirit|정신력|Chance to Block|막기 확률|막기|Item Level|아이템 레벨|Sockets|소켓|홈|Requirements|요구 사항|요구사항|Requires|Level|레벨|Str|Dex|Int|힘|민첩|지능|Note|메모|노트|Limited to|제한|Radius|반경|Map Tier|지도 등급|지도 티어|Waystone Tier|Area Level|Stack Size|Charges|한계 사용 횟수|Consumes|소모|Item Quantity|Stored Uses|Grants Skill|스킬 부여)(?:\s*\([^)]*\))?\s*:/i;
+  var FLAG_RE = /^(Corrupted|타락됨|타락|Mirrored|거울 복제됨|복제됨|반사된|Unidentified|미감정|감정되지 않음|Split|분할됨|분할된|Fractured Item|분열된 아이템|Sanctified|Searing Exarch Item|Eater of Worlds Item|Shaper Item|Elder Item|Synthesised Item|합성 아이템)$/i;
+
+  function parseItem(raw){
+    var text = String(raw||'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/\uFEFF/g,'');
+    var rawLines = text.split('\n').map(function(l){ return l.trim(); });
+    var sections = [], cur = [];
+    rawLines.forEach(function(l){
+      if(/^-{3,}$/.test(l)){ sections.push(cur); cur = []; }
+      else if(l !== '') cur.push(l);
+    });
+    sections.push(cur);
+    sections = sections.filter(function(s){ return s.length > 0; });
+    if(!sections.length) return null;
+
+    var item = {
+      raw:text, name:'', base:'', nameLines:[], itemClassRaw:'', rarityRaw:'', rarity:'',
+      slot:'other', clsKo:'', clsRaw:'', caster:false,
+      ilvl:0, quality:0, sockets:0, corrupted:false, mirrored:false, unidentified:false, fracturedItem:false, sanctified:false,
+      props:{}, reqs:{}, mods:[], hasAdv:false, ok:false
+    };
+
+    /* 헤더 섹션 */
+    var hd = sections[0], nameLines = [];
+    hd.forEach(function(l){
+      var m = l.match(/^(Item Class|아이템 종류|아이템 클래스)\s*:\s*(.+)$/i);
+      if(m){ item.itemClassRaw = m[2].trim(); return; }
+      var m2 = l.match(/^(Rarity|아이템 희귀도|희귀도)\s*:\s*(.+)$/i);
+      if(m2){ item.rarityRaw = m2[2].trim(); return; }
+      nameLines.push(l);
+    });
+    item.nameLines = nameLines;
+    if(nameLines.length){
+      item.name = nameLines[0];
+      item.base = nameLines.length > 1 ? nameLines[nameLines.length-1] : nameLines[0];
+    }
+    item.rarity = canonRarity(item.rarityRaw);
+    var cc = canonClass(item.itemClassRaw);
+    item.slot = cc.slot; item.clsKo = cc.ko; item.clsRaw = cc.raw; item.caster = cc.caster;
+
+    /* 본문 섹션 */
+    var advGroup = 0, lastAdv = null, lastAdvGid = 0;
+    for(var si=1; si<sections.length; si++){
+      var sec = sections[si];
+      var pending = null, pendingGid = 0;
+      for(var li=0; li<sec.length; li++){
+        var line = sec[li];
+
+        var adv = parseAdvHeader(line);
+        if(adv){
+          item.hasAdv = true;
+          advGroup++;
+          pending = adv; pendingGid = advGroup;
+          continue;
+        }
+
+        // 메타/속성/요구사항/상태 줄
+        if(parseMetaLine(line, item)) continue;
+        if(FLAG_RE.test(line)){ applyFlag(line, item); continue; }
+        if(/^Grants Skill\s*:|^스킬 부여\s*:/i.test(line)) continue;
+        if(/^\(.*\)$/.test(line)) continue;                 // 설명 괄호 줄
+        if(/\.$/.test(line)) continue;                        // 플레이버 텍스트(마침표로 끝)
+        if(/^Note\s*:/i.test(line) || /^메모\s*:/i.test(line)) continue;
+
+        var tg = extractTags(line);
+        var body = tg.body;
+        if(!body) continue;
+        // 혹시 남은 메타 줄
+        if(META_KEY_RE.test(body)) continue;
+        if(FLAG_RE.test(body)){ applyFlag(body, item); continue; }
+
+        // 값 범위(예: 42(41-45)) 제거 + 기록
+        var ranges = [];
+        var normBody = body.replace(/(\d+(?:\.\d+)?)\s*\(\s*([0-9.]+)\s*[-–~]\s*([0-9.]+)\s*\)/g, function(_, v, a, b){
+          ranges.push([num(v), num(a), num(b)]);
+          return v;
+        });
+        // 범위가 스탯 하나에 여러 개일 때 대응: 원문 표시는 그대로 유지
+        var cls = classifyBody(normBody, item);
+        var type = (pending && pending.type) || tg.tags[0] || 'explicit';
+        var side = (pending && pending.side) || cls.side || null;
+        if(pending && pending.tier){ /* 아래에서 사용 */ }
+
+        var mod = {
+          i: item.mods.length,
+          raw: body,
+          norm: normBody,
+          display: body,
+          key: cls.key,
+          val: cls.val,
+          vals: cls.vals || null,
+          element: cls.element || null,
+          summary: cls.summary || body,
+          side: side,
+          type: type,
+          tier: null,
+          tierSrc: null,
+          affixName: (pending && pending.name) || null,
+          advTier: (pending && pending.tier) || null,
+          advRank: (pending && pending.rank) || null,
+          groupId: pendingGid || ('m' + item.mods.length),
+          ranges: ranges,
+          implicit: type === 'implicit'
+        };
+        // hybrid pairing for plain weapon phys% (<=79 with accuracy line nearby)
+        item.mods.push(mod);
+      }
+    }
+
+    /* 하이브리드 보정: 무기에서 79% 이하 물리 피해 % 줄이 있고 정확도 줄도 있으면 하이브리드로 간주 */
+    if(item.slot === 'weapon' && !item.hasAdv){
+      var hasAcc = item.mods.some(function(m){ return m.key === 'accuracy'; });
+      if(hasAcc){
+        item.mods.forEach(function(m){
+          if(m.key === 'physPct' && m.val <= 79 && m.side === 'prefix'){
+            m.isHybrid = true;
+          }
+        });
+      }
+    }
+
+    /* 등급 계산 */
+    item.mods.forEach(function(mod){
+      var tr = tierForMod(mod, item, mod.advTier);
+      if(mod.isHybrid && !mod.advTier){
+        mod.tier = tierFromTable(mod.val, TIER.physHybrid);
+        mod.tierSrc = 'table';
+      } else {
+        mod.tier = tr.tier;
+        mod.tierSrc = tr.src;
+      }
+    });
+
+    item.ok = !!(item.itemClassRaw || item.rarityRaw || item.mods.length);
+    return item;
+  }
+
+  function applyFlag(line, item){
+    var s = line.toLowerCase();
+    if(/corrupted|타락/.test(s)) item.corrupted = true;
+    if(/mirrored|거울|복제|반사/.test(s)) item.mirrored = true;
+    if(/unidentified|미감정|감정되지/.test(s)) item.unidentified = true;
+    if(/fractured item|분열된 아이템/.test(s)) item.fracturedItem = true;
+    if(/sanctified/.test(s)) item.sanctified = true;
+  }
+
+  function parseMetaLine(line, item){
+    if(META_KEY_RE.test(line)){
+      var m;
+      // Quality
+      if((m = line.match(/^(?:Quality|퀄리티|품질)(?:\s*\([^)]*\))?\s*:\s*\+?([\d.]+)%/i))){ item.quality = num(m[1]); return true; }
+      // Item Level
+      if((m = line.match(/^(?:Item Level|아이템 레벨)\s*:\s*(\d+)/i))){ item.ilvl = parseInt(m[1],10); return true; }
+      // Sockets
+      if((m = line.match(/^(?:Sockets|소켓|홈)\s*:\s*(.+)$/i))){
+        var toks = m[1].trim().split(/[\s\-]+/).filter(Boolean);
+        item.sockets = toks.length; return true;
+      }
+      // Damage
+      if((m = line.match(/^(?:Physical Damage|물리 피해)\s*:\s*([\d.]+)\s*[-–~]\s*([\d.]+)/i))){ item.props.phys = [num(m[1]), num(m[2])]; return true; }
+      if((m = line.match(/^(Elemental Damage|원소 피해)\s*:\s*([\d.]+)\s*[-–~]\s*([\d.]+)/i))){ item.props.elem = [num(m[2]), num(m[3])]; return true; }
+      if((m = line.match(/^(Fire|Cold|Lightning|Chaos) Damage\s*:\s*([\d.]+)\s*[-–~]\s*([\d.]+)/i))){ item.props[m[1].toLowerCase()] = [num(m[2]), num(m[3])]; return true; }
+      if((m = line.match(/^(화염|냉기|번개|카오스) 피해\s*:\s*([\d.]+)\s*[-–~]\s*([\d.]+)/))){ item.props[({'화염':'fire','냉기':'cold','번개':'lightning','카오스':'chaos'})[m[1]]] = [num(m[2]), num(m[3])]; return true; }
+      // Crit
+      if((m = line.match(/^(?:Critical Hit Chance|치명타 (?:명중 )?확률)\s*:\s*([\d.]+)%/i))){ item.props.crit = num(m[1]); return true; }
+      // APS
+      if((m = line.match(/^(?:Attacks per Second|초당 공격 횟수|초당 공격)\s*:\s*([\d.]+)/i))){ item.props.aps = num(m[1]); return true; }
+      // Defences
+      if((m = line.match(/^(?:Armour|방어도)\s*:\s*([\d.]+)/i))){ item.props.armour = num(m[1]); return true; }
+      if((m = line.match(/^(?:Evasion Rating|회피도|회피)\s*:\s*([\d.]+)/i))){ item.props.evasion = num(m[1]); return true; }
+      if((m = line.match(/^(?:Energy Shield|에너지 보호막)\s*:\s*([\d.]+)/i))){ item.props.es = num(m[1]); return true; }
+      if((m = line.match(/^(?:Spirit|정신력)\s*:\s*([\d.]+)/i))){ item.props.spirit = num(m[1]); return true; }
+      if((m = line.match(/^(?:Chance to Block|막기 확률|막기)\s*:\s*([\d.]+)%/i))){ item.props.block = num(m[1]); return true; }
+      // Requirements
+      if(/^(?:Requirements|요구 사항|요구사항|Requires)\s*:/i.test(line)){
+        var lv = line.match(/(?:Level|레벨)\s*:?\s*(\d+)/i);
+        if(lv) item.reqs.level = parseInt(lv[1],10);
+        return true;
+      }
+      if((m = line.match(/^Level\s*:\s*(\d+)/i)) || (m = line.match(/^레벨\s*:\s*(\d+)/))){ item.reqs.level = parseInt(m[1],10); return true; }
+      return true; // 기타 메타 줄은 소비
+    }
+    return false;
+  }
+
+  /* ---------- 평가 ---------- */
+  function impFor(mod, item, buildId){
+    var key = mod.key;
+    var impSet = IMP[key];
+    if(!impSet) return 0;
+    var v = impSet[buildId];
+    if(v == null) v = 0;
+
+    // 슬롯/무기 종류 보정
+    if(key === 'move' && item.slot !== 'boots') v = 0;
+    if(key === 'physPct' && item.slot !== 'weapon') v *= 0.15;
+    if(key === 'attackSpeed' && item.slot === 'weapon' && item.caster) v = 0.04;
+    if(key === 'critChance' && item.slot === 'weapon' && item.caster){
+      v = ({attack:0.04, spell:0.58, minion:0.20, defense:0.06})[buildId];
+    }
+    if(key === 'spellDmgMore' || key === 'spellDmgPct' || key === 'spellLevelAll' || key === 'spellLevelElem' || key === 'extraDmg'){
+      if(item.slot === 'weapon' && !item.caster) v *= 0.1;
+    }
+    if(mod.spellOnly && buildId !== 'spell') v *= 0.2;
+    // 한손/양손 무기 종류에 따라 attack 계열은 이미 충분
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function statusFor(imp, tier){
+    if(imp >= 0.7 && (!tier || tier <= 3)) return 'core';
+    if(imp >= 0.7 && tier === 4) return 'good';
+    if(imp >= 0.5 && (!tier || tier <= 4)) return 'good';
+    if(tier && tier >= 5) return imp >= 0.15 ? 'minor' : 'off';
+    if(imp >= 0.45) return 'good';
+    if(imp >= 0.15) return 'minor';
+    return 'off';
+  }
+
+  function evaluate(item, buildId){
+    var total = 0;
+    var mods = item.mods.map(function(m){
+      var imp = impFor(m, item, buildId);
+      var weight = 1;
+      if(m.type === 'implicit') weight = 0.35;
+      else if(m.type === 'rune' || m.type === 'enchant') weight = 0.55;
+      else if(m.type === 'corrupted') weight = 0.8;
+      var tf = tierFactor(m.tier);
+      var points = 0;
+      var status = 'unknown';
+      if(m.key !== 'unknown'){
+        points = Math.round(imp * 12 * tf * weight * 10) / 10;
+        status = statusFor(imp, m.tier);
+        if(m.type === 'implicit' && status === 'core' && imp < 0.9) status = 'good';
+      }
+      total += points;
+      return {
+        mod:m, imp:imp, points:points, status:status, weight:weight
+      };
+    });
+
+    // 정렬은 원문 순서 유지
+    var score = Math.round(total * 10) / 10;
+
+    var grade = score >= 46 ? 'S' : score >= 30 ? 'A' : score >= 16 ? 'B' : '잡템';
+
+    // 캡 규칙
+    var caps = [];
+    if(item.rarity === 'Normal'){ grade = '잡템'; caps.push('일반(노멀) 등급'); }
+    else if(item.rarity === 'Magic'){ if(grade === 'S'){ grade = 'A'; caps.push('매직 등급'); } }
+    else if(item.rarity === 'Unique'){ if(grade === 'S'){ grade = 'A'; caps.push('고유 아이템'); } }
+    if(item.slot === 'boots' && buildId !== 'defense'){
+      var hasMove = mods.some(function(x){ return x.mod.key === 'move'; });
+      if(!hasMove && (grade === 'S' || grade === 'A')){ grade = 'B'; caps.push('장화에 이동 속도 없음'); }
+    }
+    if(item.slot === 'boots'){
+      var hasMove2 = mods.some(function(x){ return x.mod.key === 'move'; });
+      if(!hasMove2 && grade === 'S'){ grade = 'A'; caps.push('장화에 이동 속도 없음'); }
+    }
+    if(!item.mods.length && item.rarity === 'Normal') grade = '잡템';
+
+    // 상위 기여 옵션
+    var contrib = mods.filter(function(x){ return x.mod.key !== 'unknown' && x.imp >= 0.45 && x.points > 0; })
+                       .sort(function(a,b){ return b.points - a.points; });
+    var topMods = contrib.slice(0, 4).map(function(x){ return x.mod; });
+
+    return { buildId:buildId, score:score, grade:grade, mods:mods, contrib:contrib, topMods:topMods, caps:caps };
+  }
+
+  /* ---------- 요약 문장 ---------- */
+  function gradeWord(g){
+    return g === 'S' ? 'S급' : g === 'A' ? 'A급' : g === 'B' ? 'B급' : '잡템';
+  }
+  function missingKeyPoint(item, buildId){
+    if(item.slot === 'boots' && buildId !== 'defense' && !item.mods.some(function(m){ return m.key === 'move'; }))
+      return '장화 필수옵인 이동 속도가 없음';
+    if(item.slot === 'weapon' && buildId === 'attack'){
+      var hasOffense = item.mods.some(function(m){ return ['physPct','addedWeaponPhys','addedWeaponElem','attackSpeed','elemDmgPct','addedWeaponElem'].indexOf(m.key) !== -1; });
+      if(!hasOffense) return '무기 공격 옵션(물리 %·추가 피해·공속)이 거의 없음';
+    }
+    if(item.slot === 'weapon' && buildId === 'spell'){
+      var hasSpell = item.mods.some(function(m){ return ['spellLevelAll','spellLevelElem','spellDmgMore','castSpeed','extraDmg'].indexOf(m.key) !== -1; });
+      if(!hasSpell) return '주문 옵션(주문 스킬 레벨·주문 피해·시전 속도)이 없음';
+    }
+    return null;
+  }
+
+  function buildSummary(item, ev, buildId){
+    var b = BUILD_LABEL[buildId];
+    var top = ev.topMods.slice(0, 3).map(function(m){ return m.summary; });
+    var topTxt = top.length ? top.join(', ') : '눈에 띄는 유효옵 없음';
+    var miss = missingKeyPoint(item, buildId);
+    var s = '';
+    if(ev.grade === 'S'){
+      s = '<span class="em">' + esc(b.short) + ' S급</span> — ' + esc(topTxt) + '. 바로 낄 수 있는 엔드게임급 옵션.';
+    } else if(ev.grade === 'A'){
+      s = '<span class="em">' + esc(b.short) + ' A급</span> — ' + esc(topTxt) + '. 충분히 쓸 수 있는 상급 옵션' + (miss ? ' (단, ' + esc(miss) + ')' : '') + '.';
+    } else if(ev.grade === 'B'){
+      s = '<span class="em">' + esc(b.short) + ' B급</span> — ' + esc(topTxt) + '은 살아 있지만 나머지가 낮음. 임시용·저가 거래감' + (miss ? ' (' + esc(miss) + ')' : '') + '.';
+    } else {
+      s = '<span class="em">' + esc(b.short) + ' 기준 잡템</span> — ' + (top.length ? esc(topTxt) + ' 정도뿐, ' : '') + '유효옵이 부족해 상점행/분해 대상.';
+    }
+    return s;
+  }
+
+  function reasonList(item, ev, buildId){
+    var good = [], bad = [];
+    ev.mods.forEach(function(x){
+      var m = x.mod;
+      if(m.key === 'unknown') return;
+      if(x.status === 'core' && good.length < 4){
+        var tTxt = m.tier ? ' <span style="color:var(--muted);font-weight:600;font-size:12px">' + (m.tierSrc === 'est' ? '≈T' : 'T') + m.tier + '</span>' : '';
+        good.push('<b>' + esc(m.summary) + '</b>' + tTxt + ' — ' + esc((EXPLAIN[m.key]||'').split('.')[0]) + '.');
+      }
+    });
+    if(item.slot === 'boots' && buildId !== 'defense' && !item.mods.some(function(m){ return m.key === 'move'; }))
+      bad.push('<b>이동 속도 없음</b> — 장화는 이동 속도가 가장 중요한 옵션입니다.');
+    if(item.rarity === 'Rare'){
+      var openP = 3 - countAffixGroups(item, 'prefix');
+      var openS = 3 - countAffixGroups(item, 'suffix');
+      if(item.hasAdv && (openP > 0 || openS > 0)){
+        bad.length; // no-op
+      }
+    }
+    if(item.corrupted) bad.push('<b>타락(Corrupted)</b> — 추가 제작/수정 불가.');
+    if(item.ilvl && item.ilvl < 60 && ev.grade !== '잡템')
+      bad.push('<b>아이템 레벨 ' + item.ilvl + '</b> — 일부 상위 등급은 요구 레벨이 더 높습니다.');
+    if(item.slot === 'weapon' && buildId === 'attack' && !item.hasAdv && item.mods.filter(function(m){ return m.side === 'prefix'; }).length >= 3)
+      bad.push('일반 Ctrl+C 복사본은 하이브리드 옵션이 합산되어 보일 수 있음 — <b>Ctrl+Alt+C</b> 고급 복사로 다시 판독해 보세요.');
+    return {good:good, bad:bad};
+  }
+
+  function countAffixGroups(item, side){
+    var seen = {}, n = 0;
+    item.mods.forEach(function(m){
+      if(m.type !== 'explicit' && m.type !== 'crafted' && m.type !== 'fractured' && m.type !== 'desecrated' && m.type !== 'mutated') return;
+      if(!m.side || m.side !== side) return;
+      if(!seen[m.groupId]){ seen[m.groupId] = true; n++; }
+    });
+    return n;
+  }
+  function hasAnySideInfo(item){
+    return item.mods.some(function(m){ return m.side && (m.type === 'explicit' || m.type === 'crafted' || m.type === 'fractured' || m.type === 'desecrated' || m.type === 'mutated'); });
+  }
+
+  /* ---------- 렌더 ---------- */
+  var els = {};
+  var state = { parsed:null, build:'attack', lastRaw:'' };
+  var toastTimer = null;
+
+  function toast(msg){
+    if(!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.classList.remove('on'); }, 2400);
+  }
+
+  function tierBadge(m){
+    if(!m.tier) return '';
+    var cls = 'pic-b tier t' + (m.tier <= 5 ? m.tier : 'low');
+    var est = m.tierSrc === 'est' || m.tierSrc === 'table' ? true : false;
+    // table/고급 모두 실제 등급; 추정(est)은 ≈ 표시. 단, 표 기반이지만 일반 복사본에서 보정된 하이브리드는 ≈ 없이 표시.
+    var label = 'T' + m.tier;
+    if(m.tierSrc === 'est') cls += ' tier-est';
+    var title = m.tierSrc === 'adv' ? 'Ctrl+Alt+C 고급 정보에 표기된 등급' : m.tierSrc === 'est' ? '값 기준 추정 등급' : '1.0.0 게임 파일 등급표 기준';
+    var rng = (m.ranges && m.ranges[0]) ? '<span class="rng">(' + m.ranges[0][1] + '–' + m.ranges[0][2] + ')</span>' : '';
+    return '<span class="' + cls + '" title="' + esc(title) + '">' + label + rng + '</span>';
+  }
+  function sideBadge(m){
+    var out = '';
+    var tl = TYPE_LABEL[m.type] || '';
+    if(m.type === 'implicit') out += '<span class="pic-b imp">내재</span>';
+    else if(m.type === 'rune') out += '<span class="pic-b imp">룬</span>';
+    else if(m.type === 'enchant') out += '<span class="pic-b imp">인챈트</span>';
+    else if(m.type === 'crafted') out += '<span class="pic-b side">제작</span>';
+    else if(m.type === 'fractured') out += '<span class="pic-b side">분열</span>';
+    else if(m.type === 'desecrated') out += '<span class="pic-b side">훼손</span>';
+    else if(m.type === 'corrupted') out += '<span class="pic-b side">타락</span>';
+    else if(m.type === 'mutated') out += '<span class="pic-b side">변이</span>';
+    if(m.side) out += '<span class="pic-b side">' + SIDE_LABEL[m.side] + '</span>';
+    return out;
+  }
+
+  function statusPill(st){
+    return st === 'core' ? '핵심 유효옵' : st === 'good' ? '준유효' : st === 'minor' ? '약옵' : st === 'off' ? '무관' : '기타';
+  }
+  function modWhy(m, st, buildId, item){
+    if(m.key === 'unknown') return '판독 목록에 없는 옵션 — 직접 확인이 필요합니다.';
+    if(m.key === 'critChance' && item && item.slot === 'weapon' && item.caster)
+      return '치명타 확률 증가. 마법봉·지팡이·홀·집중구 등 시전 무기에서는 주문(글로벌) 치명타에 적용됩니다.';
+    var ex = EXPLAIN[m.key] || '';
+    return ex;
+  }
+
+  function renderResult(item, buildId){
+    var ev = evaluate(item, buildId);
+    var allEv = {}; BUILDS.forEach(function(b){ allEv[b.id] = evaluate(item,b.id); });
+    var b = BUILD_LABEL[buildId];
+
+    // 장비가 아닌 아이템
+    if(item.slot === 'other' || item.slot === 'flask' || item.slot === 'charm' || item.slot === 'jewel'){
+      var msg = item.slot === 'jewel'
+        ? '주얼은 이 판독기의 주요 대상 장비(무기·방어구·장신구)와 등급 기준이 달라 별도 판정하지 않습니다. 일반 장비를 붙여넣어 주세요.'
+        : '장비 아이템이 아닌 텍스트입니다(젬·화폐·플라스크·부적 등). 무기·방어구·장신구 아이템을 Ctrl+C로 복사해 붙여넣어 주세요.';
+      els.out.innerHTML = '<section class="pic-card"><div class="pic-empty pic-err"><span class="ico">⚠️</span><b>' + esc(item.name || '장비 아이템이 아님') + '</b>' + esc(msg) + '</div></section>';
+      return;
+    }
+
+    var gradeCls = ev.grade === '잡템' ? 'X' : ev.grade;
+    var gradeLetter = ev.grade === '잡템' ? '잡템' : ev.grade;
+
+    var meta = [];
+    if(item.rarity) meta.push('<span class="pic-mchip rar-' + esc(item.rarity) + '"><b>' + esc(RARITY_KO[item.rarity] || item.rarity) + '</b></span>');
+    if(item.clsKo) meta.push('<span class="pic-mchip">' + esc(item.clsKo) + '</span>');
+    if(item.base) meta.push('<span class="pic-mchip"><b>' + esc(item.base) + '</b></span>');
+    if(item.name && item.name !== item.base) meta.push('<span class="pic-mchip">' + esc(item.name) + '</span>');
+    if(item.ilvl) meta.push('<span class="pic-mchip">아이템 레벨 <b>' + item.ilvl + '</b></span>');
+    if(item.quality) meta.push('<span class="pic-mchip">퀄리티 <b>+' + item.quality + '%</b></span>');
+    if(item.sockets) meta.push('<span class="pic-mchip">소켓 <b>' + item.sockets + '</b></span>');
+    if(item.props.phys) meta.push('<span class="pic-mchip">물리 피해 <b>' + item.props.phys[0] + '–' + item.props.phys[1] + '</b></span>');
+    if(item.props.crit) meta.push('<span class="pic-mchip">치명타 <b>' + item.props.crit + '%</b></span>');
+    if(item.props.aps) meta.push('<span class="pic-mchip">초당 공격 <b>' + item.props.aps + '</b></span>');
+    if(item.props.armour) meta.push('<span class="pic-mchip">방어도 <b>' + item.props.armour + '</b></span>');
+    if(item.props.evasion) meta.push('<span class="pic-mchip">회피 <b>' + item.props.evasion + '</b></span>');
+    if(item.props.es) meta.push('<span class="pic-mchip">에너지 보호막 <b>' + item.props.es + '</b></span>');
+    if(item.corrupted) meta.push('<span class="pic-mchip bad">타락</span>');
+    if(item.mirrored) meta.push('<span class="pic-mchip bad">복제됨</span>');
+    if(item.unidentified) meta.push('<span class="pic-mchip bad">미감정</span>');
+
+    // 다른 성향 점수
+    var others = BUILDS.filter(function(x){ return x.id !== buildId; }).map(function(x){
+      var e = allEv[x.id];
+      return { b:x, ev:e };
+    }).sort(function(a,b2){ return b2.ev.score - a.ev.score; });
+    var bestOther = others[0];
+    var otherHint = '';
+    if(bestOther && bestOther.ev.score >= ev.score + 8 && bestOther.ev.grade !== ev.grade){
+      otherHint = '다른 성향인 <b>' + esc(bestOther.b.short) + '</b> 기준으로는 <b>' + esc(gradeWord(bestOther.ev.grade)) + '</b>(' + bestOther.ev.score + ')입니다.';
+    }
+
+    // 열린 접두/접미
+    var slotsHtml = '';
+    if(item.rarity === 'Rare' && hasAnySideInfo(item)){
+      var pc = countAffixGroups(item, 'prefix'), sc = countAffixGroups(item, 'suffix');
+      // 일반 복사본은 하이브리드/중복 등으로 부정확할 수 있음 표시
+      var reliable = item.hasAdv;
+      var label = item.hasAdv ? '' : ' (추정)';
+      slotsHtml = '<div class="pic-panel"><h3>접사 자리' + label + '</h3><div class="pic-kv">'
+        + '<span>접두어 <b>' + Math.min(pc,3) + ' / 3</b>' + (pc < 3 ? ' — <b style="color:var(--ok)">' + (3-pc) + '개 비어 있음</b>' : ' — 가득 참') + '</span>'
+        + '<span>접미어 <b>' + Math.min(sc,3) + ' / 3</b>' + (sc < 3 ? ' — <b style="color:var(--ok)">' + (3-sc) + '개 비어 있음</b>' : ' — 가득 참') + '</span>'
+        + '</div>' + (item.hasAdv ? '<p style="margin-top:6px;color:var(--muted)">비어 있는 자리에 엑절티드 오브·에센스 등으로 옵션을 추가할 여지가 있습니다.</p>' : '') + '</div>';
+    }
+
+    // 왜 이 등급인가
+    var rl = reasonList(item, ev, buildId);
+    var reasonHtml = '';
+    if(rl.good.length){
+      reasonHtml += '<div class="pic-panel good"><h3>좋은 점</h3><ul>' + rl.good.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+    }
+    if(rl.bad.length){
+      reasonHtml += '<div class="pic-panel warn"><h3>아쉬운 점 · 주의</h3><ul>' + rl.bad.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    // 모디파이어 목록
+    var modsHtml = ev.mods.map(function(x){
+      var m = x.mod;
+      var cls = 'pic-mod ' + x.status;
+      var badges = '<div class="pic-badges"><div class="pic-brow">' + tierBadge(m) + '</div><div class="pic-brow">' + sideBadge(m) + '</div></div>';
+      var why = modWhy(m, x.status, buildId, item);
+      var affix = m.affixName ? ' <span style="color:var(--dim);font-weight:500">“' + esc(m.affixName) + '”</span>' : '';
+      var pts = (m.key !== 'unknown') ? '<span style="color:var(--dim);font-size:11px;margin-left:6px">+' + x.points.toFixed(1) + '</span>' : '';
+      return '<div class="' + cls + '">'
+        + '<span class="pic-pill">' + statusPill(x.status) + '</span>'
+        + '<div class="pic-modbody"><div class="pic-modtext">' + esc(m.display) + affix + pts + '</div>'
+        + (why ? '<div class="pic-modwhy">' + esc(why) + '</div>' : '')
+        + '</div>'
+        + badges + '</div>';
+    }).join('');
+
+    // 추천 부위/빌드 한 줄
+    var rec = '';
+    if(ev.grade === 'S' || ev.grade === 'A'){
+      rec = '추천: <b>' + esc(item.clsKo || SLOT_KO[item.slot]) + ' · ' + esc(b.name) + '</b> 빌드';
+    } else if(ev.grade === 'B'){
+      rec = '추천: <b>' + esc(item.clsKo || SLOT_KO[item.slot]) + ' · ' + esc(b.name) + '</b> 임시/초반용';
+    } else {
+      rec = '추천: <b>없음</b> — 상점 판매 또는 분해';
+    }
+
+    // 점수 막대(간단)
+    var scoreLine = '판독 점수 <b>' + ev.score.toFixed(1) + '</b> / 60 · ' + ev.mods.filter(function(x){ return x.mod.key !== 'unknown'; }).length + '개 옵션 인식';
+    if(!item.hasAdv && item.mods.length) scoreLine += ' · 일반 복사본(등급 추정)';
+
+    var html = '<section class="pic-card" id="picResultCard">'
+      + '<h2><span class="pic-num">3</span>판독 결과</h2>'
+      + '<div class="pic-reshead">'
+      +   '<div class="pic-grade ' + gradeCls + '"><span class="g">' + esc(gradeLetter) + '</span><span class="gt">GRADE</span></div>'
+      +   '<div class="pic-sumwrap"><div class="pic-sumline">' + buildSummary(item, ev, buildId) + '</div>'
+      +     '<div class="pic-subline">' + rec + (otherHint ? ' · ' + otherHint : '') + '</div>'
+      +     '<div class="pic-subline" style="color:var(--dim);font-size:12px">판독 점수 <b style="color:#e6d3da">' + ev.score.toFixed(1) + '</b> · ' + ev.mods.filter(function(x){ return x.mod.key !== 'unknown'; }).length + '개 옵션 인식' + (!item.hasAdv && item.mods.length ? ' · 일반 복사본(등급 추정)' : '') + '</div></div>'
+      + '</div>'
+      + '<div class="pic-meta">' + meta.join('') + '</div>'
+      + slotsHtml
+      + reasonHtml
+      + '<div class="pic-hr"></div>'
+      + '<div class="pic-panel wine" style="margin-top:12px"><h3>옵션별 판독 — ' + esc(b.name) + ' 기준</h3>'
+      + '<div class="pic-mods">' + (modsHtml || '<p style="color:var(--muted)">옵션이 없는 아이템입니다.</p>') + '</div>'
+      + '</div>'
+      + '</section>';
+
+    els.out.innerHTML = html;
+  }
+
+  function renderAll(){
+    if(!state.lastRaw || !state.lastRaw.trim()){
+      els.out.innerHTML = '<div class="pic-empty" id="picEmpty"><span class="ico">🍷</span><b>아직 판독할 아이템이 없습니다</b>위에 Ctrl+C 텍스트를 붙여넣거나 샘플 버튼을 눌러 보세요.</div>';
+      return;
+    }
+    var item = parseItem(state.lastRaw);
+    if(!item || !item.ok){
+      els.out.innerHTML = '<div class="pic-empty pic-err"><span class="ico">⚠️</span><b>아이템 텍스트를 인식하지 못했습니다</b>인게임에서 아이템에 마우스를 올리고 Ctrl+C로 복사한 텍스트를 그대로 붙여넣어 주세요.</div>';
+      return;
+    }
+    state.parsed = item;
+    renderResult(item, state.build);
+  }
+
+  /* ---------- 샘플 (실제 PoE2 1.0 Ctrl+C 포맷) ---------- */
+  var SAMPLES = {
+    boots: 'Item Class: Boots\nRarity: Rare\nDoom Pace\nVaal Greaves\n--------\nQuality: +20% (augmented)\nArmour: 749 (augmented)\n--------\nRequirements:\nLevel: 78\nStr: 162\n--------\nSockets: S S\n--------\nItem Level: 82\n--------\n35% increased Movement Speed\n+156 to maximum Life\n94% increased Armour\n+42% to Fire Resistance\n+38% to Cold Resistance\n+25% to Chaos Resistance',
+    ring: 'Item Class: Rings\nRarity: Rare\nGrim Coil\nUnset Ring\n--------\nRequires: Level 65\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\nGrants 1 additional Skill Slot\n--------\n{ Prefix Modifier "Virile" (Tier: 2) — Life }\n+132(120-139) to maximum Life\n{ Prefix Modifier "Chalybeous" (Tier: 4) — Mana }\n+115(105-124) to maximum Mana\n{ Suffix Modifier "of Bameth" (Tier: 1) — Elemental, Chaos, Resistance }\n+25(24-27)% to Chaos Resistance\n{ Suffix Modifier "of Magma" (Tier: 2) — Elemental, Fire, Resistance }\n+38(36-40)% to Fire Resistance\n{ Suffix Modifier "of the Polar Bear" (Tier: 3) — Elemental, Cold, Resistance }\n+33(31-35)% to Cold Resistance',
+    wand: 'Item Class: Wands\nRarity: Rare\nRune Song\nAttuned Wand\n--------\nCritical Hit Chance: 8.00%\nAttacks per Second: 1.45\n--------\nRequires: Level 78, 242 Int\n--------\nItem Level: 82\n--------\nGrants Skill: Level 20 Mana Drain\n--------\n+3 to Level of all Spell Skills\n54% more Spell Damage\n+140 to maximum Mana\n29% increased Cast Speed\n+32 to Intelligence\n38% increased Critical Hit Chance',
+    junk: 'Item Class: Bows\nRarity: Rare\nGrim Bite\nRecurve Bow\n--------\nPhysical Damage: 24-49 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.15 (augmented)\n--------\nRequirements:\nLevel: 48\nDex: 104\n--------\nItem Level: 55\n--------\n24% increased Physical Damage\nAdds 2 to 5 Physical Damage\n6% increased Attack Speed\n+42 to Accuracy Rating\n12% reduced Attribute Requirements\nGain 4 Life per enemy killed'
+  };
+
+  /* ---------- 이벤트 ---------- */
+  function setBuild(id){
+    if(!BUILD_LABEL[id]) return;
+    state.build = id;
+    Array.prototype.forEach.call(els.builds.querySelectorAll('.pic-build'), function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-build') === id ? 'true' : 'false');
+    });
+    if(state.lastRaw.trim()) renderAll();
+  }
+  function setText(txt, silent){
+    els.text.value = txt;
+    state.lastRaw = txt;
+    els.count.textContent = txt.length + '자';
+    if(!silent) renderAll();
+  }
+  function loadSample(name){
+    if(!SAMPLES[name]) return;
+    setText(SAMPLES[name], true);
+    if(name === 'wand' && state.build !== 'spell') setBuild('spell');
+    else renderAll();
+    toast('샘플을 불러왔어요. 성향 버튼을 바꿔 결과를 비교해 보세요.');
+    try { document.getElementById('picOut').scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){}
+  }
+
+  function init(){
+    els.text = document.getElementById('picText');
+    els.count = document.getElementById('picCharCount');
+    els.out = document.getElementById('picOut');
+    els.builds = document.getElementById('picBuilds');
+    els.toast = document.getElementById('picToast');
+    els.clear = document.getElementById('picClearBtn');
+    els.paste = document.getElementById('picPasteBtn');
+    els.sampleBox = document.getElementById('picSampleBox');
+
+    els.text.addEventListener('input', function(){
+      state.lastRaw = els.text.value;
+      els.count.textContent = state.lastRaw.length + '자';
+      renderAll();
+    });
+    els.builds.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.pic-build') : null;
+      if(btn) setBuild(btn.getAttribute('data-build'));
+    });
+    els.sampleBox.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.pic-sample') : null;
+      if(btn) loadSample(btn.getAttribute('data-sample'));
+    });
+    els.clear.addEventListener('click', function(){
+      setText('', true);
+      renderAll();
+      els.text.focus();
+    });
+    els.paste.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.readText){
+        navigator.clipboard.readText().then(function(t){
+          if(t && t.trim()){ setText(t); }
+          else { toast('클립보드가 비어 있어요. 인게임에서 Ctrl+C 후 다시 눌러 주세요.'); }
+        }).catch(function(){
+          toast('브라우저가 클립보드 읽기를 막았습니다. 텍스트 상자에 Ctrl+V로 붙여넣어 주세요.');
+          els.text.focus();
+        });
+      } else {
+        toast('이 브라우저에서는 직접 붙여넣기가 안 됩니다. 텍스트 상자에 Ctrl+V 해 주세요.');
+        els.text.focus();
+      }
+    });
+
+    // 초기 상태
+    state.lastRaw = '';
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // 테스트/디버그용 (전역 노출 최소)
+  window.__pic = { parseItem: parseItem, evaluate: evaluate, SAMPLES: SAMPLES, classifyBody: classifyBody, tierFromTable: tierFromTable };
+})();
+</script>
+
 </body>
 </html>
